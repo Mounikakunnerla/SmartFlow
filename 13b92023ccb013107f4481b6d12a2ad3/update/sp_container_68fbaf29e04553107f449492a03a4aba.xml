@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="INSERT_OR_UPDATE">
+        <aria_label/>
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>SmartFlow Main Dashboard - Container 1</name>
+        <order>1</order>
+        <semantic_tag/>
+        <sp_page display_value="smartflow_main_dashboard">caeb2f29e04553107f449492a03a4a56</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 11:27:59</sys_created_on>
+        <sys_id>68fbaf29e04553107f449492a03a4aba</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SmartFlow Main Dashboard - Container 1</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_container_68fbaf29e04553107f449492a03a4aba</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 11:27:59</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+</record_update>

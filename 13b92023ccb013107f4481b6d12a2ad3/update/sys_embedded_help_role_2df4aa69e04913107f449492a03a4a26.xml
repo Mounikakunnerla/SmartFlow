@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>1000</order>
+        <role display_value="x_snc_smartflow.smartflow_department_access_user" name="x_snc_smartflow.smartflow_department_access_user">edf4aa69e04913107f449492a03a4a21</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 06:17:51</sys_created_on>
+        <sys_id>2df4aa69e04913107f449492a03a4a26</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>edf4aa69e04913107f449492a03a4a21</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sys_embedded_help_role_2df4aa69e04913107f449492a03a4a26</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 06:17:51</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

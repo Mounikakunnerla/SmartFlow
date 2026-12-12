@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="DELETE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>labelCacheCleanUpExecuted=true</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <compiler_build/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>smartflow__30_minute_not_reached_alert</internal_name>
+        <label_cache>[{"name":"Created_1.current.sys_id","label":"Trigger - Record Created➛Incident Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_snc_smartflow_incident","column_name":"sys_id","choices":[{"label":null,"value":null,"order":0.0}],"usedInstances":{"839cda30-8e10-447f-806c-5951411457a7":[null]},"attributes":null},{"name":"bc70824a-08a1-465c-b4a9-31ed1d9d9a16.state","label":"1➛State","reference":null,"reference_display":"State","type":"choice","base_type":"choice","parent_table_name":null,"column_name":null,"choices":[{"label":null,"value":null,"order":0.0}],"usedInstances":{},"attributes":{"uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"choice","uiUniqueId":"2e334039-7a20-4ead-9148-909988f1a7e4"}},{"name":"bc70824a-08a1-465c-b4a9-31ed1d9d9a16.__action_status__","label":"1➛Action Status","reference":null,"reference_display":"Action Status","type":"object","base_type":"object","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"co_type_name":"FDACTIONSTATUS","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"object","action_error_output":"true"}},{"name":"839cda30-8e10-447f-806c-5951411457a7.Record","label":"2➛Incident Record","reference":"x_snc_smartflow_incident","reference_display":"Incident Record","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created_1.current","label":"Trigger - Record Created➛Incident Record","reference":"x_snc_smartflow_incident","reference_display":"Incident","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":[{"label":null,"value":null,"order":0.0}],"usedInstances":{"cc2caa24-f43e-43d9-b659-b78acc12aa40":["condition"],"087d956b-22e9-4d52-942a-5c11f2ff47a1":["condition"],"bc70824a-08a1-465c-b4a9-31ed1d9d9a16":["record"]},"attributes":{"":""}},{"name":"839cda30-8e10-447f-806c-5951411457a7.Record.status","label":"2➛Incident Record➛Status","reference":"","reference_display":"Status","type":"choice","base_type":"choice","parent_table_name":"x_snc_smartflow_incident","column_name":"status","choices":[{"label":null,"value":null,"order":0}],"usedInstances":{"1cc48bb1-bb4b-40e5-a90d-24f7f98025d5":["condition"]},"attributes":null}]</label_cache>
+        <latest_snapshot/>
+        <master_snapshot/>
+        <master_snapshot_digest/>
+        <name>SmartFlow - 30 Minute Not Reached Alert</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>draft</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:16:21</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>1687f106e44553107f443cb8b94643bd</sys_id>
+        <sys_mod_count>29</sys_mod_count>
+        <sys_name>SmartFlow - 30 Minute Not Reached Alert</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sys_hub_flow_1687f106e44553107f443cb8b94643bd</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:45:03</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>381ebd02e48553107f443cb8b94643a7</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="DELETE" query="documentkey=1687f106e44553107f443cb8b94643bd"/>
+    <sys_variable_value action="DELETE" query="document_key=1687f106e44553107f443cb8b94643bd"/>
+    <sys_hub_flow_stage action="DELETE" query="flow=1687f106e44553107f443cb8b94643bd"/>
+    <sys_flow_cat_variable_model action="DELETE" query="id=1687f106e44553107f443cb8b94643bd^sys_idNOT IN9687f106e44553107f443cb8b94643be"/>
+    <sys_flow_cat_variable_model action="DELETE">
+        <id>1687f106e44553107f443cb8b94643bd</id>
+        <name>SmartFlow - 30 Minute Not Reached Alert</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:16:21</sys_created_on>
+        <sys_id>9687f106e44553107f443cb8b94643be</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:16:21</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="DELETE" query="flow_catalog_model=9687f106e44553107f443cb8b94643be"/>
+    <sys_hub_flow_input action="DELETE" query="model=1687f106e44553107f443cb8b94643bd^sys_idNOT IN65a7f506e44553107f443cb8b94643dc,9da7f506e44553107f443cb8b9464369"/>
+    <sys_hub_flow_input action="DELETE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="SmartFlow - 30 Minute Not Reached Alert">1687f106e44553107f443cb8b94643bd</model>
+        <model_id>1687f106e44553107f443cb8b94643bd</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_1687f106e44553107f443cb8b94643bd</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:16:50</sys_created_on>
+        <sys_id>65a7f506e44553107f443cb8b94643dc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:16:50</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="DELETE" query="action_input=65a7f506e44553107f443cb8b94643dc"/>
+    <sys_hub_flow_input action="DELETE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="SmartFlow - 30 Minute Not Reached Alert">1687f106e44553107f443cb8b94643bd</model>
+        <model_id>1687f106e44553107f443cb8b94643bd</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_1687f106e44553107f443cb8b94643bd</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:16:49</sys_created_on>
+        <sys_id>9da7f506e44553107f443cb8b9464369</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:16:49</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="DELETE" query="action_input=9da7f506e44553107f443cb8b9464369"/>
+    <sys_hub_flow_output action="DELETE" query="model=1687f106e44553107f443cb8b94643bd"/>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=1687f106e44553107f443cb8b94643bd"/>
+    <sys_hub_trigger_instance_v2 action="DELETE" query="flow=1687f106e44553107f443cb8b94643bd^sys_idNOT INbee9f90ae44553107f443cb8b94643ea"/>
+    <sys_hub_trigger_instance_v2 action="DELETE">
+        <comment/>
+        <display_text/>
+        <flow display_value="SmartFlow - 30 Minute Not Reached Alert">1687f106e44553107f443cb8b94643bd</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:26:45</sys_created_on>
+        <sys_id>bee9f90ae44553107f443cb8b94643ea</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:26:45</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/91ZW2/iOBT+K1GediVGygVK6dssdLSVuq2WMrsPVTdyEhusMQ7jOOkwVf/72rmQm0OhIaO2T4jj23c+n/Md27l/0glwIdEv9GlAfcxxQPWBjimHjAKy2G6gaPLyplC0rQH1AQ/YVr9AgIRwoCMWrBdwvSGAw50xYD5k+oVpGAM9BiSCd9vwyheTiSkoWFem1bMuwvbf5d/in49DMdv2n4rRW2HiM0j1i/uHgb4BTMzC5RpPO7zXmH5Ll6h2xnLhszMAfAgMzzZtyzIM63xoume2a1q+DaCLxCgVFwqwXEGLtF3Xh8uGMhHwB4fUh/6OpSaZDAL/lpLCsBLOpT6twY8Q/xQrDw05GYMICg89mLbu/joZe6kZzQAHd5xFHo8YzMkJsAfDlBsfIhARPi3b0g63m8TfZAgHLslHByRa05uUFn03Qb5ZwhKFAgTcSFcldrG4jJK7VfA4z0F+wTShJXOSBB4gu3+Ac4bdiEs4T/ojoDx0eOAA33dKnF/ocmLJS+BDMivWE3a8XELmYLqJeKg/D/RwG04JCMMCtaDL+R7JRVMfstFO4nDqrRznMbzhnz2O4zy0nwdFzrCIigHOblubmZMQuaP8GocC3/2TIAN+j9K9+2QKbnLyMo9QHknziGoB1byICda4JqJFyxfTEpAywtDVGiwzt8TEBHq8FGLoa1j+9xcOQ0yXJWfasCQdmmDItowoZaobhodTikpzS+KaPzVxOYGymCZCLkSWMZa6Yhq2i0xjbIwA8m3D8KySsjThteLmtRCqKExu7EVdTqMtRZrsC5z67mQOGeU0OygL4moK5cQ8qySuEzTzRNCs56bS2kdJ7S6iU/OsGtj7XKspdJ5zr5Vo4MdAjPBzH49X3APFFpHgUch6d6FFAYNLFkTUryucXELD4rfSox+JdYH3bT+Koof2W7bNv781uS02JQ90QLe9CK2NTHcCh9AQ+moLaXVHk4nrAQuh8dkYWmZNaAtgSrQfS2BfiJhYFXJtYqvMgViVOkfIbAeADck9GmB3sc1iWim1adt7FdXHFaSOAM8cImWzoa1Lgn2Yt51WOhpLx4VYnF4+0PnEG5njsTcWtz8hH2gIXWAOrRGYjM/s81FNPhrg9gHnCq7KgnKdmn7JbVCESYKtRVi+pk1v4Gb4vlIkhJzLOtr58JEMB+l6pbovN1pL1C1gmtwk7aroqN1BUcWT54e+DiMBXzWOIQLJH8JeQSIPuTcB/aRA1+N1lIrb0SHEtSB7a4emWkTF1U3o4Y4Kh+ejCbLV2ocmKu0r4LUD/ziHqAOjKG6NR9Vp6tCcjpXS0Hr8eUVa1iKsfC7ac3A7FSnmyUmx+iPF7nxYzNO49WL+GrDvungmZ6WTVdCAQidAyhqAkZa9/0Jfc7caX0HBNhEXBrGyJmH0WKTSi0CjhAqzlh3IequOck/qpMwCTTRo7JfQ0k+JrMVN3y8M0B+D0chuuSJM6i8MKogvePBxCubR0RWrgnVv1Txu3vqcyrpZysVqMB1YEU/qtbosdvNaWRhf8rp7ydv3PqJA8R6L2SJ7Pa8Vr4QjJ0n7SnJm3z33KWCr/tW/QfxwQuo54Rownj1gejhhriGCV0VLVzH0kAcmFmz5Ym4YJTHMqanB5wqGyoKXDNNu0oaClH2Sl7J6iOKdv6eP5F0TAGEidtRJmQ6DiCUuzy+nt/OZ8+/nxfTPy7kzv7xbzK+mi8vZKxMkY+0LhkQGCI3WbpLNqsR5+B/+wibkXSIAAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="DELETE" query="flow=1687f106e44553107f443cb8b94643bd^sys_idNOT INf7e73d06e44553107f443cb8b9464381,99dc798ee44553107f443cb8b94643b1,0dadb102e48553107f443cb8b94643fc"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Wait For Condition">89ce8a4187120010663ca1bb36cb0be3</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="SmartFlow - 30 Minute Not Reached Alert">1687f106e44553107f443cb8b94643bd</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:18:05</sys_created_on>
+        <sys_id>f7e73d06e44553107f443cb8b9464381</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:21:08</sys_updated_on>
+        <ui_id>bc70824a-08a1-465c-b4a9-31ed1d9d9a16</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+2YXU/jOBSG/wqb67prJ06a9G7UghaJGaTSnb2YHUWOP6glN+kkDgOL+O9rJ6ZNm9KBmfYC7UpIkOOPvH7PeepDvzx6knljDzLKY4JRPEI+hAhGUUAJyrIgohnMBPYGXk6W3MzUcsmLWqdCkVsTvSOqtmFk/mayWiny8NmFdGl+DTy6kIqVPPfGX74OvBUpzT6al974cWfotUIUybgyU89zkil+5gS9qFA/rGw0KwrFSe4CV26PudH4+wVRlVValMzqwgOP32ueM24ECTs28JYkZ0QX5cM6UnLCrnO1CSxkrs2Onp18X8l/zEsxtPMEN0ekvB1bP6bOrTYspkSTG+MY1XXpptJFISmvWnMYF6RWetKNtROuV1oWebtEW0fc6kLVy/xTa4m33uA5OSZSV0YEX9mDWuXuGOJmUXyfPau8kHnjiRtUBSVq/US0LmVWa6vn0avl/CVjueJL8450SVYrmd+mq7K4k82+RuZyeKvMw1Co4rvRU8nbfEioPdPQWE6GFyY+bcKfSSntAT+abczigXvlVnJr+Wcuv9X80hYTpSSGNCQgCSgHOMooiAUVIOBZKIIwi7MR9J4GXvVQTRSpqo1bJk3pt9qetfXOuZS2RtsltJQr/cHovOPOkKeBgylGB2tY9Eu1ogvOasU7QPV5ejNLr9DxzNLNRsDL0hxJm4reZmnWiTuUoqOhFEO4AxNd5l1x+8DqnOpdAiZuOCnp4kJyZfPZZOYwdt0cnJy6biFsc+f7KGCcAsRgDLAf+SAO8AiMkjiD2JReFvATcEcP3x1Jv7hZXZImuZ2LLBlBAJH5OYNwHMAxhH0UA3j2UeZNCt4K5StEPkM53ah7WbeDssnmbvyqv5EDM/z/jvv1O65j66lYW5h1U/JQbdqpNX29jO9cfRyRUZiBJObEIJggQBLsgyTiI45FHAUkOQGCODlU3bzTR5acmlrsgPf4ODH1pjlL0ZDWpUmNfno6wi34Cklq/enpNO1qdJCxgtZNmiXbJcyNnF1ON5Chw5DZhL6OscB/R4y1xzoWYlu+nvxG206wkMqUVdqYkVZFXTbmz84n17Np+teH+eSP81k6O7+Zzy4n8/PpLoJYCBSgKAIIwQBglEUWxhBAHhIc+jgKI/8nEGzlNBX6azB2+lBa5Exaq6oOkJUmuq5++7uGMGBWgrG8z+MLs47KaLdTnXSl7pPvWO3FrvZt4EgNjkUq7rWp/x1Wt4w9Oapb+d3ijrM4ykLTeHIRm+4zGMUgQb4PoogwhDBlAp6Yu/BgNZNOP7fZc8PdfVrlNK2WpNSNQTKnsklXj73Lzcgbefuxwmfe5k157VfsUOvFrrprzz61Aw41/42dZ1uie/8jfEegHfnLla6vJydtK72yStvSd2YI9xXPFoE+ipMYZwEIMhwCnAgBYhhjgDmBNPTZCCN6xObz678Lz7UpxhQAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=f7e73d06e44553107f443cb8b9464381"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="SmartFlow - 30 Minute Not Reached Alert">1687f106e44553107f443cb8b94643bd</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:39:29</sys_created_on>
+        <sys_id>99dc798ee44553107f443cb8b94643b1</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:40:45</sys_updated_on>
+        <ui_id>839cda30-8e10-447f-806c-5951411457a7</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VX227jNhD9FUHPjitZvuatcGAgwHYDbNK8bBcEJVIxUZrSklQSx/C/d0hKlteWL2q8RRZ9MkQOOWdmzpmhv658Rvxrf0CCSTqZDMajIIiiIBgOowSHcRwNkziI49Dv+AIvKFiqTGqklzmFpWfMi80aVgksEaZyjpeP5Q72dOa9wXoyZ5xIKvzrr986fo4l3Kap9K9XO1vnwuE4phxM78G39+DwNEC0P9fgI2NJ9f2pPDqtFjNJDJSo49NXTQWhgCHFXNGOv8CCYJ3J5WZFUkzuBK8X5kxouM03xq+KvYG/qGfsUgpRJdTtbT5RmSK3nN5gje+1LBJdyNLUgVWQj9UmzE0iG3Jewg/Wndr+zdjjXXtCtw+Ea8g3oSkuuJ7+O59hW58949MFeJdrlkHV/cjUBce8Cj/jxUJ8drX0NwgfG8jmdm4OcK5QkGyam4KaCpXlSu/n2cuXqhozJiyucpNnCeabL6y1ZHGhTV5WfkpQyigniAnOhPEEZTP0oZwuwANa4Dxn4gnlMntm9laIZdF94vDRTXn2YnLBnkQXJybyLhALd2ewfmOXH7FkJgt/wDVwuGMczuFo6Q+pRLJcoxdGnqiuvVdWJNMvmP/dtF8yDlWFsuH5646vlmrKsVJ1soGm6HthcuBSX2YP2ULZIxbF7xDBMy0TZThgZRselS0mOxJ1hd7iy37/aN05zoBQZeHOMNKLl4dQla3D1dxa/Ng+ZmbD++w2KnpfrIWMg8u0kCaJ70uwlQL3pWWo9usoqz3xXW5OsX9ydGhNap6xFC0gnyznFEmaAHcUwpKiNCsEQS6GLVmYZKdMKl0a78vkC4XSCy8DTnl6Tj1r7W2sW0rodByVhG5Trwqk9KY8CMSzgXibQNqF3WZk9y+mt/6F9FaPwxlm3FZDaZpvlZNKmckDY/tEIY8w4syZfiao8KKg3j/0myTQOPxPYL3wk+Cj9KdTrSmhOO738HAUhWEQhAEZBePRKBwP43SIR/201ihCSiTwloCbU6AKXI8qalR1Dvb7j3tQtG00Z6CqKHiTib+KIOiNtGdgQX29CtZp4GVDibOMUyx2OsoDTJrfZiX+kq+DD9dV/pMp/l41FOzhUGJ/1hPZufyhuAX7U7DvBb01FBvToDcOSXI1HoWjq35KhlcTggdXeBIPRhGhST/9GQ9hMjj6Ct16CiSZIMyEqrb/Ny0VYsQQPiKr1RSIpilBYTcpJNREd93+er0vxBYn22n1jIgqrU63Q2oKsxrwu2ufmi6oBtIFJRn8SqJ859P6o0yoAy9oF51bs8yrSw9fx2xBg+tab0efrLhfE9HhqKX2aseGWmCpbRaYSJhN/J60buudltI5Da6SzkOJbgdsKRj72fRP1B7b+Sca/D//iX7MFx0AYhwYglwJVVZIm8pnlPBC2Q2JhSr/Al1uHn37BwSFRqzgFQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=99dc798ee44553107f443cb8b94643b1"/>
+    <sys_hub_action_instance_v2 action="DELETE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot/>
+        <display_text/>
+        <flow display_value="SmartFlow - 30 Minute Not Reached Alert">1687f106e44553107f443cb8b94643bd</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>1cc48bb1-bb4b-40e5-a90d-24f7f98025d5</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:43:01</sys_created_on>
+        <sys_id>0dadb102e48553107f443cb8b94643fc</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:44:53</sys_updated_on>
+        <ui_id>7127978c-f504-468c-b324-ef5e8b9267a1</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/9VTTW/bMAz9K4HOhmHHXdDmNrTIqU2BpcilKAzaohMBsuxJchov6H8fJX8FWYttQC/1SaRI6r1nvucTE5wt2YJjdHMTL/IkTpJ5FM2vr+JskWTxnCeAccYCpqBEqjyAbNBQ7A+UoCMXppbQbqdMvheSa1Rs+fwSsBo0NVvUbHm6uPrX1yVkKKl0JVBy8w4c29YutlgSFItpB6/L3/fNT/3lbNtfVpo7UHHA8GhRcSQ0BUiDAStBcbCVbtnS6oYSGoE/KtmOFXuhbMe2hKMRv+j5eBH5z1UXSCTzXo8xTHutunRxBxY2ND+3jR6lq0ROlLw8HAtopL09z3UFj7UVlepaLGRy6K5kU6p1Jw4bB5z9msYQCKwdW4e/I1ds9tXrjwHkSiivS09UVjnIMQJrtcga6+CcGEosaU5aQl0LtUtrXR2EbyYoZbiTFISFrF7pTSN2KoTc4Q5JWwhXlL/z6S1o4Ug80BhqfguYac2tBGMmKqRh+rNxSDpiPYXUq+AlSP1SuOZci9p+p6cO2AN/C4ZVjzH69uGy4dW0W2czp3U/pkblqSlBW09rOqnKikLk4PiZP12xcYWO8Wx9UfifZvk7/sEsT34v3ucz+OUyd3/eO1t3F71Pos/yyfVXckhP48tb5CNjvPwGSm+BuQUGAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="DELETE" query="source_id=0dadb102e48553107f443cb8b94643fc"/>
+    <sys_hub_sub_flow_instance_v2 action="DELETE" query="flow=1687f106e44553107f443cb8b94643bd"/>
+    <sys_hub_flow_logic_instance_v2 action="DELETE" query="flow=1687f106e44553107f443cb8b94643bd^sys_idNOT IN052db1cee44553107f443cb8b94643aa"/>
+    <sys_hub_flow_logic_instance_v2 action="DELETE">
+        <attributes/>
+        <block display_value="">4d2db1cee44553107f443cb8b94643a9</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - 30 Minute Not Reached Alert">1687f106e44553107f443cb8b94643bd</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:40:50</sys_created_on>
+        <sys_id>052db1cee44553107f443cb8b94643aa</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:43:01</sys_updated_on>
+        <ui_id>1cc48bb1-bb4b-40e5-a90d-24f7f98025d5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXW+bMBT9K5OfCYIA+XqrUlWatK1SW/Vlq9DFmMaawcwfSRnKf981H0m0Zlqq9XFv+Pje63MOx9ASaU1tjX6QV1rz54qsvj55hFcOw+eW8JysyBKSIgmDhEbTWTQNgukiDrNZlIXTPAIWz4hHKigZVlJZ5dxwWSG0BWEd1raLaElziILJgoXBJI7nxWQRzOgkWSZhHIZxMoe5f8eoVLmvDRir9/tvNgiivGY4r3rGaTnXtYDm8V2H0g0XuWKD7BoUqjBMkVX729alNgjImMDS9YkPZ6wxTe0gbVTPw60/Da33I4jEHZVp4BH2YpAzQxIFCM08UkKVg5GqISujLAKKQX5bieZQseGVwWnE1b5o/pO5SUHgKguGuijrdw/LdHC4h4trMIBULDVWDaV0IzllunckZwVYYdanWF9wW3cquxYDmRi7pbBl9aU3gxwGjC8UEauRBHNvhznug5DifiN3dyPLG151rgybQlIQhxUY9C6zxvFpCROsxEFpCXWNjqa1klveNSOX0n8WuPALIXd4qMu+D9QR99FY8G8Qv+7gR1DcqfiMY7AZs6BTTRWvR23d4WTvEd3otQCtjxrR3PSHdQx7xYO2tLfHtXSDrvDgLRtk7L3h1hUBFOGShufjBtGZaKUdcLx6r+/Nm0N/AYtXof/QZ/nP/N6S//Av+R+Qiy5AkvzP/z/n39HMQHOadv8JHOc+Qe94AZ5cgPtDD2ZTrpHbg8M+jn8nt9Fgojg9hXZSfXeqjtj+F0Z1fFvnBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="DELETE" query="attached_to=1687f106e44553107f443cb8b94643bd"/>
+    <sys_hub_flow_variable action="DELETE" query="model=1687f106e44553107f443cb8b94643bd"/>
+    <sys_documentation action="DELETE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_1687f106e44553107f443cb8b94643bd</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:16:50</sys_created_on>
+        <sys_id>25a73906e44553107f443cb8b9464308</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:16:50</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="DELETE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_1687f106e44553107f443cb8b94643bd</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:16:49</sys_created_on>
+        <sys_id>a1a7f506e44553107f443cb8b94643d7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:16:49</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="DELETE" query="name=var__m_sys_hub_flow_input_1687f106e44553107f443cb8b94643bd"/>
+    <sys_choice action="DELETE" query="name=var__m_sys_hub_flow_output_1687f106e44553107f443cb8b94643bd"/>
+    <sys_flow_trigger_plan action="DELETE" query="plan_id=1687f106e44553107f443cb8b94643bd"/>
+    <sys_flow_subflow_plan action="DELETE" query="plan_id=1687f106e44553107f443cb8b94643bd"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sys_hub_flow_1687f106e44553107f443cb8b94643bd</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_hub_flow"&gt;&lt;sys_hub_flow action="INSERT_OR_UPDATE"&gt;&lt;access&gt;public&lt;/access&gt;&lt;acls/&gt;&lt;active&gt;false&lt;/active&gt;&lt;allow_high_security_roles&gt;false&lt;/allow_high_security_roles&gt;&lt;annotation/&gt;&lt;attributes&gt;labelCacheCleanUpExecuted=true&lt;/attributes&gt;&lt;authored_on_release_version&gt;29000&lt;/authored_on_release_version&gt;&lt;callable_by_client_api&gt;false&lt;/callable_by_client_api&gt;&lt;category/&gt;&lt;compiler_build/&gt;&lt;copied_from/&gt;&lt;copied_from_name/&gt;&lt;description/&gt;&lt;display_name_after_preview/&gt;&lt;flow_priority&gt;MEDIUM&lt;/flow_priority&gt;&lt;generation_source/&gt;&lt;internal_name&gt;smartflow__30_minute_not_reached_alert&lt;/internal_name&gt;&lt;label_cache&gt;[{"name":"Created_1.current.sys_id","label":"Trigger - Record Created➛Incident Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_snc_smartflow_incident","column_name":"sys_id","choices":[{"label":null,"value":null,"order":0.0}],"usedInstances":{"839cda30-8e10-447f-806c-5951411457a7":[null]},"attributes":null},{"name":"bc70824a-08a1-465c-b4a9-31ed1d9d9a16.state","label":"1➛State","reference":null,"reference_display":"State","type":"choice","base_type":"choice","parent_table_name":null,"column_name":null,"choices":[{"label":null,"value":null,"order":0.0}],"usedInstances":{},"attributes":{"uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"choice","uiUniqueId":"2e334039-7a20-4ead-9148-909988f1a7e4"}},{"name":"bc70824a-08a1-465c-b4a9-31ed1d9d9a16.__action_status__","label":"1➛Action Status","reference":null,"reference_display":"Action Status","type":"object","base_type":"object","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"co_type_name":"FDACTIONSTATUS","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiType":"object","action_error_output":"true"}},{"name":"839cda30-8e10-447f-806c-5951411457a7.Record","label":"2➛Incident Record","reference":"x_snc_smartflow_incident","reference_display":"Incident Record","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":null,"usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created_1.current","label":"Trigger - Record Created➛Incident Record","reference":"x_snc_smartflow_incident","reference_display":"Incident","type":"reference","base_type":"reference","parent_table_name":null,"column_name":null,"choices":[{"label":null,"value":null,"order":0.0}],"usedInstances":{"cc2caa24-f43e-43d9-b659-b78acc12aa40":["condition"],"087d956b-22e9-4d52-942a-5c11f2ff47a1":["condition"],"bc70824a-08a1-465c-b4a9-31ed1d9d9a16":["record"]},"attributes":{"":""}},{"name":"839cda30-8e10-447f-806c-5951411457a7.Record.status","label":"2➛Incident Record➛Status","reference":"","reference_display":"Status","type":"choice","base_type":"choice","parent_table_name":"x_snc_smartflow_incident","column_name":"status","choices":[{"label":null,"value":null,"order":0}],"usedInstances":{"1cc48bb1-bb4b-40e5-a90d-24f7f98025d5":["condition"]},"attributes":null}]&lt;/label_cache&gt;&lt;latest_snapshot/&gt;&lt;master_snapshot/&gt;&lt;master_snapshot_digest/&gt;&lt;name&gt;SmartFlow - 30 Minute Not Reached Alert&lt;/name&gt;&lt;natlang/&gt;&lt;outputs/&gt;&lt;pre_compiled&gt;false&lt;/pre_compiled&gt;&lt;remote_trigger_id/&gt;&lt;run_as&gt;user&lt;/run_as&gt;&lt;run_with_roles/&gt;&lt;sc_callable&gt;false&lt;/sc_callable&gt;&lt;show_draft_actions&gt;false&lt;/show_draft_actions&gt;&lt;show_triggered_flows&gt;false&lt;/show_triggered_flows&gt;&lt;status&gt;draft&lt;/status&gt;&lt;substatus/&gt;&lt;sys_class_name&gt;sys_hub_flow&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:16:21&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;1687f106e44553107f443cb8b94643bd&lt;/sys_id&gt;&lt;sys_mod_count&gt;29&lt;/sys_mod_count&gt;&lt;sys_name&gt;SmartFlow - 30 Minute Not Reached Alert&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="SmartFlow" source="x_snc_smartflow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_hub_flow_1687f106e44553107f443cb8b94643bd&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:45:03&lt;/sys_updated_on&gt;&lt;type&gt;flow&lt;/type&gt;&lt;updation_source/&gt;&lt;version&gt;2&lt;/version&gt;&lt;version_record&gt;381ebd02e48553107f443cb8b94643a7&lt;/version_record&gt;&lt;/sys_hub_flow&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_variable_value action="delete_multiple" query="document_key=1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_hub_flow_stage action="delete_multiple" query="flow=1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_flow_cat_variable_model action="delete_multiple" query="id=1687f106e44553107f443cb8b94643bd^sys_idNOT IN9687f106e44553107f443cb8b94643be"/&gt;&lt;sys_flow_cat_variable_model action="INSERT_OR_UPDATE"&gt;&lt;id&gt;1687f106e44553107f443cb8b94643bd&lt;/id&gt;&lt;name&gt;SmartFlow - 30 Minute Not Reached Alert&lt;/name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:16:21&lt;/sys_created_on&gt;&lt;sys_id&gt;9687f106e44553107f443cb8b94643be&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_scope/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:16:21&lt;/sys_updated_on&gt;&lt;/sys_flow_cat_variable_model&gt;&lt;sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=9687f106e44553107f443cb8b94643be"/&gt;&lt;sys_hub_flow_input action="delete_multiple" query="model=1687f106e44553107f443cb8b94643bd^sys_idNOT IN65a7f506e44553107f443cb8b94643dc,9da7f506e44553107f443cb8b9464369"/&gt;&lt;sys_hub_flow_input action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;array&gt;false&lt;/array&gt;&lt;array_denormalized&gt;false&lt;/array_denormalized&gt;&lt;attributes&gt;element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name&lt;/attributes&gt;&lt;audit&gt;false&lt;/audit&gt;&lt;calculation&gt;&lt;![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]&gt;&lt;/calculation&gt;&lt;choice/&gt;&lt;choice_field/&gt;&lt;choice_table/&gt;&lt;column_label/&gt;&lt;comments/&gt;&lt;create_roles/&gt;&lt;default_value/&gt;&lt;defaultsort/&gt;&lt;delete_roles/&gt;&lt;dependent/&gt;&lt;dependent_on_field/&gt;&lt;display&gt;false&lt;/display&gt;&lt;dynamic_creation&gt;false&lt;/dynamic_creation&gt;&lt;dynamic_creation_script/&gt;&lt;dynamic_default_value/&gt;&lt;dynamic_ref_qual/&gt;&lt;element&gt;table_name&lt;/element&gt;&lt;element_reference&gt;false&lt;/element_reference&gt;&lt;foreign_database/&gt;&lt;formula/&gt;&lt;function_definition/&gt;&lt;function_field&gt;false&lt;/function_field&gt;&lt;help/&gt;&lt;hint/&gt;&lt;internal_type display_value=""&gt;table_name&lt;/internal_type&gt;&lt;label&gt;Table Name&lt;/label&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;max_length&gt;200&lt;/max_length&gt;&lt;model display_value="SmartFlow - 30 Minute Not Reached Alert"&gt;1687f106e44553107f443cb8b94643bd&lt;/model&gt;&lt;model_id&gt;1687f106e44553107f443cb8b94643bd&lt;/model_id&gt;&lt;model_table&gt;sys_hub_flow&lt;/model_table&gt;&lt;name&gt;var__m_sys_hub_flow_input_1687f106e44553107f443cb8b94643bd&lt;/name&gt;&lt;next_element/&gt;&lt;order&gt;101&lt;/order&gt;&lt;primary&gt;false&lt;/primary&gt;&lt;read_only&gt;false&lt;/read_only&gt;&lt;read_only_option/&gt;&lt;read_roles/&gt;&lt;reference/&gt;&lt;reference_cascade_rule/&gt;&lt;reference_floats&gt;false&lt;/reference_floats&gt;&lt;reference_key/&gt;&lt;reference_qual/&gt;&lt;reference_qual_condition/&gt;&lt;reference_type/&gt;&lt;sizeclass/&gt;&lt;spell_check&gt;false&lt;/spell_check&gt;&lt;staged&gt;false&lt;/staged&gt;&lt;sys_class_name&gt;sys_hub_flow_input&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:16:50&lt;/sys_created_on&gt;&lt;sys_id&gt;65a7f506e44553107f443cb8b94643dc&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_package/&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:16:50&lt;/sys_updated_on&gt;&lt;table_reference&gt;false&lt;/table_reference&gt;&lt;text_index&gt;false&lt;/text_index&gt;&lt;unique&gt;false&lt;/unique&gt;&lt;use_dependent_field&gt;false&lt;/use_dependent_field&gt;&lt;use_dynamic_default&gt;false&lt;/use_dynamic_default&gt;&lt;use_reference_qualifier&gt;simple&lt;/use_reference_qualifier&gt;&lt;virtual&gt;false&lt;/virtual&gt;&lt;virtual_type&gt;script&lt;/virtual_type&gt;&lt;widget/&gt;&lt;write_roles/&gt;&lt;xml_view&gt;false&lt;/xml_view&gt;&lt;/sys_hub_flow_input&gt;&lt;sys_hub_action_input_action_instance action="delete_multiple" query="action_input=65a7f506e44553107f443cb8b94643dc"/&gt;&lt;sys_hub_flow_input action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;array&gt;false&lt;/array&gt;&lt;array_denormalized&gt;false&lt;/array_denormalized&gt;&lt;attributes&gt;element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id&lt;/attributes&gt;&lt;audit&gt;false&lt;/audit&gt;&lt;calculation&gt;&lt;![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]&gt;&lt;/calculation&gt;&lt;choice/&gt;&lt;choice_field/&gt;&lt;choice_table/&gt;&lt;column_label/&gt;&lt;comments/&gt;&lt;create_roles/&gt;&lt;default_value/&gt;&lt;defaultsort/&gt;&lt;delete_roles/&gt;&lt;dependent&gt;table_name&lt;/dependent&gt;&lt;dependent_on_field&gt;table_name&lt;/dependent_on_field&gt;&lt;display&gt;false&lt;/display&gt;&lt;dynamic_creation&gt;false&lt;/dynamic_creation&gt;&lt;dynamic_creation_script/&gt;&lt;dynamic_default_value/&gt;&lt;dynamic_ref_qual/&gt;&lt;element&gt;current&lt;/element&gt;&lt;element_reference&gt;false&lt;/element_reference&gt;&lt;foreign_database/&gt;&lt;formula/&gt;&lt;function_definition/&gt;&lt;function_field&gt;false&lt;/function_field&gt;&lt;help/&gt;&lt;hint/&gt;&lt;internal_type display_value=""&gt;document_id&lt;/internal_type&gt;&lt;label&gt;Record&lt;/label&gt;&lt;mandatory&gt;true&lt;/mandatory&gt;&lt;max_length&gt;200&lt;/max_length&gt;&lt;model display_value="SmartFlow - 30 Minute Not Reached Alert"&gt;1687f106e44553107f443cb8b94643bd&lt;/model&gt;&lt;model_id&gt;1687f106e44553107f443cb8b94643bd&lt;/model_id&gt;&lt;model_table&gt;sys_hub_flow&lt;/model_table&gt;&lt;name&gt;var__m_sys_hub_flow_input_1687f106e44553107f443cb8b94643bd&lt;/name&gt;&lt;next_element/&gt;&lt;order&gt;100&lt;/order&gt;&lt;primary&gt;false&lt;/primary&gt;&lt;read_only&gt;false&lt;/read_only&gt;&lt;read_only_option/&gt;&lt;read_roles/&gt;&lt;reference/&gt;&lt;reference_cascade_rule/&gt;&lt;reference_floats&gt;false&lt;/reference_floats&gt;&lt;reference_key/&gt;&lt;reference_qual/&gt;&lt;reference_qual_condition/&gt;&lt;reference_type/&gt;&lt;sizeclass/&gt;&lt;spell_check&gt;false&lt;/spell_check&gt;&lt;staged&gt;false&lt;/staged&gt;&lt;sys_class_name&gt;sys_hub_flow_input&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:16:49&lt;/sys_created_on&gt;&lt;sys_id&gt;9da7f506e44553107f443cb8b9464369&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_package/&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:16:49&lt;/sys_updated_on&gt;&lt;table_reference&gt;false&lt;/table_reference&gt;&lt;text_index&gt;false&lt;/text_index&gt;&lt;unique&gt;false&lt;/unique&gt;&lt;use_dependent_field&gt;true&lt;/use_dependent_field&gt;&lt;use_dynamic_default&gt;false&lt;/use_dynamic_default&gt;&lt;use_reference_qualifier&gt;simple&lt;/use_reference_qualifier&gt;&lt;virtual&gt;false&lt;/virtual&gt;&lt;virtual_type&gt;script&lt;/virtual_type&gt;&lt;widget/&gt;&lt;write_roles/&gt;&lt;xml_view&gt;false&lt;/xml_view&gt;&lt;/sys_hub_flow_input&gt;&lt;sys_hub_action_input_action_instance action="delete_multiple" query="action_input=9da7f506e44553107f443cb8b9464369"/&gt;&lt;sys_hub_flow_output action="delete_multiple" query="model=1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=1687f106e44553107f443cb8b94643bd^sys_idNOT INbee9f90ae44553107f443cb8b94643ea"/&gt;&lt;sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;comment/&gt;&lt;display_text/&gt;&lt;flow display_value="SmartFlow - 30 Minute Not Reached Alert"&gt;1687f106e44553107f443cb8b94643bd&lt;/flow&gt;&lt;generation_source/&gt;&lt;name&gt;Created&lt;/name&gt;&lt;published_version/&gt;&lt;remote_sys_id/&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:26:45&lt;/sys_created_on&gt;&lt;sys_id&gt;bee9f90ae44553107f443cb8b94643ea&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_scope/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:26:45&lt;/sys_updated_on&gt;&lt;trigger_definition display_value="Created"&gt;798916a0c31322002841b63b12d3ae7c&lt;/trigger_definition&gt;&lt;trigger_inputs&gt;H4sIAAAAAAAA/91ZW2/iOBT+K1GediVGygVK6dssdLSVuq2WMrsPVTdyEhusMQ7jOOkwVf/72rmQm0OhIaO2T4jj23c+n/Md27l/0glwIdEv9GlAfcxxQPWBjimHjAKy2G6gaPLyplC0rQH1AQ/YVr9AgIRwoCMWrBdwvSGAw50xYD5k+oVpGAM9BiSCd9vwyheTiSkoWFem1bMuwvbf5d/in49DMdv2n4rRW2HiM0j1i/uHgb4BTMzC5RpPO7zXmH5Ll6h2xnLhszMAfAgMzzZtyzIM63xoume2a1q+DaCLxCgVFwqwXEGLtF3Xh8uGMhHwB4fUh/6OpSaZDAL/lpLCsBLOpT6twY8Q/xQrDw05GYMICg89mLbu/joZe6kZzQAHd5xFHo8YzMkJsAfDlBsfIhARPi3b0g63m8TfZAgHLslHByRa05uUFn03Qb5ZwhKFAgTcSFcldrG4jJK7VfA4z0F+wTShJXOSBB4gu3+Ac4bdiEs4T/ojoDx0eOAA33dKnF/ocmLJS+BDMivWE3a8XELmYLqJeKg/D/RwG04JCMMCtaDL+R7JRVMfstFO4nDqrRznMbzhnz2O4zy0nwdFzrCIigHOblubmZMQuaP8GocC3/2TIAN+j9K9+2QKbnLyMo9QHknziGoB1byICda4JqJFyxfTEpAywtDVGiwzt8TEBHq8FGLoa1j+9xcOQ0yXJWfasCQdmmDItowoZaobhodTikpzS+KaPzVxOYGymCZCLkSWMZa6Yhq2i0xjbIwA8m3D8KySsjThteLmtRCqKExu7EVdTqMtRZrsC5z67mQOGeU0OygL4moK5cQ8qySuEzTzRNCs56bS2kdJ7S6iU/OsGtj7XKspdJ5zr5Vo4MdAjPBzH49X3APFFpHgUch6d6FFAYNLFkTUryucXELD4rfSox+JdYH3bT+Koof2W7bNv781uS02JQ90QLe9CK2NTHcCh9AQ+moLaXVHk4nrAQuh8dkYWmZNaAtgSrQfS2BfiJhYFXJtYqvMgViVOkfIbAeADck9GmB3sc1iWim1adt7FdXHFaSOAM8cImWzoa1Lgn2Yt51WOhpLx4VYnF4+0PnEG5njsTcWtz8hH2gIXWAOrRGYjM/s81FNPhrg9gHnCq7KgnKdmn7JbVCESYKtRVi+pk1v4Gb4vlIkhJzLOtr58JEMB+l6pbovN1pL1C1gmtwk7aroqN1BUcWT54e+DiMBXzWOIQLJH8JeQSIPuTcB/aRA1+N1lIrb0SHEtSB7a4emWkTF1U3o4Y4Kh+ejCbLV2ocmKu0r4LUD/ziHqAOjKG6NR9Vp6tCcjpXS0Hr8eUVa1iKsfC7ac3A7FSnmyUmx+iPF7nxYzNO49WL+GrDvungmZ6WTVdCAQidAyhqAkZa9/0Jfc7caX0HBNhEXBrGyJmH0WKTSi0CjhAqzlh3IequOck/qpMwCTTRo7JfQ0k+JrMVN3y8M0B+D0chuuSJM6i8MKogvePBxCubR0RWrgnVv1Txu3vqcyrpZysVqMB1YEU/qtbosdvNaWRhf8rp7ydv3PqJA8R6L2SJ7Pa8Vr4QjJ0n7SnJm3z33KWCr/tW/QfxwQuo54Rownj1gejhhriGCV0VLVzH0kAcmFmz5Ym4YJTHMqanB5wqGyoKXDNNu0oaClH2Sl7J6iOKdv6eP5F0TAGEidtRJmQ6DiCUuzy+nt/OZ8+/nxfTPy7kzv7xbzK+mi8vZKxMkY+0LhkQGCI3WbpLNqsR5+B/+wibkXSIAAA==&lt;/trigger_inputs&gt;&lt;trigger_outputs/&gt;&lt;trigger_type&gt;record_create&lt;/trigger_type&gt;&lt;updation_source/&gt;&lt;/sys_hub_trigger_instance_v2&gt;&lt;sys_hub_action_instance_v2 action="delete_multiple" query="flow=1687f106e44553107f443cb8b94643bd^sys_idNOT INf7e73d06e44553107f443cb8b9464381,99dc798ee44553107f443cb8b94643b1,0dadb102e48553107f443cb8b94643fc"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Wait For Condition"&gt;89ce8a4187120010663ca1bb36cb0be3&lt;/action_type&gt;&lt;action_type_parent/&gt;&lt;attributes/&gt;&lt;comment/&gt;&lt;compiled_snapshot/&gt;&lt;display_text/&gt;&lt;flow display_value="SmartFlow - 30 Minute Not Reached Alert"&gt;1687f106e44553107f443cb8b94643bd&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;1&lt;/order&gt;&lt;parent_ui_id/&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:18:05&lt;/sys_created_on&gt;&lt;sys_id&gt;f7e73d06e44553107f443cb8b9464381&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:21:08&lt;/sys_updated_on&gt;&lt;ui_id&gt;bc70824a-08a1-465c-b4a9-31ed1d9d9a16&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+2YXU/jOBSG/wqb67prJ06a9G7UghaJGaTSnb2YHUWOP6glN+kkDgOL+O9rJ6ZNm9KBmfYC7UpIkOOPvH7PeepDvzx6knljDzLKY4JRPEI+hAhGUUAJyrIgohnMBPYGXk6W3MzUcsmLWqdCkVsTvSOqtmFk/mayWiny8NmFdGl+DTy6kIqVPPfGX74OvBUpzT6al974cWfotUIUybgyU89zkil+5gS9qFA/rGw0KwrFSe4CV26PudH4+wVRlVValMzqwgOP32ueM24ECTs28JYkZ0QX5cM6UnLCrnO1CSxkrs2Onp18X8l/zEsxtPMEN0ekvB1bP6bOrTYspkSTG+MY1XXpptJFISmvWnMYF6RWetKNtROuV1oWebtEW0fc6kLVy/xTa4m33uA5OSZSV0YEX9mDWuXuGOJmUXyfPau8kHnjiRtUBSVq/US0LmVWa6vn0avl/CVjueJL8450SVYrmd+mq7K4k82+RuZyeKvMw1Co4rvRU8nbfEioPdPQWE6GFyY+bcKfSSntAT+abczigXvlVnJr+Wcuv9X80hYTpSSGNCQgCSgHOMooiAUVIOBZKIIwi7MR9J4GXvVQTRSpqo1bJk3pt9qetfXOuZS2RtsltJQr/cHovOPOkKeBgylGB2tY9Eu1ogvOasU7QPV5ejNLr9DxzNLNRsDL0hxJm4reZmnWiTuUoqOhFEO4AxNd5l1x+8DqnOpdAiZuOCnp4kJyZfPZZOYwdt0cnJy6biFsc+f7KGCcAsRgDLAf+SAO8AiMkjiD2JReFvATcEcP3x1Jv7hZXZImuZ2LLBlBAJH5OYNwHMAxhH0UA3j2UeZNCt4K5StEPkM53ah7WbeDssnmbvyqv5EDM/z/jvv1O65j66lYW5h1U/JQbdqpNX29jO9cfRyRUZiBJObEIJggQBLsgyTiI45FHAUkOQGCODlU3bzTR5acmlrsgPf4ODH1pjlL0ZDWpUmNfno6wi34Cklq/enpNO1qdJCxgtZNmiXbJcyNnF1ON5Chw5DZhL6OscB/R4y1xzoWYlu+nvxG206wkMqUVdqYkVZFXTbmz84n17Np+teH+eSP81k6O7+Zzy4n8/PpLoJYCBSgKAIIwQBglEUWxhBAHhIc+jgKI/8nEGzlNBX6azB2+lBa5Exaq6oOkJUmuq5++7uGMGBWgrG8z+MLs47KaLdTnXSl7pPvWO3FrvZt4EgNjkUq7rWp/x1Wt4w9Oapb+d3ijrM4ykLTeHIRm+4zGMUgQb4PoogwhDBlAp6Yu/BgNZNOP7fZc8PdfVrlNK2WpNSNQTKnsklXj73Lzcgbefuxwmfe5k157VfsUOvFrrprzz61Aw41/42dZ1uie/8jfEegHfnLla6vJydtK72yStvSd2YI9xXPFoE+ipMYZwEIMhwCnAgBYhhjgDmBNPTZCCN6xObz678Lz7UpxhQAAA==&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=f7e73d06e44553107f443cb8b9464381"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Look Up Record"&gt;9d09f99587003300663ca1bb36cb0ba3&lt;/action_type&gt;&lt;action_type_parent/&gt;&lt;attributes/&gt;&lt;comment/&gt;&lt;compiled_snapshot/&gt;&lt;display_text/&gt;&lt;flow display_value="SmartFlow - 30 Minute Not Reached Alert"&gt;1687f106e44553107f443cb8b94643bd&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;2&lt;/order&gt;&lt;parent_ui_id/&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:39:29&lt;/sys_created_on&gt;&lt;sys_id&gt;99dc798ee44553107f443cb8b94643b1&lt;/sys_id&gt;&lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:40:45&lt;/sys_updated_on&gt;&lt;ui_id&gt;839cda30-8e10-447f-806c-5951411457a7&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+VX227jNhD9FUHPjitZvuatcGAgwHYDbNK8bBcEJVIxUZrSklQSx/C/d0hKlteWL2q8RRZ9MkQOOWdmzpmhv658Rvxrf0CCSTqZDMajIIiiIBgOowSHcRwNkziI49Dv+AIvKFiqTGqklzmFpWfMi80aVgksEaZyjpeP5Q72dOa9wXoyZ5xIKvzrr986fo4l3Kap9K9XO1vnwuE4phxM78G39+DwNEC0P9fgI2NJ9f2pPDqtFjNJDJSo49NXTQWhgCHFXNGOv8CCYJ3J5WZFUkzuBK8X5kxouM03xq+KvYG/qGfsUgpRJdTtbT5RmSK3nN5gje+1LBJdyNLUgVWQj9UmzE0iG3Jewg/Wndr+zdjjXXtCtw+Ea8g3oSkuuJ7+O59hW58949MFeJdrlkHV/cjUBce8Cj/jxUJ8drX0NwgfG8jmdm4OcK5QkGyam4KaCpXlSu/n2cuXqhozJiyucpNnCeabL6y1ZHGhTV5WfkpQyigniAnOhPEEZTP0oZwuwANa4Dxn4gnlMntm9laIZdF94vDRTXn2YnLBnkQXJybyLhALd2ewfmOXH7FkJgt/wDVwuGMczuFo6Q+pRLJcoxdGnqiuvVdWJNMvmP/dtF8yDlWFsuH5646vlmrKsVJ1soGm6HthcuBSX2YP2ULZIxbF7xDBMy0TZThgZRselS0mOxJ1hd7iy37/aN05zoBQZeHOMNKLl4dQla3D1dxa/Ng+ZmbD++w2KnpfrIWMg8u0kCaJ70uwlQL3pWWo9usoqz3xXW5OsX9ydGhNap6xFC0gnyznFEmaAHcUwpKiNCsEQS6GLVmYZKdMKl0a78vkC4XSCy8DTnl6Tj1r7W2sW0rodByVhG5Trwqk9KY8CMSzgXibQNqF3WZk9y+mt/6F9FaPwxlm3FZDaZpvlZNKmckDY/tEIY8w4syZfiao8KKg3j/0myTQOPxPYL3wk+Cj9KdTrSmhOO738HAUhWEQhAEZBePRKBwP43SIR/201ihCSiTwloCbU6AKXI8qalR1Dvb7j3tQtG00Z6CqKHiTib+KIOiNtGdgQX29CtZp4GVDibOMUyx2OsoDTJrfZiX+kq+DD9dV/pMp/l41FOzhUGJ/1hPZufyhuAX7U7DvBb01FBvToDcOSXI1HoWjq35KhlcTggdXeBIPRhGhST/9GQ9hMjj6Ct16CiSZIMyEqrb/Ny0VYsQQPiKr1RSIpilBYTcpJNREd93+er0vxBYn22n1jIgqrU63Q2oKsxrwu2ufmi6oBtIFJRn8SqJ859P6o0yoAy9oF51bs8yrSw9fx2xBg+tab0efrLhfE9HhqKX2aseGWmCpbRaYSJhN/J60buudltI5Da6SzkOJbgdsKRj72fRP1B7b+Sca/D//iX7MFx0AYhwYglwJVVZIm8pnlPBC2Q2JhSr/Al1uHn37BwSFRqzgFQAA&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=99dc798ee44553107f443cb8b94643b1"/&gt;&lt;sys_hub_action_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;action_type display_value="Create Record"&gt;2de05916c31332002841b63b12d3aee1&lt;/action_type&gt;&lt;action_type_parent/&gt;&lt;attributes/&gt;&lt;comment/&gt;&lt;compiled_snapshot/&gt;&lt;display_text/&gt;&lt;flow display_value="SmartFlow - 30 Minute Not Reached Alert"&gt;1687f106e44553107f443cb8b94643bd&lt;/flow&gt;&lt;generation_source/&gt;&lt;order&gt;4&lt;/order&gt;&lt;parent_ui_id&gt;1cc48bb1-bb4b-40e5-a90d-24f7f98025d5&lt;/parent_ui_id&gt;&lt;sys_class_name&gt;sys_hub_action_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:43:01&lt;/sys_created_on&gt;&lt;sys_id&gt;0dadb102e48553107f443cb8b94643fc&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:44:53&lt;/sys_updated_on&gt;&lt;ui_id&gt;7127978c-f504-468c-b324-ef5e8b9267a1&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/9VTTW/bMAz9K4HOhmHHXdDmNrTIqU2BpcilKAzaohMBsuxJchov6H8fJX8FWYttQC/1SaRI6r1nvucTE5wt2YJjdHMTL/IkTpJ5FM2vr+JskWTxnCeAccYCpqBEqjyAbNBQ7A+UoCMXppbQbqdMvheSa1Rs+fwSsBo0NVvUbHm6uPrX1yVkKKl0JVBy8w4c29YutlgSFItpB6/L3/fNT/3lbNtfVpo7UHHA8GhRcSQ0BUiDAStBcbCVbtnS6oYSGoE/KtmOFXuhbMe2hKMRv+j5eBH5z1UXSCTzXo8xTHutunRxBxY2ND+3jR6lq0ROlLw8HAtopL09z3UFj7UVlepaLGRy6K5kU6p1Jw4bB5z9msYQCKwdW4e/I1ds9tXrjwHkSiivS09UVjnIMQJrtcga6+CcGEosaU5aQl0LtUtrXR2EbyYoZbiTFISFrF7pTSN2KoTc4Q5JWwhXlL/z6S1o4Ug80BhqfguYac2tBGMmKqRh+rNxSDpiPYXUq+AlSP1SuOZci9p+p6cO2AN/C4ZVjzH69uGy4dW0W2czp3U/pkblqSlBW09rOqnKikLk4PiZP12xcYWO8Wx9UfifZvk7/sEsT34v3ucz+OUyd3/eO1t3F71Pos/yyfVXckhP48tb5CNjvPwGSm+BuQUGAAA=&lt;/values&gt;&lt;/sys_hub_action_instance_v2&gt;&lt;sys_hub_alias_mapping action="delete_multiple" query="source_id=0dadb102e48553107f443cb8b94643fc"/&gt;&lt;sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=1687f106e44553107f443cb8b94643bd^sys_idNOT IN052db1cee44553107f443cb8b94643aa"/&gt;&lt;sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE"&gt;&lt;attributes/&gt;&lt;block display_value=""&gt;4d2db1cee44553107f443cb8b94643a9&lt;/block&gt;&lt;comment/&gt;&lt;connected_to/&gt;&lt;decision_table/&gt;&lt;display_text/&gt;&lt;flow display_value="SmartFlow - 30 Minute Not Reached Alert"&gt;1687f106e44553107f443cb8b94643bd&lt;/flow&gt;&lt;flow_variables_assigned/&gt;&lt;generation_source/&gt;&lt;logic_definition display_value="If"&gt;af4e1945c3e232002841b63b12d3ae3e&lt;/logic_definition&gt;&lt;order&gt;3&lt;/order&gt;&lt;outputs_assigned/&gt;&lt;parent_ui_id/&gt;&lt;sys_class_name&gt;sys_hub_flow_logic_instance_v2&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:40:50&lt;/sys_created_on&gt;&lt;sys_id&gt;052db1cee44553107f443cb8b94643aa&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:43:01&lt;/sys_updated_on&gt;&lt;ui_id&gt;1cc48bb1-bb4b-40e5-a90d-24f7f98025d5&lt;/ui_id&gt;&lt;updation_source/&gt;&lt;values&gt;H4sIAAAAAAAA/+1VXW+bMBT9K5OfCYIA+XqrUlWatK1SW/Vlq9DFmMaawcwfSRnKf981H0m0Zlqq9XFv+Pje63MOx9ASaU1tjX6QV1rz54qsvj55hFcOw+eW8JysyBKSIgmDhEbTWTQNgukiDrNZlIXTPAIWz4hHKigZVlJZ5dxwWSG0BWEd1raLaElziILJgoXBJI7nxWQRzOgkWSZhHIZxMoe5f8eoVLmvDRir9/tvNgiivGY4r3rGaTnXtYDm8V2H0g0XuWKD7BoUqjBMkVX729alNgjImMDS9YkPZ6wxTe0gbVTPw60/Da33I4jEHZVp4BH2YpAzQxIFCM08UkKVg5GqISujLAKKQX5bieZQseGVwWnE1b5o/pO5SUHgKguGuijrdw/LdHC4h4trMIBULDVWDaV0IzllunckZwVYYdanWF9wW3cquxYDmRi7pbBl9aU3gxwGjC8UEauRBHNvhznug5DifiN3dyPLG151rgybQlIQhxUY9C6zxvFpCROsxEFpCXWNjqa1klveNSOX0n8WuPALIXd4qMu+D9QR99FY8G8Qv+7gR1DcqfiMY7AZs6BTTRWvR23d4WTvEd3otQCtjxrR3PSHdQx7xYO2tLfHtXSDrvDgLRtk7L3h1hUBFOGShufjBtGZaKUdcLx6r+/Nm0N/AYtXof/QZ/nP/N6S//Av+R+Qiy5AkvzP/z/n39HMQHOadv8JHOc+Qe94AZ5cgPtDD2ZTrpHbg8M+jn8nt9Fgojg9hXZSfXeqjtj+F0Z1fFvnBgAA&lt;/values&gt;&lt;workflow_reference/&gt;&lt;/sys_hub_flow_logic_instance_v2&gt;&lt;sys_hub_pill_compound action="delete_multiple" query="attached_to=1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_hub_flow_variable action="delete_multiple" query="model=1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_documentation action="INSERT_OR_UPDATE"&gt;&lt;element&gt;table_name&lt;/element&gt;&lt;help/&gt;&lt;hint/&gt;&lt;label&gt;Table Name&lt;/label&gt;&lt;language&gt;en&lt;/language&gt;&lt;name&gt;var__m_sys_hub_flow_input_1687f106e44553107f443cb8b94643bd&lt;/name&gt;&lt;plural/&gt;&lt;sys_class_name&gt;sys_documentation&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:16:50&lt;/sys_created_on&gt;&lt;sys_id&gt;25a73906e44553107f443cb8b9464308&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_package display_value="SmartFlow" source="x_snc_smartflow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:16:50&lt;/sys_updated_on&gt;&lt;url/&gt;&lt;url_target/&gt;&lt;/sys_documentation&gt;&lt;sys_documentation action="INSERT_OR_UPDATE"&gt;&lt;element&gt;current&lt;/element&gt;&lt;help/&gt;&lt;hint/&gt;&lt;label&gt;Record&lt;/label&gt;&lt;language&gt;en&lt;/language&gt;&lt;name&gt;var__m_sys_hub_flow_input_1687f106e44553107f443cb8b94643bd&lt;/name&gt;&lt;plural/&gt;&lt;sys_class_name&gt;sys_documentation&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 16:16:49&lt;/sys_created_on&gt;&lt;sys_id&gt;a1a7f506e44553107f443cb8b94643d7&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_package display_value="SmartFlow" source="x_snc_smartflow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name/&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:16:49&lt;/sys_updated_on&gt;&lt;url/&gt;&lt;url_target/&gt;&lt;/sys_documentation&gt;&lt;sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_flow_trigger_plan action="delete_multiple" query="plan_id=1687f106e44553107f443cb8b94643bd"/&gt;&lt;sys_flow_subflow_plan action="delete_multiple" query="plan_id=1687f106e44553107f443cb8b94643bd"/&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>374671647</payload_hash>
+        <record_name>SmartFlow - 30 Minute Not Reached Alert</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:45:03</sys_created_on>
+        <sys_id>0f1e3142e48553107f443cb8b94643be</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a260d815940000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:45:03</sys_updated_on>
+        <type>Flow</type>
+        <update_guid>031e3142698553104d655e2c51c613be</update_guid>
+        <update_guid_history>031e3142698553104d655e2c51c613be:374671647,e3adf1026f8553106c5c60e20350f4f9:135968128,818dbdcef9455310e280ac9fc40e2f85:-642040272,a22df1ce6645531053e7cb411883e38f:1140064808,b91d71ce49455310efc517e8888d5889:-360337043,3bdcf98ed1455310140bdae4c24f8c1e:687074523,9fcc798e3a455310f424025bfba18c0a:672826392,b82c354ecb455310006da0370680f0aa:477154962,aaabb50e234553103dd4193c5b6b98d1:2062722402,11da7d8a444553108d9b1c95aec6762f:-11758654,84aa358a0c455310a98cd4730f2f00c8:2077816498,687a318ae845531083c093566561b247:-192854590,e8f97d0aad45531022f224cf15cb910e:258013621,87b9b50a2945531095b807b5b7ca731a:-602815960,91693dc691455310b7cd2437910f9949:-216013538,3ff831c6684553107bc0d800bde566be:943581239,a1c8b986d5455310d1ce05d92a5cef06:-521696525,8ba8b586434553108cbb6b392739e0e1:1091991202,e6f7b146a34553104f3ec038bc58938e:878141407,73b7f9067e4553101495a1123082037c:-1482328907,37a739067d455310209c35bbbdd857ce:1873698998,ee87f1062b455310b8f8873d88bc5bc4:425659942</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 05:32:14</sys_created_on>
+        <sys_db_object display_value="" name="sys_hub_flow">sys_hub_flow</sys_db_object>
+        <sys_id>0d68f7d8364244f497d23de120f96410</sys_id>
+        <sys_metadata>1687f106e44553107f443cb8b94643bd</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SmartFlow - 30 Minute Not Reached Alert</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sys_hub_flow_1687f106e44553107f443cb8b94643bd</sys_update_name>
+        <sys_update_version display_value="sys_hub_flow_1687f106e44553107f443cb8b94643bd">0f1e3142e48553107f443cb8b94643be</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 05:32:14</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

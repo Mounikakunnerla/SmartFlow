@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="DELETE">
+        <aria_label/>
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>SmartFlow Incident - Container 2</name>
+        <order>2</order>
+        <semantic_tag/>
+        <sp_page display_value="smartflow_incident">7fabc350c50553107f44282cdb215030</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 03:31:54</sys_created_on>
+        <sys_id>ad326ee4590113107f445e9fe38bfd7b</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>SmartFlow Incident - Container 2</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_container_ad326ee4590113107f445e9fe38bfd7b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 03:31:59</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_container_ad326ee4590113107f445e9fe38bfd7b</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container"><sp_container action="INSERT_OR_UPDATE"><aria_label/><background_color/><background_image/><background_style>default</background_style><bootstrap_alt>false</bootstrap_alt><class_name/><container_class_name/><name>SmartFlow Incident - Container 2</name><order>2</order><semantic_tag/><sp_page display_value="smartflow_incident">7fabc350c50553107f44282cdb215030</sp_page><subheader>false</subheader><sys_class_name>sp_container</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 03:31:54</sys_created_on><sys_id>ad326ee4590113107f445e9fe38bfd7b</sys_id><sys_mod_count>1</sys_mod_count><sys_name>SmartFlow Incident - Container 2</sys_name><sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package><sys_policy/><sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope><sys_update_name>sp_container_ad326ee4590113107f445e9fe38bfd7b</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 03:31:59</sys_updated_on><title/><width>container</width></sp_container></record_update>]]></payload>
+        <payload_hash>1888772119</payload_hash>
+        <record_name>SmartFlow Incident - Container 2</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 03:31:59</sys_created_on>
+        <sys_id>ea32aee4590113107f445e9fe38bfd68</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2496890110000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 03:31:59</sys_updated_on>
+        <type>Container</type>
+        <update_guid>2232aee4a0011310008a5b790143b568</update_guid>
+        <update_guid_history>2232aee4a0011310008a5b790143b568:1888772119,e5326ee4b901131074dd7fbc99b9397d:-1093056714</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="SmartFlow Incident - Container 2">0c42aee4590113107f445e9fe38bfdba</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 03:32:04</sys_created_on>
+        <sys_db_object display_value="" name="sp_container">sp_container</sys_db_object>
+        <sys_id>08afa55bc37a45148f1598546f053a59</sys_id>
+        <sys_metadata>ad326ee4590113107f445e9fe38bfd7b</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SmartFlow Incident - Container 2</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_container_ad326ee4590113107f445e9fe38bfd7b</sys_update_name>
+        <sys_update_version display_value="sp_container_ad326ee4590113107f445e9fe38bfd7b">ea32aee4590113107f445e9fe38bfd68</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 03:32:04</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

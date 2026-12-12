@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_snc_smartflow_incident</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>SmartFlow Incident Notifications</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[
+(function executeRule(current, previous) {
+
+    // =====================================
+    // 1. CONFIGURATION
+    // =====================================
+
+    var NOTIFICATION_TABLE =
+        'x_snc_smartflow_smartflow_notifications';
+
+    var SUPERVISOR_GROUP =
+        'SmartFlow Supervisor';
+
+    var DEPARTMENT_GROUPS = [
+        'SmartFlow Traffic Police',
+        'SmartFlow Road Maintenance',
+        'SmartFlow Traffic Control',
+        'SmartFlow Signal Maintenance',
+        'SmartFlow Road Assistance'
+    ];
+
+    var incidentId = current.getUniqueValue();
+
+    // Generated SFI Incident Number
+    var incidentNumber =
+        current.getValue('number') || 'Incident';
+
+    var assignedGroupId =
+        current.getValue('assignment_group');
+
+    var assignedGroupName =
+        current.getDisplayValue('assignment_group') || 'Unassigned';
+
+
+    // =====================================
+    // 2. CREATE NOTIFICATION
+    // =====================================
+
+    function createNotification(userId, message, eventType) {
+
+        if (!userId) {
+            return;
+        }
+
+        var user = new GlideRecord('sys_user');
+
+        if (
+            !user.get(userId) ||
+            user.getValue('active') != '1'
+        ) {
+            return;
+        }
+
+        var notification =
+            new GlideRecord(NOTIFICATION_TABLE);
+
+        if (!notification.isValid()) {
+
+            gs.error(
+                'SmartFlow: Notification table not found: ' +
+                NOTIFICATION_TABLE
+            );
+
+            return;
+        }
+
+        notification.initialize();
+
+        notification.setValue('recipient', userId);
+        notification.setValue('incident', incidentId);
+        notification.setValue('message', message);
+        notification.setValue('event_type', eventType);
+        notification.setValue('read', false);
+
+        var insertedId = notification.insert();
+
+        if (!insertedId) {
+            gs.error(
+                'SmartFlow: Notification creation failed for ' +
+                incidentNumber
+            );
+        }
+    }
+
+
+    // =====================================
+    // 3. NOTIFY SUPERVISORS
+    // =====================================
+
+    function notifySupervisors(message, eventType) {
+
+        var supervisorGroup =
+            new GlideRecord('sys_user_group');
+
+        supervisorGroup.addQuery(
+            'name',
+            SUPERVISOR_GROUP
+        );
+
+        supervisorGroup.setLimit(1);
+        supervisorGroup.query();
+
+        if (!supervisorGroup.next()) {
+
+            gs.error(
+                'SmartFlow: Supervisor group not found.'
+            );
+
+            return;
+        }
+
+        var supervisorGroupId =
+            supervisorGroup.getUniqueValue();
+
+        var members =
+            new GlideRecord('sys_user_grmember');
+
+        members.addQuery(
+            'group',
+            supervisorGroupId
+        );
+
+        members.query();
+
+        while (members.next()) {
+
+            createNotification(
+                members.getValue('user'),
+                message,
+                eventType
+            );
+        }
+    }
+
+
+    // =====================================
+    // 4. NOTIFY DEPARTMENT EMPLOYEES
+    // =====================================
+
+    function notifyDepartment(message, eventType) {
+
+        if (!assignedGroupId) {
+            return;
+        }
+
+        var group =
+            new GlideRecord('sys_user_group');
+
+        if (!group.get(assignedGroupId)) {
+            return;
+        }
+
+        var groupName =
+            String(group.getValue('name') || '').trim();
+
+        if (DEPARTMENT_GROUPS.indexOf(groupName) == -1) {
+            return;
+        }
+
+        var members =
+            new GlideRecord('sys_user_grmember');
+
+        members.addQuery(
+            'group',
+            assignedGroupId
+        );
+
+        members.query();
+
+        while (members.next()) {
+
+            createNotification(
+                members.getValue('user'),
+                message,
+                eventType
+            );
+        }
+    }
+
+
+    // =====================================
+    // 5. DETECT INSERT / UPDATE
+    // =====================================
+
+    var isInsert =
+        current.operation() == 'insert';
+
+    var isUpdate =
+        current.operation() == 'update';
+
+    var assignmentChanged = false;
+
+    if (isInsert) {
+
+        assignmentChanged = !!assignedGroupId;
+
+    } else if (isUpdate) {
+
+        assignmentChanged =
+            current.assignment_group.changes();
+    }
+
+
+    // =====================================
+    // 6. NEW INCIDENT / REASSIGNMENT
+    // =====================================
+
+    if (assignmentChanged && assignedGroupId) {
+
+        var assignmentMessage =
+            'Incident ' + incidentNumber +
+            ' assigned to ' + assignedGroupName + '.';
+
+        // Notify assigned department employees
+        notifyDepartment(
+            assignmentMessage,
+            'assigned'
+        );
+
+        // Notify supervisor
+        if (isInsert) {
+
+            notifySupervisors(
+                assignmentMessage,
+                'assigned'
+            );
+
+        } else {
+
+            var reassignmentMessage =
+                'Incident ' + incidentNumber +
+                ' assigned to ' + assignedGroupName + '.';
+
+            notifySupervisors(
+                reassignmentMessage,
+                'reassigned'
+            );
+        }
+    }
+
+
+    // =====================================
+    // 7. STATUS CHANGE NOTIFICATIONS
+    // Pending -> Reached -> Resolved
+    // =====================================
+
+    if (
+        isUpdate &&
+        current.isValidField('status') &&
+        current.status.changes()
+    ) {
+
+        var incidentStatus =
+            String(
+                current.getValue('status') || ''
+            ).toLowerCase().trim();
+
+
+        // ---------------------------------
+        // REACHED / ACTIVE
+        // ---------------------------------
+
+        if (incidentStatus == 'reached') {
+
+            var reachedMessage =
+                'Incident ' + incidentNumber +
+                ' reached by ' + assignedGroupName + '.';
+
+            notifySupervisors(
+                reachedMessage,
+                'reached'
+            );
+        }
+
+
+        // ---------------------------------
+        // RESOLVED / COMPLETED
+        // ---------------------------------
+
+        else if (incidentStatus == 'resolved') {
+
+            var resolvedMessage =
+                'Incident ' + incidentNumber +
+                ' resolved by ' + assignedGroupName + '.';
+
+            notifySupervisors(
+                resolvedMessage,
+                'resolved'
+            );
+        }
+    }
+
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 15:03:37</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>4ccc10b5e0c953107f449492a03a4aed</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>SmartFlow Incident Notifications</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sys_script_4ccc10b5e0c953107f449492a03a4aed</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 17:32:22</sys_updated_on>
+        <template/>
+        <when>after</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=4ccc10b5e0c953107f449492a03a4aed"/>
+</record_update>

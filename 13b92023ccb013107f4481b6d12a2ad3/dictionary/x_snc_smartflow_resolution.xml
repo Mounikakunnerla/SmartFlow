@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="e9bb4254c54513107f44282cdb215003" label="Resolution" max_length="40" name="x_snc_smartflow_resolution" type="collection">
+        <element label="Resolution Notes" max_length="40" name="resolution_notes" type="string"/>
+        <element choice="1" label="Closure Code" mandatory="true" max_length="40" name="closure_code" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Invalid Report" sequence="3" value="4"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="2" value="3"/>
+                <element inactive_on_update="false" label="Resolved" sequence="0" value="1"/>
+                <element inactive_on_update="false" label="Duplicate" sequence="1" value="2"/>
+            </choice>
+        </element>
+        <element label="Resolution Time" mandatory="true" max_length="40" name="resolution_time" type="glide_date_time"/>
+        <element choice="1" label="Status" mandatory="true" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Closed" sequence="1" value="2"/>
+                <element inactive_on_update="false" label="Resolved" sequence="0" value="1"/>
+                <element inactive_on_update="false" label="Reopened" sequence="2" value="3"/>
+            </choice>
+        </element>
+        <element label="Resolved By" mandatory="true" max_length="32" name="resolved_by" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="resolved_by"/>
+        </index>
+    </element>
+</database>

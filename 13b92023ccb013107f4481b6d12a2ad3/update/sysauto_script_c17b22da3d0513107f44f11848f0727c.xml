@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>true</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 00:00:00</entered_time>
+        <max_drift/>
+        <name>SmartFlow 30 Min Escalation</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month>1</run_month>
+        <run_period>1970-01-01 00:01:00</run_period>
+        <run_start>2026-12-11 14:41:39</run_start>
+        <run_time>1970-01-01 00:00:00</run_time>
+        <run_type>periodically</run_type>
+        <run_weekinmonth>1</run_weekinmonth>
+        <script><![CDATA[
+(function executeEscalation() {
+
+    var incident = new GlideRecord('x_snc_smartflow_incident');
+    incident.addQuery('status', 'pending');
+    incident.addQuery('assignment_group', 'ISNOTEMPTY');
+    incident.addQuery('sla_due_time', '<=', gs.nowDateTime());
+    incident.addQuery('escalation_sent', false);
+    incident.query();
+
+    while (incident.next()) {
+
+        var group = new GlideRecord('sys_user_group');
+        group.addQuery('name', 'SmartFlow Supervisor');
+        group.query();
+
+        if (!group.next()) {
+            gs.error('SmartFlow Supervisor group not found');
+            continue;
+        }
+
+        var members = new GlideRecord('sys_user_grmember');
+        members.addQuery('group', group.getUniqueValue());
+        members.addQuery('user.active', true);
+        members.query();
+
+        var sent = false;
+
+        while (members.next()) {
+
+            var notification = new GlideRecord(
+                'x_snc_smartflow_smartflow_notifications'
+            );
+
+            notification.initialize();
+            notification.setValue('recipient', members.getValue('user'));
+            notification.setValue('read', false);
+            notification.setValue('message',
+                'Department is not reached the incident location within 30 minutes. Please take necessary action. Incident: ' +
+                incident.getValue('number'));
+            notification.setValue('event_type', 'escalation');
+            notification.setValue('incident', incident.getUniqueValue());
+
+            notification.insert();
+            sent = true;
+        }
+
+        if (sent) {
+            incident.setValue('escalation_sent', true);
+            incident.update();
+        }
+    }
+
+})();
+]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 14:43:56</sys_created_on>
+        <sys_id>c17b22da3d0513107f44f11848f0727c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>SmartFlow 30 Min Escalation</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sysauto_script_c17b22da3d0513107f44f11848f0727c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 14:46:28</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

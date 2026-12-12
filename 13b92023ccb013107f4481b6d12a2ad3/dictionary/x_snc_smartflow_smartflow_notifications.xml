@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="3b8610b9e08953107f449492a03a4ac3" label="SmartFlow Notifications" max_length="40" name="x_snc_smartflow_smartflow_notifications" type="collection">
+        <element label="Read" max_length="40" name="read" type="boolean"/>
+        <element choice="1" label="Event Type" max_length="40" name="event_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Escalation" sequence="5" value="escalation"/>
+                <element inactive_on_update="false" label="Incident Reassigned" sequence="4" value="reassigned"/>
+                <element inactive_on_update="false" label="Reached Location" sequence="2" value="reached"/>
+                <element inactive_on_update="false" label="New Incident Assigned" sequence="0" value="assigned"/>
+                <element inactive_on_update="false" label="Incident Resolved" sequence="3" value="resolved"/>
+                <element inactive_on_update="false" label="Incident Accepted" sequence="1" value="accepted"/>
+            </choice>
+        </element>
+        <element label="Message" max_length="255" name="message" type="string"/>
+        <element label="Incident" max_length="32" name="incident" reference="x_snc_smartflow_incident" type="reference"/>
+        <element label="Created" max_length="40" name="created" type="glide_date_time"/>
+        <element label="Recipient" max_length="32" name="recipient" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="incident"/>
+        </index>
+        <index name="index2">
+            <element name="recipient"/>
+        </index>
+    </element>
+</database>

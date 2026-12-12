@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="DELETE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 09:11:56</sys_created_on>
+        <sys_id>4543547365b013107f44807e17dd3516</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_smartflow_smartflow_incident.x_snc_smartflow.smartflow_incident_user</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_security_acl display_value="x_snc_smartflow_smartflow_incident">4143547365b013107f44807e17dd350d</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_4543547365b013107f44807e17dd3516</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 09:11:56</sys_updated_on>
+        <sys_user_role display_value="x_snc_smartflow.smartflow_incident_user" name="x_snc_smartflow.smartflow_incident_user">e0439c3365b013107f44807e17dd35d7</sys_user_role>
+    </sys_security_acl_role>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sys_security_acl_role_4543547365b013107f44807e17dd3516</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-03 09:11:56</sys_created_on><sys_id>4543547365b013107f44807e17dd3516</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_snc_smartflow_smartflow_incident.x_snc_smartflow.smartflow_incident_user</sys_name><sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package><sys_policy/><sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope><sys_security_acl display_value="x_snc_smartflow_smartflow_incident">4143547365b013107f44807e17dd350d</sys_security_acl><sys_update_name>sys_security_acl_role_4543547365b013107f44807e17dd3516</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-03 09:11:56</sys_updated_on><sys_user_role display_value="x_snc_smartflow.smartflow_incident_user" name="x_snc_smartflow.smartflow_incident_user">e0439c3365b013107f44807e17dd35d7</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+        <payload_hash>1929656048</payload_hash>
+        <record_name>x_snc_smartflow_smartflow_incident.x_snc_smartflow.smartflow_incident_user</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 09:11:56</sys_created_on>
+        <sys_id>c943547365b013107f44807e17dd3521</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a23b2cba710000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 09:11:56</sys_updated_on>
+        <type>Access Roles</type>
+        <update_guid>cd43547367b01310737b8c0e34e5e820</update_guid>
+        <update_guid_history>cd43547367b01310737b8c0e34e5e820:1929656048</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="x_snc_smartflow_smartflow_incident.x_snc_smartflow.smartflow_incident_user">c20fbdd4c5c113107f44282cdb215053</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 06:19:43</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl_role">sys_security_acl_role</sys_db_object>
+        <sys_id>7a964abe65ea471898b129744c6eec61</sys_id>
+        <sys_metadata>4543547365b013107f44807e17dd3516</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_smartflow_smartflow_incident.x_snc_smartflow.smartflow_incident_user</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent display_value="">4143547365b013107f44807e17dd350d</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sys_security_acl_role_4543547365b013107f44807e17dd3516</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_role_4543547365b013107f44807e17dd3516">c943547365b013107f44807e17dd3521</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 06:19:43</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

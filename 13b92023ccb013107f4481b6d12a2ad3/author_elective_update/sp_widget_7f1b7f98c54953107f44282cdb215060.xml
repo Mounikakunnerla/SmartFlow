@@ -1,0 +1,1860 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function() {
+    var c = this;
+
+    c.data.incidentType = "";
+    c.data.severity = "";
+    c.data.location = "";
+    c.data.reporterName = "";
+    c.data.contactNumber = "";
+    c.data.incidentDate = "";
+    c.data.description = "";
+    c.data.fileName = "";
+    c.selectedFile = null;
+
+    // Select image
+    c.selectFile = function(element) {
+        var file = element.files[0];
+
+        c.selectedFile = file || null;
+        c.data.fileName = file ? file.name : "";
+
+        if (file && !file.type.match(/^image\//)) {
+            alert("Please select an image file.");
+            element.value = "";
+            c.selectedFile = null;
+            c.data.fileName = "";
+        }
+    };
+
+    // Clear form
+    c.clearForm = function() {
+        c.data.incidentType = "";
+        c.data.severity = "";
+        c.data.location = "";
+        c.data.reporterName = "";
+        c.data.contactNumber = "";
+        c.data.incidentDate = "";
+        c.data.description = "";
+        c.data.fileName = "";
+        c.selectedFile = null;
+        c.data.success = false;
+        c.data.error = "";
+
+        var fileInput = document.querySelector(
+            '.sf-upload-box input[type="file"]'
+        );
+
+        if (fileInput) {
+            fileInput.value = "";
+        }
+    };
+
+    // Submit incident
+    c.submitIncident = function() {
+
+        c.data.success = false;
+        c.data.error = "";
+
+        if (!c.data.incidentType ||
+            !c.data.severity ||
+            !c.data.location ||
+            !c.data.reporterName ||
+            !c.data.contactNumber ||
+            !c.data.description) {
+
+            c.data.error = "Please fill all required fields.";
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(c.data.contactNumber)) {
+            c.data.error = "Enter a valid 10-digit contact number.";
+            return;
+        }
+
+        if (c.selectedFile &&
+            c.selectedFile.size > 5 * 1024 * 1024) {
+            c.data.error = "Image size must be less than 5 MB.";
+            return;
+        }
+
+        c.data.submitting = true;
+
+        // Prepare server request
+        c.server.get({
+            action: "submitIncident",
+            incidentType: c.data.incidentType,
+            severity: c.data.severity,
+            location: c.data.location,
+            reporterName: c.data.reporterName,
+            contactNumber: c.data.contactNumber,
+            incidentDate: c.data.incidentDate,
+            description: c.data.description
+        }).then(function(response) {
+
+            c.data.submitting = false;
+
+            if (response.data.success) {
+
+                c.data.success = true;
+                c.data.incidentNumber =
+                    response.data.incidentNumber;
+
+                c.data.message =
+                    "Your report has been received.";
+
+                c.clearForm();
+
+            } else {
+
+                c.data.error = response.data.message ||
+                    "Unable to submit your incident.";
+
+            }
+
+        }, function() {
+
+            c.data.submitting = false;
+            c.data.error = "Server error. Please try again.";
+
+        });
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* MAIN PAGE */
+.sf-report-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #F2F6F8;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #001324;
+}
+
+/* HEADER */
+.sf-report-header {
+  min-height: 105px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #001324;
+  box-sizing: border-box;
+}
+
+.sf-report-brand img {
+  width: 220px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.sf-report-heading {
+  flex: 1;
+  text-align: center;
+}
+
+.sf-report-heading span {
+  color: #C6A15B;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.sf-report-heading h2 {
+  color: #FFFFFF;
+  font-size: 21px;
+  margin: 5px 0 0;
+  font-weight: 700;
+}
+
+.sf-back-home {
+  color: #00DED8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sf-back-home:hover {
+  color: #FFFFFF;
+}
+
+/* GOLD LINE */
+.sf-report-line {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #80612D,
+    #E5CD91,
+    #C6A15B,
+    #80612D
+  );
+}
+
+/* MAIN CONTENT */
+.sf-report-main {
+  padding: 45px 6%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* INTRO */
+.sf-report-intro {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.sf-report-tag {
+  color: #B18B49;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.sf-report-intro h1 {
+  color: #001D30;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 13px 0;
+}
+
+.sf-report-intro p {
+  color: #647783;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 auto;
+  max-width: 650px;
+}
+
+/* FORM CARD */
+.sf-form-card {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 35px 40px;
+  background: #FFFFFF;
+  border: 1px solid #E2EAED;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px rgba(0,19,36,0.07);
+}
+
+/* FORM TITLE */
+.sf-form-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sf-form-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #003449;
+  color: #00DED8;
+  border-radius: 10px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.sf-form-title h2 {
+  margin: 0 0 5px;
+  color: #001D30;
+  font-size: 21px;
+}
+
+.sf-form-title p {
+  margin: 0;
+  color: #71828C;
+  font-size: 13px;
+}
+
+.sf-form-divider {
+  height: 1px;
+  background: #E6ECEF;
+  margin: 25px 0 30px;
+}
+
+/* FORM LAYOUT */
+.sf-incident-form {
+  width: 100%;
+}
+
+.sf-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  margin-bottom: 23px;
+}
+
+.sf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  margin-bottom: 23px;
+}
+
+.sf-form-row .sf-field {
+  margin-bottom: 0;
+}
+
+.sf-field label {
+  color: #18394B;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sf-field label span {
+  color: #D94B4B;
+}
+
+/* INPUTS */
+.sf-field input,
+.sf-field select,
+.sf-field textarea {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid #D8E2E7;
+  border-radius: 6px;
+  background: #FBFDFE;
+  color: #18394B;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.sf-field textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.sf-field input:focus,
+.sf-field select:focus,
+.sf-field textarea:focus {
+  border-color: #00BDB8;
+  box-shadow: 0 0 0 3px rgba(0,222,216,0.10);
+  background: #FFFFFF;
+}
+
+.sf-field input::placeholder,
+.sf-field textarea::placeholder {
+  color: #9AAAB2;
+}
+
+/* UPLOAD */
+.sf-upload-box {
+  padding: 25px;
+  text-align: center;
+  background: #F7FAFB;
+  border: 2px dashed #B8CFD5;
+  border-radius: 9px;
+}
+
+.sf-upload-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #003449;
+  color: #00DED8;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.sf-upload-box h3 {
+  color: #18394B;
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+
+.sf-upload-box p {
+  color: #82949D;
+  font-size: 12px;
+  margin: 0 0 15px;
+}
+
+.sf-upload-box input {
+  max-width: 270px;
+  min-height: auto;
+  padding: 5px;
+  border: none;
+  background: transparent;
+}
+
+/* NOTE */
+.sf-form-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  margin: 10px 0 25px;
+  background: #EFF9FA;
+  border-left: 3px solid #00BDB8;
+  border-radius: 5px;
+}
+
+.sf-form-note span {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #003449;
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sf-form-note p {
+  margin: 0;
+  color: #46616D;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* BUTTONS */
+.sf-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-top: 10px;
+}
+
+.sf-reset-btn,
+.sf-submit-btn {
+  min-height: 47px;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.sf-reset-btn {
+  background: #FFFFFF;
+  color: #365362;
+  border: 1px solid #C9D7DC;
+}
+
+.sf-reset-btn:hover {
+  background: #EDF3F5;
+}
+
+.sf-submit-btn {
+  background: #C6A15B;
+  color: #FFFFFF;
+  border: 1px solid #C6A15B;
+}
+
+.sf-submit-btn:hover {
+  background: #A98545;
+  border-color: #A98545;
+}
+
+.sf-submit-btn:disabled,
+.sf-reset-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* STATUS MESSAGES */
+.sf-success-message {
+  max-width: 950px;
+  margin: 0 auto 20px;
+  padding: 18px;
+  background: #E8F7ED;
+  color: #176638;
+  border: 1px solid #B7E3C5;
+  border-radius: 8px;
+}
+
+.sf-error-message {
+  max-width: 950px;
+  margin: 0 auto 20px;
+  padding: 15px;
+  background: #FFF0F0;
+  color: #A52B2B;
+  border: 1px solid #F0C5C5;
+  border-radius: 8px;
+}
+
+/* FOOTER */
+.sf-report-footer {
+  text-align: center;
+  padding: 35px 10px 10px;
+}
+
+.sf-report-footer p {
+  color: #244759;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sf-report-footer span {
+  color: #82949D;
+  font-size: 12px;
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+  .sf-report-header {
+    flex-wrap: wrap;
+  }
+
+  .sf-report-heading {
+    text-align: right;
+  }
+
+  .sf-form-card {
+    padding: 28px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .sf-report-header {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .sf-report-heading {
+    text-align: center;
+  }
+
+  .sf-report-brand img {
+    width: 190px;
+    height: 70px;
+  }
+
+  .sf-report-intro h1 {
+    font-size: 25px;
+  }
+
+  .sf-form-card {
+    padding: 22px 17px;
+  }
+
+  .sf-form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .sf-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .sf-reset-btn,
+  .sf-submit-btn {
+    width: 100%;
+  }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>smartflow_incident</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>SmartFlow Incident</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+
+    data.success = false;
+    data.message = "";
+
+    if (input && input.action == "submitIncident") {
+
+        var tableName = "x_snc_smartflow_incident";
+
+        var gr = new GlideRecord(tableName);
+
+        if (!gr.isValid()) {
+            data.message = "Incident table is not valid.";
+            return;
+        }
+
+        gr.initialize();
+
+        // Incident Details
+        gr.setValue("incident_type", input.incidentType);
+        gr.setValue("severity", input.severity);
+        gr.setValue("location", input.location);
+
+        // Reporter Reference
+        gr.setValue("reported_by", input.reportedBy);
+
+        // Incident Description
+        gr.setValue("description", input.description);
+        gr.setValue("title", input.title);
+
+        // Reported Time
+        if (input.reportedTime) {
+            gr.setValue("reported_time", input.reportedTime);
+        }
+
+        // Default Values
+        gr.setValue("is_duplicate", false);
+        gr.setValue("active", true);
+
+        // Insert Incident Record
+        var recordID = gr.insert();
+
+        if (recordID) {
+
+            data.success = true;
+            data.sys_id = recordID;
+
+            data.incidentNumber =
+                gr.getValue("incident_number");
+
+            data.message =
+                "Incident successfully registered.";
+
+        } else {
+
+            data.success = false;
+            data.message =
+                "Unable to create incident record.";
+
+        }
+    }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 15:21:53</sys_created_on>
+        <sys_id>7f1b7f98c54953107f44282cdb215060</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>SmartFlow Incident</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_widget_7f1b7f98c54953107f44282cdb215060</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 03:47:04</sys_updated_on>
+        <template><![CDATA[
+<div class="sf-report-page">
+
+  <!-- HEADER -->
+  <header class="sf-report-header">
+
+    <div class="sf-report-brand">
+      <img src="/sys_attachment.do?sys_id=254254a4c50d53107f44282cdb215012"
+           alt="SmartFlow Logo">
+    </div>
+
+    <div class="sf-report-heading">
+      <span>SMARTFLOW</span>
+      <h2>Report an Incident</h2>
+    </div>
+
+    <a href="?id=smartflow_home" class="sf-back-home">
+      ← Back to Home
+    </a>
+
+  </header>
+
+  <div class="sf-report-line"></div>
+
+  <!-- MAIN -->
+  <main class="sf-report-main">
+
+    <div class="sf-report-intro">
+      <span class="sf-report-tag">
+        SMART TRAFFIC MANAGEMENT
+      </span>
+
+      <h1>Report a Traffic Incident</h1>
+
+      <p>
+        Help us make roads safer. Provide the incident details
+        below so the concerned department can respond.
+      </p>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="sf-success-message"
+         ng-if="c.data.success">
+
+      <strong>Incident submitted successfully!</strong>
+
+      <p>
+        Your Incident Number:
+        <b>{{c.data.incidentNumber}}</b>
+      </p>
+
+      <p>{{c.data.message}}</p>
+
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    <div class="sf-error-message"
+         ng-if="c.data.error">
+
+      {{c.data.error}}
+
+    </div>
+
+    <!-- FORM CARD -->
+    <section class="sf-form-card">
+
+      <div class="sf-form-title">
+
+        <div class="sf-form-icon">!</div>
+
+        <div>
+          <h2>Incident Information</h2>
+          <p>Enter the details of the traffic incident</p>
+        </div>
+
+      </div>
+
+      <div class="sf-form-divider"></div>
+
+      <form class="sf-incident-form"
+            name="incidentForm"
+            ng-submit="c.submitIncident()"
+            novalidate>
+
+        <!-- ROW 1 -->
+        <div class="sf-form-row">
+
+          <div class="sf-field">
+
+            <label>Incident Type <span>*</span></label>
+
+            <select ng-model="c.data.incidentType"
+                    required>
+
+              <option value="">Select Incident Type</option>
+              <option value="Accident">Accident</option>
+              <option value="Road Blockage">Road Blockage</option>
+              <option value="Traffic Congestion">Traffic Congestion</option>
+              <option value="Signal Failure">Signal Failure</option>
+              <option value="Vehicle Breakdown">Vehicle Breakdown</option>
+
+            </select>
+
+          </div>
+
+          <div class="sf-field">
+
+            <label>Severity Level <span>*</span></label>
+
+            <select ng-model="c.data.severity"
+                    required>
+
+              <option value="">Select Severity</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <!-- ROW 2 -->
+        <div class="sf-form-row">
+
+          <div class="sf-field">
+
+            <label>Incident Location <span>*</span></label>
+
+            <input type="text"
+                   ng-model="c.data.location"
+                   placeholder="Enter street, area or landmark"
+                   required>
+
+          </div>
+
+          <div class="sf-field">
+
+            <label>Reporter Name <span>*</span></label>
+
+            <input type="text"
+                   ng-model="c.data.reporterName"
+                   placeholder="Enter your full name"
+                   required>
+
+          </div>
+
+        </div>
+
+        <!-- ROW 3 -->
+        <div class="sf-form-row">
+
+          <div class="sf-field">
+
+            <label>Contact Number <span>*</span></label>
+
+            <input type="tel"
+                   ng-model="c.data.contactNumber"
+                   maxlength="10"
+                   placeholder="Enter 10-digit number"
+                   required>
+
+          </div>
+
+          <div class="sf-field">
+
+            <label>Incident Date and Time</label>
+
+            <input type="datetime-local"
+                   ng-model="c.data.incidentDate">
+
+          </div>
+
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="sf-field sf-full-field">
+
+          <label>Incident Description <span>*</span></label>
+
+          <textarea rows="5"
+                    ng-model="c.data.description"
+                    placeholder="Describe what happened, nearby landmarks and important details..."
+                    required></textarea>
+
+        </div>
+
+        <!-- UPLOAD -->
+        <div class="sf-field sf-full-field">
+
+          <label>Upload Photo / Evidence</label>
+
+          <div class="sf-upload-box">
+
+            <div class="sf-upload-icon">↑</div>
+
+            <h3>Upload Incident Image</h3>
+
+            <p>Choose an image from your device</p>
+
+            <input type="file"
+                   accept="image/*"
+                   onchange="angular.element(this).scope().c.selectFile(this)">
+
+            <p ng-if="c.data.fileName">
+              Selected: {{c.data.fileName}}
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- NOTE -->
+        <div class="sf-form-note">
+
+          <span>i</span>
+
+          <p>
+            Please provide accurate information.
+            Your report will be reviewed by the concerned department.
+          </p>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="sf-form-actions">
+
+          <button type="button"
+                  class="sf-reset-btn"
+                  ng-click="c.clearForm()"
+                  ng-disabled="c.data.submitting">
+            Clear Form
+          </button>
+
+          <button type="submit"
+                  class="sf-submit-btn"
+                  ng-disabled="c.data.submitting">
+
+            {{c.data.submitting ? 'Submitting...' : 'Submit Incident →'}}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <!-- FOOTER -->
+    <div class="sf-report-footer">
+
+      <p>SmartFlow • Report. Manage. Resolve.</p>
+
+      <span>Building Safer and Smarter Roads</span>
+
+    </div>
+
+  </main>
+
+</div>
+]]></template>
+    </sp_widget>
+    <sys_es_latest_script action="DELETE">
+        <id>7f1b7f98c54953107f44282cdb215060</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 15:21:54</sys_created_on>
+        <sys_id>fb1b7f98c54953107f44282cdb215064</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 15:21:54</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_widget_7f1b7f98c54953107f44282cdb215060</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[
+api.controller = function() {
+    var c = this;
+
+    c.data.incidentType = "";
+    c.data.severity = "";
+    c.data.location = "";
+    c.data.reporterName = "";
+    c.data.contactNumber = "";
+    c.data.incidentDate = "";
+    c.data.description = "";
+    c.data.fileName = "";
+    c.selectedFile = null;
+
+    // Select image
+    c.selectFile = function(element) {
+        var file = element.files[0];
+
+        c.selectedFile = file || null;
+        c.data.fileName = file ? file.name : "";
+
+        if (file &amp;&amp; !file.type.match(/^image\//)) {
+            alert("Please select an image file.");
+            element.value = "";
+            c.selectedFile = null;
+            c.data.fileName = "";
+        }
+    };
+
+    // Clear form
+    c.clearForm = function() {
+        c.data.incidentType = "";
+        c.data.severity = "";
+        c.data.location = "";
+        c.data.reporterName = "";
+        c.data.contactNumber = "";
+        c.data.incidentDate = "";
+        c.data.description = "";
+        c.data.fileName = "";
+        c.selectedFile = null;
+        c.data.success = false;
+        c.data.error = "";
+
+        var fileInput = document.querySelector(
+            '.sf-upload-box input[type="file"]'
+        );
+
+        if (fileInput) {
+            fileInput.value = "";
+        }
+    };
+
+    // Submit incident
+    c.submitIncident = function() {
+
+        c.data.success = false;
+        c.data.error = "";
+
+        if (!c.data.incidentType ||
+            !c.data.severity ||
+            !c.data.location ||
+            !c.data.reporterName ||
+            !c.data.contactNumber ||
+            !c.data.description) {
+
+            c.data.error = "Please fill all required fields.";
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(c.data.contactNumber)) {
+            c.data.error = "Enter a valid 10-digit contact number.";
+            return;
+        }
+
+        if (c.selectedFile &amp;&amp;
+            c.selectedFile.size &gt; 5 * 1024 * 1024) {
+            c.data.error = "Image size must be less than 5 MB.";
+            return;
+        }
+
+        c.data.submitting = true;
+
+        // Prepare server request
+        c.server.get({
+            action: "submitIncident",
+            incidentType: c.data.incidentType,
+            severity: c.data.severity,
+            location: c.data.location,
+            reporterName: c.data.reporterName,
+            contactNumber: c.data.contactNumber,
+            incidentDate: c.data.incidentDate,
+            description: c.data.description
+        }).then(function(response) {
+
+            c.data.submitting = false;
+
+            if (response.data.success) {
+
+                c.data.success = true;
+                c.data.incidentNumber =
+                    response.data.incidentNumber;
+
+                c.data.message =
+                    "Your report has been received.";
+
+                c.clearForm();
+
+            } else {
+
+                c.data.error = response.data.message ||
+                    "Unable to submit your incident.";
+
+            }
+
+        }, function() {
+
+            c.data.submitting = false;
+            c.data.error = "Server error. Please try again.";
+
+        });
+    };
+};
+]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;/* MAIN PAGE */
+.sf-report-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #F2F6F8;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #001324;
+}
+
+/* HEADER */
+.sf-report-header {
+  min-height: 105px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #001324;
+  box-sizing: border-box;
+}
+
+.sf-report-brand img {
+  width: 220px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.sf-report-heading {
+  flex: 1;
+  text-align: center;
+}
+
+.sf-report-heading span {
+  color: #C6A15B;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.sf-report-heading h2 {
+  color: #FFFFFF;
+  font-size: 21px;
+  margin: 5px 0 0;
+  font-weight: 700;
+}
+
+.sf-back-home {
+  color: #00DED8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sf-back-home:hover {
+  color: #FFFFFF;
+}
+
+/* GOLD LINE */
+.sf-report-line {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #80612D,
+    #E5CD91,
+    #C6A15B,
+    #80612D
+  );
+}
+
+/* MAIN CONTENT */
+.sf-report-main {
+  padding: 45px 6%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* INTRO */
+.sf-report-intro {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.sf-report-tag {
+  color: #B18B49;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.sf-report-intro h1 {
+  color: #001D30;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 13px 0;
+}
+
+.sf-report-intro p {
+  color: #647783;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 auto;
+  max-width: 650px;
+}
+
+/* FORM CARD */
+.sf-form-card {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 35px 40px;
+  background: #FFFFFF;
+  border: 1px solid #E2EAED;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px rgba(0,19,36,0.07);
+}
+
+/* FORM TITLE */
+.sf-form-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sf-form-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #003449;
+  color: #00DED8;
+  border-radius: 10px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.sf-form-title h2 {
+  margin: 0 0 5px;
+  color: #001D30;
+  font-size: 21px;
+}
+
+.sf-form-title p {
+  margin: 0;
+  color: #71828C;
+  font-size: 13px;
+}
+
+.sf-form-divider {
+  height: 1px;
+  background: #E6ECEF;
+  margin: 25px 0 30px;
+}
+
+/* FORM LAYOUT */
+.sf-incident-form {
+  width: 100%;
+}
+
+.sf-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  margin-bottom: 23px;
+}
+
+.sf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  margin-bottom: 23px;
+}
+
+.sf-form-row .sf-field {
+  margin-bottom: 0;
+}
+
+.sf-field label {
+  color: #18394B;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sf-field label span {
+  color: #D94B4B;
+}
+
+/* INPUTS */
+.sf-field input,
+.sf-field select,
+.sf-field textarea {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid #D8E2E7;
+  border-radius: 6px;
+  background: #FBFDFE;
+  color: #18394B;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.sf-field textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.sf-field input:focus,
+.sf-field select:focus,
+.sf-field textarea:focus {
+  border-color: #00BDB8;
+  box-shadow: 0 0 0 3px rgba(0,222,216,0.10);
+  background: #FFFFFF;
+}
+
+.sf-field input::placeholder,
+.sf-field textarea::placeholder {
+  color: #9AAAB2;
+}
+
+/* UPLOAD */
+.sf-upload-box {
+  padding: 25px;
+  text-align: center;
+  background: #F7FAFB;
+  border: 2px dashed #B8CFD5;
+  border-radius: 9px;
+}
+
+.sf-upload-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #003449;
+  color: #00DED8;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.sf-upload-box h3 {
+  color: #18394B;
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+
+.sf-upload-box p {
+  color: #82949D;
+  font-size: 12px;
+  margin: 0 0 15px;
+}
+
+.sf-upload-box input {
+  max-width: 270px;
+  min-height: auto;
+  padding: 5px;
+  border: none;
+  background: transparent;
+}
+
+/* NOTE */
+.sf-form-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  margin: 10px 0 25px;
+  background: #EFF9FA;
+  border-left: 3px solid #00BDB8;
+  border-radius: 5px;
+}
+
+.sf-form-note span {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #003449;
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sf-form-note p {
+  margin: 0;
+  color: #46616D;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* BUTTONS */
+.sf-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-top: 10px;
+}
+
+.sf-reset-btn,
+.sf-submit-btn {
+  min-height: 47px;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.sf-reset-btn {
+  background: #FFFFFF;
+  color: #365362;
+  border: 1px solid #C9D7DC;
+}
+
+.sf-reset-btn:hover {
+  background: #EDF3F5;
+}
+
+.sf-submit-btn {
+  background: #C6A15B;
+  color: #FFFFFF;
+  border: 1px solid #C6A15B;
+}
+
+.sf-submit-btn:hover {
+  background: #A98545;
+  border-color: #A98545;
+}
+
+.sf-submit-btn:disabled,
+.sf-reset-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* STATUS MESSAGES */
+.sf-success-message {
+  max-width: 950px;
+  margin: 0 auto 20px;
+  padding: 18px;
+  background: #E8F7ED;
+  color: #176638;
+  border: 1px solid #B7E3C5;
+  border-radius: 8px;
+}
+
+.sf-error-message {
+  max-width: 950px;
+  margin: 0 auto 20px;
+  padding: 15px;
+  background: #FFF0F0;
+  color: #A52B2B;
+  border: 1px solid #F0C5C5;
+  border-radius: 8px;
+}
+
+/* FOOTER */
+.sf-report-footer {
+  text-align: center;
+  padding: 35px 10px 10px;
+}
+
+.sf-report-footer p {
+  color: #244759;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sf-report-footer span {
+  color: #82949D;
+  font-size: 12px;
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+  .sf-report-header {
+    flex-wrap: wrap;
+  }
+
+  .sf-report-heading {
+    text-align: right;
+  }
+
+  .sf-form-card {
+    padding: 28px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .sf-report-header {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .sf-report-heading {
+    text-align: center;
+  }
+
+  .sf-report-brand img {
+    width: 190px;
+    height: 70px;
+  }
+
+  .sf-report-intro h1 {
+    font-size: 25px;
+  }
+
+  .sf-form-card {
+    padding: 22px 17px;
+  }
+
+  .sf-form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .sf-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .sf-reset-btn,
+  .sf-submit-btn {
+    width: 100%;
+  }
+}
+&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;smartflow_incident&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {  }]]&gt;&lt;/link&gt;&lt;name&gt;SmartFlow Incident&lt;/name&gt;&lt;option_schema/&gt;&lt;public&gt;false&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[
+(function() {
+
+    data.success = false;
+    data.message = "";
+
+    if (input &amp;&amp; input.action == "submitIncident") {
+
+        var tableName = "x_snc_smartflow_incident";
+
+        var gr = new GlideRecord(tableName);
+
+        if (!gr.isValid()) {
+            data.message = "Incident table is not valid.";
+            return;
+        }
+
+        gr.initialize();
+
+        // Incident Details
+        gr.setValue("incident_type", input.incidentType);
+        gr.setValue("severity", input.severity);
+        gr.setValue("location", input.location);
+
+        // Reporter Reference
+        gr.setValue("reported_by", input.reportedBy);
+
+        // Incident Description
+        gr.setValue("description", input.description);
+        gr.setValue("title", input.title);
+
+        // Reported Time
+        if (input.reportedTime) {
+            gr.setValue("reported_time", input.reportedTime);
+        }
+
+        // Default Values
+        gr.setValue("is_duplicate", false);
+        gr.setValue("active", true);
+
+        // Insert Incident Record
+        var recordID = gr.insert();
+
+        if (recordID) {
+
+            data.success = true;
+            data.sys_id = recordID;
+
+            data.incidentNumber =
+                gr.getValue("incident_number");
+
+            data.message =
+                "Incident successfully registered.";
+
+        } else {
+
+            data.success = false;
+            data.message =
+                "Unable to create incident record.";
+
+        }
+    }
+
+})();
+]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-05 15:21:53&lt;/sys_created_on&gt;&lt;sys_id&gt;7f1b7f98c54953107f44282cdb215060&lt;/sys_id&gt;&lt;sys_mod_count&gt;6&lt;/sys_mod_count&gt;&lt;sys_name&gt;SmartFlow Incident&lt;/sys_name&gt;&lt;sys_package display_value="SmartFlow" source="x_snc_smartflow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_7f1b7f98c54953107f44282cdb215060&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-06 03:47:04&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[
+&lt;div class="sf-report-page"&gt;
+
+  &lt;!-- HEADER --&gt;
+  &lt;header class="sf-report-header"&gt;
+
+    &lt;div class="sf-report-brand"&gt;
+      &lt;img src="/sys_attachment.do?sys_id=254254a4c50d53107f44282cdb215012"
+           alt="SmartFlow Logo"&gt;
+    &lt;/div&gt;
+
+    &lt;div class="sf-report-heading"&gt;
+      &lt;span&gt;SMARTFLOW&lt;/span&gt;
+      &lt;h2&gt;Report an Incident&lt;/h2&gt;
+    &lt;/div&gt;
+
+    &lt;a href="?id=smartflow_home" class="sf-back-home"&gt;
+      ← Back to Home
+    &lt;/a&gt;
+
+  &lt;/header&gt;
+
+  &lt;div class="sf-report-line"&gt;&lt;/div&gt;
+
+  &lt;!-- MAIN --&gt;
+  &lt;main class="sf-report-main"&gt;
+
+    &lt;div class="sf-report-intro"&gt;
+      &lt;span class="sf-report-tag"&gt;
+        SMART TRAFFIC MANAGEMENT
+      &lt;/span&gt;
+
+      &lt;h1&gt;Report a Traffic Incident&lt;/h1&gt;
+
+      &lt;p&gt;
+        Help us make roads safer. Provide the incident details
+        below so the concerned department can respond.
+      &lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;!-- SUCCESS MESSAGE --&gt;
+    &lt;div class="sf-success-message"
+         ng-if="c.data.success"&gt;
+
+      &lt;strong&gt;Incident submitted successfully!&lt;/strong&gt;
+
+      &lt;p&gt;
+        Your Incident Number:
+        &lt;b&gt;{{c.data.incidentNumber}}&lt;/b&gt;
+      &lt;/p&gt;
+
+      &lt;p&gt;{{c.data.message}}&lt;/p&gt;
+
+    &lt;/div&gt;
+
+    &lt;!-- ERROR MESSAGE --&gt;
+    &lt;div class="sf-error-message"
+         ng-if="c.data.error"&gt;
+
+      {{c.data.error}}
+
+    &lt;/div&gt;
+
+    &lt;!-- FORM CARD --&gt;
+    &lt;section class="sf-form-card"&gt;
+
+      &lt;div class="sf-form-title"&gt;
+
+        &lt;div class="sf-form-icon"&gt;!&lt;/div&gt;
+
+        &lt;div&gt;
+          &lt;h2&gt;Incident Information&lt;/h2&gt;
+          &lt;p&gt;Enter the details of the traffic incident&lt;/p&gt;
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class="sf-form-divider"&gt;&lt;/div&gt;
+
+      &lt;form class="sf-incident-form"
+            name="incidentForm"
+            ng-submit="c.submitIncident()"
+            novalidate&gt;
+
+        &lt;!-- ROW 1 --&gt;
+        &lt;div class="sf-form-row"&gt;
+
+          &lt;div class="sf-field"&gt;
+
+            &lt;label&gt;Incident Type &lt;span&gt;*&lt;/span&gt;&lt;/label&gt;
+
+            &lt;select ng-model="c.data.incidentType"
+                    required&gt;
+
+              &lt;option value=""&gt;Select Incident Type&lt;/option&gt;
+              &lt;option value="Accident"&gt;Accident&lt;/option&gt;
+              &lt;option value="Road Blockage"&gt;Road Blockage&lt;/option&gt;
+              &lt;option value="Traffic Congestion"&gt;Traffic Congestion&lt;/option&gt;
+              &lt;option value="Signal Failure"&gt;Signal Failure&lt;/option&gt;
+              &lt;option value="Vehicle Breakdown"&gt;Vehicle Breakdown&lt;/option&gt;
+
+            &lt;/select&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class="sf-field"&gt;
+
+            &lt;label&gt;Severity Level &lt;span&gt;*&lt;/span&gt;&lt;/label&gt;
+
+            &lt;select ng-model="c.data.severity"
+                    required&gt;
+
+              &lt;option value=""&gt;Select Severity&lt;/option&gt;
+              &lt;option value="Low"&gt;Low&lt;/option&gt;
+              &lt;option value="Medium"&gt;Medium&lt;/option&gt;
+              &lt;option value="High"&gt;High&lt;/option&gt;
+              &lt;option value="Critical"&gt;Critical&lt;/option&gt;
+
+            &lt;/select&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;!-- ROW 2 --&gt;
+        &lt;div class="sf-form-row"&gt;
+
+          &lt;div class="sf-field"&gt;
+
+            &lt;label&gt;Incident Location &lt;span&gt;*&lt;/span&gt;&lt;/label&gt;
+
+            &lt;input type="text"
+                   ng-model="c.data.location"
+                   placeholder="Enter street, area or landmark"
+                   required&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class="sf-field"&gt;
+
+            &lt;label&gt;Reporter Name &lt;span&gt;*&lt;/span&gt;&lt;/label&gt;
+
+            &lt;input type="text"
+                   ng-model="c.data.reporterName"
+                   placeholder="Enter your full name"
+                   required&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;!-- ROW 3 --&gt;
+        &lt;div class="sf-form-row"&gt;
+
+          &lt;div class="sf-field"&gt;
+
+            &lt;label&gt;Contact Number &lt;span&gt;*&lt;/span&gt;&lt;/label&gt;
+
+            &lt;input type="tel"
+                   ng-model="c.data.contactNumber"
+                   maxlength="10"
+                   placeholder="Enter 10-digit number"
+                   required&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class="sf-field"&gt;
+
+            &lt;label&gt;Incident Date and Time&lt;/label&gt;
+
+            &lt;input type="datetime-local"
+                   ng-model="c.data.incidentDate"&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;!-- DESCRIPTION --&gt;
+        &lt;div class="sf-field sf-full-field"&gt;
+
+          &lt;label&gt;Incident Description &lt;span&gt;*&lt;/span&gt;&lt;/label&gt;
+
+          &lt;textarea rows="5"
+                    ng-model="c.data.description"
+                    placeholder="Describe what happened, nearby landmarks and important details..."
+                    required&gt;&lt;/textarea&gt;
+
+        &lt;/div&gt;
+
+        &lt;!-- UPLOAD --&gt;
+        &lt;div class="sf-field sf-full-field"&gt;
+
+          &lt;label&gt;Upload Photo / Evidence&lt;/label&gt;
+
+          &lt;div class="sf-upload-box"&gt;
+
+            &lt;div class="sf-upload-icon"&gt;↑&lt;/div&gt;
+
+            &lt;h3&gt;Upload Incident Image&lt;/h3&gt;
+
+            &lt;p&gt;Choose an image from your device&lt;/p&gt;
+
+            &lt;input type="file"
+                   accept="image/*"
+                   onchange="angular.element(this).scope().c.selectFile(this)"&gt;
+
+            &lt;p ng-if="c.data.fileName"&gt;
+              Selected: {{c.data.fileName}}
+            &lt;/p&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;!-- NOTE --&gt;
+        &lt;div class="sf-form-note"&gt;
+
+          &lt;span&gt;i&lt;/span&gt;
+
+          &lt;p&gt;
+            Please provide accurate information.
+            Your report will be reviewed by the concerned department.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+        &lt;!-- BUTTONS --&gt;
+        &lt;div class="sf-form-actions"&gt;
+
+          &lt;button type="button"
+                  class="sf-reset-btn"
+                  ng-click="c.clearForm()"
+                  ng-disabled="c.data.submitting"&gt;
+            Clear Form
+          &lt;/button&gt;
+
+          &lt;button type="submit"
+                  class="sf-submit-btn"
+                  ng-disabled="c.data.submitting"&gt;
+
+            {{c.data.submitting ? 'Submitting...' : 'Submit Incident →'}}
+
+          &lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/form&gt;
+
+    &lt;/section&gt;
+
+    &lt;!-- FOOTER --&gt;
+    &lt;div class="sf-report-footer"&gt;
+
+      &lt;p&gt;SmartFlow • Report. Manage. Resolve.&lt;/p&gt;
+
+      &lt;span&gt;Building Safer and Smarter Roads&lt;/span&gt;
+
+    &lt;/div&gt;
+
+  &lt;/main&gt;
+
+&lt;/div&gt;
+]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;sys_es_latest_script action="INSERT_OR_UPDATE"&gt;&lt;id&gt;7f1b7f98c54953107f44282cdb215060&lt;/id&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-05 15:21:54&lt;/sys_created_on&gt;&lt;sys_id&gt;fb1b7f98c54953107f44282cdb215064&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-05 15:21:54&lt;/sys_updated_on&gt;&lt;table&gt;sp_widget&lt;/table&gt;&lt;use_es_latest&gt;true&lt;/use_es_latest&gt;&lt;/sys_es_latest_script&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-700049606</payload_hash>
+        <record_name>SmartFlow Incident</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 03:47:04</sys_created_on>
+        <sys_id>bfa5aeac590113107f445e9fe38bfd69</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2497661e60000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 03:47:04</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>f3a5aeac3f01131014ea81049584bf69</update_guid>
+        <update_guid_history>f3a5aeac3f01131014ea81049584bf69:-700049606,3664a62ce101131030a46733b1d96f63:1036309022,b6e2a668fe011310b2384670d1d07b1b:-1972272951,90c22668b5011310cf7e743034df9b2f:2013395977,162d7f9cb1495310968897c37c3fdb5f:-500192837,baacff5c8c495310aaee6bdf5b685245:-528399272,b31b7f98ff495310214fd3137d3ffa63:831877837</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="SmartFlow Incident">e1dc8fac594513107f445e9fe38bfd3d</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 06:38:08</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>0abf6ac93225497680822a1bf321eca9</sys_id>
+        <sys_metadata>7f1b7f98c54953107f44282cdb215060</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SmartFlow Incident</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_widget_7f1b7f98c54953107f44282cdb215060</sys_update_name>
+        <sys_update_version display_value="sp_widget_7f1b7f98c54953107f44282cdb215060">bfa5aeac590113107f445e9fe38bfd69</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 06:38:08</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

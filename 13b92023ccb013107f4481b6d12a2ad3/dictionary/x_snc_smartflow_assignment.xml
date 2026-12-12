@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="9bf3c690c50513107f44282cdb215067" label="assignment" max_length="40" name="x_snc_smartflow_assignment" type="collection">
+        <element label="Assignment Note" mandatory="true" max_length="40" name="assignment_note" type="string"/>
+        <element label="Department" mandatory="true" max_length="40" name="department" reference="sys_user_group" type="reference"/>
+        <element label="Incident" mandatory="true" max_length="40" name="incident" reference="x_snc_smartflow_incident" type="reference"/>
+        <element label="Assigned Time" mandatory="true" max_length="40" name="assigned_time" type="glide_date_time"/>
+        <element label="Assigned To" mandatory="true" max_length="40" name="assigned_to" reference="sys_user" type="reference"/>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Completed" value="4"/>
+                <element inactive_on_update="false" label="Pending" value="1"/>
+                <element inactive_on_update="false" label="Assigned" value="2"/>
+                <element inactive_on_update="false" label="Accepted" value="3"/>
+                <element inactive_on_update="false" label="Cancelled" value="5"/>
+            </choice>
+        </element>
+    </element>
+</database>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_list action="DELETE" parent="" relationship="" sys_domain="global" table="x_snc_smartflow_reporter" version="2" view="Mobile">
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>name</element>
+            <list_id display_value="x_snc_smartflow_reporter" element="NULL" name="x_snc_smartflow_reporter" parent="NULL" relationship="NULL" sys_domain="global" view="3df22e33292103107f44f3a98c1824d4">2702f2e4598113107f445e9fe38bfd19</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>0</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-06 04:41:08</sys_created_on>
+            <sys_id>6b02f2e4598113107f445e9fe38bfd1a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-06 04:41:08</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>address</element>
+            <list_id display_value="x_snc_smartflow_reporter" element="NULL" name="x_snc_smartflow_reporter" parent="NULL" relationship="NULL" sys_domain="global" view="3df22e33292103107f44f3a98c1824d4">2702f2e4598113107f445e9fe38bfd19</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>1</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-06 04:41:08</sys_created_on>
+            <sys_id>e302f2e4598113107f445e9fe38bfd1b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-06 04:41:08</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>email</element>
+            <list_id display_value="x_snc_smartflow_reporter" element="NULL" name="x_snc_smartflow_reporter" parent="NULL" relationship="NULL" sys_domain="global" view="3df22e33292103107f44f3a98c1824d4">2702f2e4598113107f445e9fe38bfd19</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>2</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-06 04:41:08</sys_created_on>
+            <sys_id>6b02f2e4598113107f445e9fe38bfd1b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-06 04:41:08</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>phone</element>
+            <list_id display_value="x_snc_smartflow_reporter" element="NULL" name="x_snc_smartflow_reporter" parent="NULL" relationship="NULL" sys_domain="global" view="3df22e33292103107f44f3a98c1824d4">2702f2e4598113107f445e9fe38bfd19</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>3</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-06 04:41:08</sys_created_on>
+            <sys_id>ef02f2e4598113107f445e9fe38bfd1b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-06 04:41:08</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>user_type</element>
+            <list_id display_value="x_snc_smartflow_reporter" element="NULL" name="x_snc_smartflow_reporter" parent="NULL" relationship="NULL" sys_domain="global" view="3df22e33292103107f44f3a98c1824d4">2702f2e4598113107f445e9fe38bfd19</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>4</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-06 04:41:08</sys_created_on>
+            <sys_id>6702f2e4598113107f445e9fe38bfd1c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-06 04:41:08</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element/>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <name>x_snc_smartflow_reporter</name>
+            <parent/>
+            <position/>
+            <relationship/>
+            <sum>false</sum>
+            <sys_class_name>sys_ui_list</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-06 04:41:08</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2702f2e4598113107f445e9fe38bfd19</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_snc_smartflow_reporter</sys_name>
+            <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+            <sys_update_name>sys_ui_list_x_snc_smartflow_reporter_Mobile</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-06 04:41:08</sys_updated_on>
+            <sys_user/>
+            <view display_value="Mobile" name="Mobile">3df22e33292103107f44f3a98c1824d4</view>
+            <view_name/>
+        </sys_ui_list>
+    </sys_ui_list>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sys_ui_list_x_snc_smartflow_reporter_Mobile</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_ui_list parent="" relationship="" sys_domain="global" table="x_snc_smartflow_reporter" version="2" view="Mobile"><sys_ui_list_element action="INSERT_OR_UPDATE"><average_value>false</average_value><element>name</element><list_id display_value="x_snc_smartflow_reporter" element="NULL" name="x_snc_smartflow_reporter" parent="NULL" relationship="NULL" sys_domain="global" view="3df22e33292103107f44f3a98c1824d4">2702f2e4598113107f445e9fe38bfd19</list_id><max_value>false</max_value><min_value>false</min_value><position>0</position><sum>false</sum><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 04:41:08</sys_created_on><sys_id>6b02f2e4598113107f445e9fe38bfd1a</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 04:41:08</sys_updated_on></sys_ui_list_element><sys_ui_list_element action="INSERT_OR_UPDATE"><average_value>false</average_value><element>address</element><list_id display_value="x_snc_smartflow_reporter" element="NULL" name="x_snc_smartflow_reporter" parent="NULL" relationship="NULL" sys_domain="global" view="3df22e33292103107f44f3a98c1824d4">2702f2e4598113107f445e9fe38bfd19</list_id><max_value>false</max_value><min_value>false</min_value><position>1</position><sum>false</sum><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 04:41:08</sys_created_on><sys_id>e302f2e4598113107f445e9fe38bfd1b</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 04:41:08</sys_updated_on></sys_ui_list_element><sys_ui_list_element action="INSERT_OR_UPDATE"><average_value>false</average_value><element>email</element><list_id display_value="x_snc_smartflow_reporter" element="NULL" name="x_snc_smartflow_reporter" parent="NULL" relationship="NULL" sys_domain="global" view="3df22e33292103107f44f3a98c1824d4">2702f2e4598113107f445e9fe38bfd19</list_id><max_value>false</max_value><min_value>false</min_value><position>2</position><sum>false</sum><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 04:41:08</sys_created_on><sys_id>6b02f2e4598113107f445e9fe38bfd1b</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 04:41:08</sys_updated_on></sys_ui_list_element><sys_ui_list_element action="INSERT_OR_UPDATE"><average_value>false</average_value><element>phone</element><list_id display_value="x_snc_smartflow_reporter" element="NULL" name="x_snc_smartflow_reporter" parent="NULL" relationship="NULL" sys_domain="global" view="3df22e33292103107f44f3a98c1824d4">2702f2e4598113107f445e9fe38bfd19</list_id><max_value>false</max_value><min_value>false</min_value><position>3</position><sum>false</sum><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 04:41:08</sys_created_on><sys_id>ef02f2e4598113107f445e9fe38bfd1b</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 04:41:08</sys_updated_on></sys_ui_list_element><sys_ui_list_element action="INSERT_OR_UPDATE"><average_value>false</average_value><element>user_type</element><list_id display_value="x_snc_smartflow_reporter" element="NULL" name="x_snc_smartflow_reporter" parent="NULL" relationship="NULL" sys_domain="global" view="3df22e33292103107f44f3a98c1824d4">2702f2e4598113107f445e9fe38bfd19</list_id><max_value>false</max_value><min_value>false</min_value><position>4</position><sum>false</sum><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 04:41:08</sys_created_on><sys_id>6702f2e4598113107f445e9fe38bfd1c</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 04:41:08</sys_updated_on></sys_ui_list_element><sys_ui_list action="INSERT_OR_UPDATE"><average_value>false</average_value><element/><max_value>false</max_value><min_value>false</min_value><name>x_snc_smartflow_reporter</name><parent/><position/><relationship/><sum>false</sum><sys_class_name>sys_ui_list</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 04:41:08</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>2702f2e4598113107f445e9fe38bfd19</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_snc_smartflow_reporter</sys_name><sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package><sys_policy/><sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope><sys_update_name>sys_ui_list_x_snc_smartflow_reporter_Mobile</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 04:41:08</sys_updated_on><sys_user/><view display_value="Mobile" name="Mobile">3df22e33292103107f44f3a98c1824d4</view><view_name/></sys_ui_list></sys_ui_list></record_update>]]></payload>
+        <payload_hash>-1716081417</payload_hash>
+        <record_name>reporter</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 04:41:08</sys_created_on>
+        <sys_id>af02f2e4598113107f445e9fe38bfd1e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a249a7df600000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 04:41:08</sys_updated_on>
+        <type>List Layout</type>
+        <update_guid>6f02f2e49881131021a275afd09da81e</update_guid>
+        <update_guid_history>6f02f2e49881131021a275afd09da81e:-1716081417</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 05:39:50</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_list">sys_ui_list</sys_db_object>
+        <sys_id>6bcd60a135824c2da6f0b3ff66b2aea1</sys_id>
+        <sys_metadata>2702f2e4598113107f445e9fe38bfd19</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_smartflow_reporter</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent display_value="">fe2f3918c5c113107f44282cdb21502d</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sys_ui_list_x_snc_smartflow_reporter_Mobile</sys_update_name>
+        <sys_update_version display_value="sys_ui_list_x_snc_smartflow_reporter_Mobile">af02f2e4598113107f445e9fe38bfd1e</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 05:39:50</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

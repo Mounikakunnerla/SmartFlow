@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_widget_dependency">
+    <m2m_sp_widget_dependency action="INSERT_OR_UPDATE">
+        <sp_dependency display_value="Leaflet">bdf0cc31e00953107f449492a03a4ad0</sp_dependency>
+        <sp_widget display_value="SmartFlow Main Dashboard">e02c2b69e04553107f449492a03a4ab8</sp_widget>
+        <sys_class_name>m2m_sp_widget_dependency</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 13:01:20</sys_created_on>
+        <sys_id>cc5104b1e00953107f449492a03a4aa0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Leaflet.SmartFlow Main Dashboard</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>m2m_sp_widget_dependency_cc5104b1e00953107f449492a03a4aa0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 13:01:20</sys_updated_on>
+    </m2m_sp_widget_dependency>
+</record_update>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_number">
+    <sys_number action="DELETE">
+        <category display_value="" name="x_snc_smartflow_smartflow_incident">x_snc_smartflow_smartflow_incident</category>
+        <maximum_digits>7</maximum_digits>
+        <number>1000</number>
+        <prefix>SMA</prefix>
+        <sys_class_name>sys_number</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 09:33:14</sys_created_on>
+        <sys_id>092898bb65b013107f44807e17dd353a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SMA</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sys_number_092898bb65b013107f44807e17dd353a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 09:33:14</sys_updated_on>
+    </sys_number>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sys_number_092898bb65b013107f44807e17dd353a</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_number"><sys_number action="INSERT_OR_UPDATE"><category display_value="" name="x_snc_smartflow_smartflow_incident">x_snc_smartflow_smartflow_incident</category><maximum_digits>7</maximum_digits><number>1000</number><prefix>SMA</prefix><sys_class_name>sys_number</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-03 09:33:14</sys_created_on><sys_id>092898bb65b013107f44807e17dd353a</sys_id><sys_mod_count>0</sys_mod_count><sys_name>SMA</sys_name><sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package><sys_policy/><sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope><sys_update_name>sys_number_092898bb65b013107f44807e17dd353a</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-03 09:33:14</sys_updated_on></sys_number></record_update>]]></payload>
+        <payload_hash>-896227580</payload_hash>
+        <record_name>SMA</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 09:33:14</sys_created_on>
+        <sys_id>85281cbb65b013107f44807e17dd351f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a23b4039580000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 09:33:14</sys_updated_on>
+        <type>Number</type>
+        <update_guid>49281cbbc1b01310bc958942a1950d1e</update_guid>
+        <update_guid_history>49281cbbc1b01310bc958942a1950d1e:-896227580</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 06:19:49</sys_created_on>
+        <sys_db_object display_value="" name="sys_number">sys_number</sys_db_object>
+        <sys_id>0c4f4cb34dc84bf78177d3aae0f38909</sys_id>
+        <sys_metadata>092898bb65b013107f44807e17dd353a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SMA</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent display_value="">1172d8ff657013107f44807e17dd3531</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sys_number_092898bb65b013107f44807e17dd353a</sys_update_name>
+        <sys_update_version display_value="sys_number_092898bb65b013107f44807e17dd353a">85281cbb65b013107f44807e17dd351f</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 06:19:49</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
