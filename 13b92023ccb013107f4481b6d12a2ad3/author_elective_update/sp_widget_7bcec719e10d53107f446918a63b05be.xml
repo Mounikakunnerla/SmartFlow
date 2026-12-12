@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[
+function($scope, $location, spUtil) {
+
+    var c = this;
+
+    c.username = "";
+    c.password = "";
+    c.error = "";
+
+    // Registration success notification
+    var params = $location.search();
+
+    if (params.registered === "success") {
+
+        spUtil.addInfoMessage("Registered Successfully!");
+
+        // Remove parameter so message won't repeat on refresh
+        $location.search("registered", null);
+    }
+
+    // Login button
+    c.login = function() {
+
+        c.error = "";
+
+        if (!c.username || !c.password) {
+            c.error = "Please enter User ID and Password.";
+            return;
+        }
+
+        c.error = "Login authentication is not connected yet.";
+    };
+
+}
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.sf-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #071629;
+  padding: 20px;
+}
+
+.sf-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 32px;
+  background: #101820;
+  border: 1px solid #c9a44c;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.sf-logo {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+.sf-login-card h2 {
+  text-align: center;
+  color: #d4af62;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.sf-subtitle {
+  text-align: center;
+  color: #c5c5c5;
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+
+.sf-login-card label {
+  display: block;
+  color: #d4af62;
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.sf-login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  background: #080f18;
+  color: white;
+  border: 1px solid #806b3e;
+  border-radius: 6px;
+  outline: none;
+}
+
+.sf-login-card input:focus {
+  border-color: #e0bd70;
+}
+
+.sf-login-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 27px;
+  background: #c9a44c;
+  color: #071629;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sf-login-card button:hover {
+  background: #e0bd70;
+}
+
+.sf-register-link {
+  text-align: center;
+  color: #ccc;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+.sf-register-link a {
+  color: #d4af62;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.sf-register-link a:hover {
+  text-decoration: underline;
+}
+
+.sf-error {
+  color: #ff7777;
+  text-align: center;
+  margin-top: 15px;
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data>{"options": &#13;
+	{&#13;
+		"html": "&lt;i&gt;Hi&lt;/i&gt;",&#13;
+		"title": "HTML"&#13;
+	}&#13;
+}</demo_data>
+        <description/>
+        <docs/>
+        <field_list>title</field_list>
+        <has_preview>false</has_preview>
+        <id>smartflow_registration</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>SmartFlow Registration</name>
+        <option_schema>[{"name":"html","default_value":" &lt;b&gt;hello&lt;/b&gt;","section":"Data","label":"HTML","type":"translated_html"}]</option_schema>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+  // Secure ServiceNow authentication will be connected here.
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:42:12</sys_created_on>
+        <sys_id>7bcec719e10d53107f446918a63b05be</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>SmartFlow Registration</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_widget_7bcec719e10d53107f446918a63b05be</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 15:41:36</sys_updated_on>
+        <template><![CDATA[
+<div class="sf-login-page">
+  <div class="sf-login-card">
+
+    <img
+      src="/sys_attachment.do?sys_id=254254a4c50d53107f44282cdb215012"
+      class="sf-logo"
+      alt="SmartFlow Logo">
+
+    <h2>SMARTFLOW</h2>
+
+    <p class="sf-subtitle">
+      Smart Traffic Incident Management System
+    </p>
+
+    <form ng-submit="c.login(c.username, c.password)" method="post">
+
+      <label for="username">User ID</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        ng-model="c.username"
+        placeholder="Enter User ID"
+        autocomplete="username"
+        required>
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        ng-model="c.password"
+        placeholder="Enter Password"
+        autocomplete="current-password"
+        required>
+
+      <div ng-if="c.message" class="sf-error">
+        {{c.message}}
+      </div>
+
+      <button type="submit">LOGIN</button>
+
+    </form>
+
+    <div class="sf-register-link">
+      Don't have an account?
+      <a href="?id=sc_cat_item&sys_id=6ffc3255e18953107f446918a63b0504">
+        Register Now
+      </a>
+    </div>
+
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_widget_7bcec719e10d53107f446918a63b05be</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[
+function($scope, $location, spUtil) {
+
+    var c = this;
+
+    c.username = "";
+    c.password = "";
+    c.error = "";
+
+    // Registration success notification
+    var params = $location.search();
+
+    if (params.registered === "success") {
+
+        spUtil.addInfoMessage("Registered Successfully!");
+
+        // Remove parameter so message won't repeat on refresh
+        $location.search("registered", null);
+    }
+
+    // Login button
+    c.login = function() {
+
+        c.error = "";
+
+        if (!c.username || !c.password) {
+            c.error = "Please enter User ID and Password.";
+            return;
+        }
+
+        c.error = "Login authentication is not connected yet.";
+    };
+
+}
+]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;
+.sf-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #071629;
+  padding: 20px;
+}
+
+.sf-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 32px;
+  background: #101820;
+  border: 1px solid #c9a44c;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.sf-logo {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+.sf-login-card h2 {
+  text-align: center;
+  color: #d4af62;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.sf-subtitle {
+  text-align: center;
+  color: #c5c5c5;
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+
+.sf-login-card label {
+  display: block;
+  color: #d4af62;
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.sf-login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  background: #080f18;
+  color: white;
+  border: 1px solid #806b3e;
+  border-radius: 6px;
+  outline: none;
+}
+
+.sf-login-card input:focus {
+  border-color: #e0bd70;
+}
+
+.sf-login-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 27px;
+  background: #c9a44c;
+  color: #071629;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sf-login-card button:hover {
+  background: #e0bd70;
+}
+
+.sf-register-link {
+  text-align: center;
+  color: #ccc;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+.sf-register-link a {
+  color: #d4af62;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.sf-register-link a:hover {
+  text-decoration: underline;
+}
+
+.sf-error {
+  color: #ff7777;
+  text-align: center;
+  margin-top: 15px;
+}
+&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data&gt;{"options": &amp;#13;
+	{&amp;#13;
+		"html": "&amp;lt;i&amp;gt;Hi&amp;lt;/i&amp;gt;",&amp;#13;
+		"title": "HTML"&amp;#13;
+	}&amp;#13;
+}&lt;/demo_data&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list&gt;title&lt;/field_list&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;smartflow_registration&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {  }]]&gt;&lt;/link&gt;&lt;name&gt;SmartFlow Registration&lt;/name&gt;&lt;option_schema&gt;[{"name":"html","default_value":" &amp;lt;b&amp;gt;hello&amp;lt;/b&amp;gt;","section":"Data","label":"HTML","type":"translated_html"}]&lt;/option_schema&gt;&lt;public&gt;true&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[
+(function() {
+  // Secure ServiceNow authentication will be connected here.
+})();
+]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-08 14:42:12&lt;/sys_created_on&gt;&lt;sys_id&gt;7bcec719e10d53107f446918a63b05be&lt;/sys_id&gt;&lt;sys_mod_count&gt;7&lt;/sys_mod_count&gt;&lt;sys_name&gt;SmartFlow Registration&lt;/sys_name&gt;&lt;sys_package display_value="SmartFlow" source="x_snc_smartflow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_7bcec719e10d53107f446918a63b05be&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-08 15:41:36&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[
+&lt;div class="sf-login-page"&gt;
+  &lt;div class="sf-login-card"&gt;
+
+    &lt;img
+      src="/sys_attachment.do?sys_id=254254a4c50d53107f44282cdb215012"
+      class="sf-logo"
+      alt="SmartFlow Logo"&gt;
+
+    &lt;h2&gt;SMARTFLOW&lt;/h2&gt;
+
+    &lt;p class="sf-subtitle"&gt;
+      Smart Traffic Incident Management System
+    &lt;/p&gt;
+
+    &lt;form ng-submit="c.login(c.username, c.password)" method="post"&gt;
+
+      &lt;label for="username"&gt;User ID&lt;/label&gt;
+      &lt;input
+        id="username"
+        name="username"
+        type="text"
+        ng-model="c.username"
+        placeholder="Enter User ID"
+        autocomplete="username"
+        required&gt;
+
+      &lt;label for="password"&gt;Password&lt;/label&gt;
+      &lt;input
+        id="password"
+        name="password"
+        type="password"
+        ng-model="c.password"
+        placeholder="Enter Password"
+        autocomplete="current-password"
+        required&gt;
+
+      &lt;div ng-if="c.message" class="sf-error"&gt;
+        {{c.message}}
+      &lt;/div&gt;
+
+      &lt;button type="submit"&gt;LOGIN&lt;/button&gt;
+
+    &lt;/form&gt;
+
+    &lt;div class="sf-register-link"&gt;
+      Don't have an account?
+      &lt;a href="?id=sc_cat_item&amp;sys_id=6ffc3255e18953107f446918a63b0504"&gt;
+        Register Now
+      &lt;/a&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;
+]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-369013134</payload_hash>
+        <record_name>SmartFlow Registration</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 15:41:36</sys_created_on>
+        <sys_id>f56cdb91e18d53107f446918a63b0515</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2565144ff0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 15:41:36</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>b96cdb91a28d5310927733224d73ec14</update_guid>
+        <update_guid_history>b96cdb91a28d5310927733224d73ec14:-369013134,8a931b11d14d53108e5e02f86abf2ddb:-1526857241,e4c21fdd310d53108e81dc513d2ffacf:1910892303,4961535dc30d5310ce17053c15fb38da:544103641,1090d7d9700d5310ea8d9cef79be4487:829348207,fe305f99320d5310030e5d3f0b734521:561275422,e29fcf59fd0d53102bec0f832f8fa0ed:1076055416,3bcec719080d53106cd85d94a2450cc0:-1286104867</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="SmartFlow Registration">55f7f89ea14913107f44cc4b1bdd1659</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:17:03</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>a5545384427940dc9f514779733a9310</sys_id>
+        <sys_metadata>7bcec719e10d53107f446918a63b05be</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SmartFlow Registration</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_widget_7bcec719e10d53107f446918a63b05be</sys_update_name>
+        <sys_update_version display_value="sp_widget_7bcec719e10d53107f446918a63b05be">f56cdb91e18d53107f446918a63b0515</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:17:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container">
+    <sp_container action="DELETE">
+        <aria_label/>
+        <background_color/>
+        <background_image/>
+        <background_style>default</background_style>
+        <bootstrap_alt>false</bootstrap_alt>
+        <class_name/>
+        <container_class_name/>
+        <name>SmartFlow Main Dashboard - Container 2</name>
+        <order>2</order>
+        <semantic_tag/>
+        <sp_page display_value="smartflow_main_dashboard">caeb2f29e04553107f449492a03a4a56</sp_page>
+        <subheader>false</subheader>
+        <sys_class_name>sp_container</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 11:27:48</sys_created_on>
+        <sys_id>c2eb2f29e04553107f449492a03a4a5b</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>SmartFlow Main Dashboard - Container 2</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_container_c2eb2f29e04553107f449492a03a4a5b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 11:27:59</sys_updated_on>
+        <title/>
+        <width>container</width>
+    </sp_container>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_container_c2eb2f29e04553107f449492a03a4a5b</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_container"><sp_container action="INSERT_OR_UPDATE"><aria_label/><background_color/><background_image/><background_style>default</background_style><bootstrap_alt>false</bootstrap_alt><class_name/><container_class_name/><name>SmartFlow Main Dashboard - Container 2</name><order>2</order><semantic_tag/><sp_page display_value="smartflow_main_dashboard">caeb2f29e04553107f449492a03a4a56</sp_page><subheader>false</subheader><sys_class_name>sp_container</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-09 11:27:48</sys_created_on><sys_id>c2eb2f29e04553107f449492a03a4a5b</sys_id><sys_mod_count>1</sys_mod_count><sys_name>SmartFlow Main Dashboard - Container 2</sys_name><sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package><sys_policy/><sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope><sys_update_name>sp_container_c2eb2f29e04553107f449492a03a4a5b</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-09 11:27:59</sys_updated_on><title/><width>container</width></sp_container></record_update>]]></payload>
+        <payload_hash>-1121763432</payload_hash>
+        <record_name>SmartFlow Main Dashboard - Container 2</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 11:27:59</sys_created_on>
+        <sys_id>28fb2369e04553107f449492a03a4a04</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a25a8f70f40000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 11:27:59</sys_updated_on>
+        <type>Container</type>
+        <update_guid>e0fbaf29f54553103301c38dc627ecc0</update_guid>
+        <update_guid_history>e0fbaf29f54553103301c38dc627ecc0:-1121763432,82eb2f29864553100cf34b51c703615d:332789431</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="SmartFlow Main Dashboard - Container 2">3dfb2369e04553107f449492a03a4a07</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 11:28:04</sys_created_on>
+        <sys_db_object display_value="" name="sp_container">sp_container</sys_db_object>
+        <sys_id>19355d233db2478b9ae5d617eea0e129</sys_id>
+        <sys_metadata>c2eb2f29e04553107f449492a03a4a5b</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SmartFlow Main Dashboard - Container 2</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_container_c2eb2f29e04553107f449492a03a4a5b</sys_update_name>
+        <sys_update_version display_value="sp_container_c2eb2f29e04553107f449492a03a4a5b">28fb2369e04553107f449492a03a4a04</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 11:28:04</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

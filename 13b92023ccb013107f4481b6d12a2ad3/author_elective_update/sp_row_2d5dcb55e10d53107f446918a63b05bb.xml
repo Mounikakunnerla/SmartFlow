@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_row">
+    <sp_row action="DELETE">
+        <aria_label/>
+        <class_name/>
+        <order>1</order>
+        <semantic_tag/>
+        <sp_column display_value="1">245dcb55e10d53107f446918a63b05b6</sp_column>
+        <sp_container/>
+        <sys_class_name>sp_row</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:35:46</sys_created_on>
+        <sys_id>2d5dcb55e10d53107f446918a63b05bb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_row_2d5dcb55e10d53107f446918a63b05bb</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:35:46</sys_updated_on>
+    </sp_row>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_row_2d5dcb55e10d53107f446918a63b05bb</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_row"><sp_row action="INSERT_OR_UPDATE"><aria_label/><class_name/><order>1</order><semantic_tag/><sp_column display_value="1">245dcb55e10d53107f446918a63b05b6</sp_column><sp_container/><sys_class_name>sp_row</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-08 14:35:46</sys_created_on><sys_id>2d5dcb55e10d53107f446918a63b05bb</sys_id><sys_mod_count>0</sys_mod_count><sys_name>1</sys_name><sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package><sys_policy/><sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope><sys_update_name>sp_row_2d5dcb55e10d53107f446918a63b05bb</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-08 14:35:46</sys_updated_on></sp_row></record_update>]]></payload>
+        <payload_hash>1560638756</payload_hash>
+        <record_name>1</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:35:46</sys_created_on>
+        <sys_id>a55dcb55e10d53107f446918a63b05be</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a25615003a0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:35:46</sys_updated_on>
+        <type>Row</type>
+        <update_guid>295dcb55940d5310a6ddf494eecce8bd</update_guid>
+        <update_guid_history>295dcb55940d5310a6ddf494eecce8bd:1560638756</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="1">646d4f55e10d53107f446918a63b055d</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:35:58</sys_created_on>
+        <sys_db_object display_value="" name="sp_row">sp_row</sys_db_object>
+        <sys_id>0e4e39a6a5ab405f83e4efaf597cb539</sys_id>
+        <sys_metadata>2d5dcb55e10d53107f446918a63b05bb</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_row_2d5dcb55e10d53107f446918a63b05bb</sys_update_name>
+        <sys_update_version display_value="sp_row_2d5dcb55e10d53107f446918a63b05bb">a55dcb55e10d53107f446918a63b05be</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:35:58</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

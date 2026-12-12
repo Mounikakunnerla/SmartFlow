@@ -1,0 +1,751 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function($window) {
+
+    var c = this;
+
+    c.username = '';
+    c.password = '';
+    c.message = '';
+    c.loading = false;
+
+    c.login = function() {
+
+        c.message = '';
+
+        if (!c.username || !c.password) {
+            c.message = 'Please enter User ID and Department Password.';
+            return;
+        }
+
+        c.loading = true;
+
+        c.server.get({
+            action: 'demo_login',
+            user_id: c.username.trim(),
+            password: c.password
+        }).then(function(response) {
+
+            c.loading = false;
+
+            var result = response.data;
+
+            if (result.success) {
+                $window.location.href = result.redirect_url;
+            } else {
+                c.message = result.message ||
+                    'Invalid User ID or Department Password.';
+            }
+
+        }, function() {
+
+            c.loading = false;
+            c.message = 'Unable to process login. Please try again.';
+
+        });
+    };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.sf-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #071629;
+  padding: 20px;
+}
+
+.sf-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 32px;
+  background: #101820;
+  border: 1px solid #c9a44c;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.sf-logo {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+.sf-login-card h2 {
+  text-align: center;
+  color: #d4af62;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.sf-subtitle {
+  text-align: center;
+  color: #c5c5c5;
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+
+.sf-login-card label {
+  display: block;
+  color: #d4af62;
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.sf-login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  background: #080f18;
+  color: white;
+  border: 1px solid #806b3e;
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.sf-login-card input:focus {
+  border-color: #e0bd70;
+}
+
+.sf-login-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 27px;
+  background: #c9a44c;
+  color: #071629;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sf-login-card button:hover {
+  background: #e0bd70;
+}
+
+.sf-login-card button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.sf-register-link {
+  text-align: center;
+  color: #ccc;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+.sf-register-link a {
+  color: #d4af62;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.sf-register-link a:hover {
+  text-decoration: underline;
+}
+
+.sf-error {
+  color: #ff7777;
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>smartflow_login</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>SmartFlow login</name>
+        <option_schema>[{"name":"show_panel","section":"Presentation","default_value":"true","label":"Show Panel","type":"boolean"},{"name":"use_advanced","section":"Presentation","default_value":"false","label":"Use Advanced View","type":"boolean"}]</option_schema>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+
+    data.success = false;
+    data.message = '';
+    data.redirect_url = '';
+
+    if (!input || input.action !== 'demo_login') {
+        return;
+    }
+
+    var employeeUserId = (input.user_id || '').trim();
+    var enteredPassword = input.password || '';
+
+    if (!employeeUserId || !enteredPassword) {
+        data.message = 'Please enter User ID and Department Password.';
+        return;
+    }
+
+    // Allowed SmartFlow groups
+    var departmentGroups = [
+        'SmartFlow Traffic Police',
+        'SmartFlow Road Maintenance',
+        'SmartFlow Traffic Control',
+        'SmartFlow Signal Maintenance',
+        'SmartFlow Road Assistance'
+    ];
+
+    // Find registered user
+    var user = new GlideRecord('sys_user');
+    user.addQuery('user_name', employeeUserId);
+    user.addQuery('active', true);
+    user.setLimit(2);
+    user.query();
+
+    if (!user.next()) {
+        data.message = 'User ID not found. Please register first.';
+        return;
+    }
+
+    var userId = user.getUniqueValue();
+
+    // Find SmartFlow group membership
+    var membership = new GlideRecord('sys_user_grmember');
+    membership.addQuery('user', userId);
+    membership.query();
+
+    var matchedGroupId = '';
+    var matchedGroupName = '';
+
+    while (membership.next()) {
+
+        var group = membership.group.getRefRecord();
+
+        if (!group || !group.isValidRecord()) {
+            continue;
+        }
+
+        var groupName = group.getValue('name');
+
+        if (groupName == 'SmartFlow Supervisor') {
+            matchedGroupId = group.getUniqueValue();
+            matchedGroupName = groupName;
+            break;
+        }
+
+        for (var i = 0; i < departmentGroups.length; i++) {
+            if (groupName == departmentGroups[i]) {
+                matchedGroupId = group.getUniqueValue();
+                matchedGroupName = groupName;
+                break;
+            }
+        }
+
+        if (matchedGroupId) {
+            break;
+        }
+    }
+
+    if (!matchedGroupId) {
+        data.message = 'You are not assigned to a SmartFlow department.';
+        return;
+    }
+
+    // Verify department shared password
+    var access = new GlideRecord(
+        'x_snc_smartflow_smartflow_department_access'
+    );
+
+    access.addQuery('department', matchedGroupId);
+    access.addQuery('active', true);
+    access.setLimit(1);
+    access.query();
+
+    if (!access.next()) {
+        data.message = 'Department access is not configured.';
+        return;
+    }
+
+    var savedPassword = access.getValue('password') || '';
+
+    if (savedPassword !== enteredPassword) {
+        data.message = 'Incorrect department password.';
+        return;
+    }
+
+    // Demo navigation details only
+    var session = gs.getSession();
+
+    session.putClientData('smartflow_demo_user', userId);
+    session.putClientData('smartflow_demo_group', matchedGroupId);
+    session.putClientData('smartflow_demo_role', matchedGroupName);
+
+    data.success = true;
+
+    // Dashboard redirects
+    if (matchedGroupName == 'SmartFlow Supervisor') {
+        data.redirect_url =
+            '?id=96401661e0c513107f449492a03a4a0e';
+    } else {
+        data.redirect_url =
+            '?id=beaf466de08513107f449492a03a4a97';
+    }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 15:50:15</sys_created_on>
+        <sys_id>a06e9f55e18d53107f446918a63b05d5</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_name>SmartFlow login</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_widget_a06e9f55e18d53107f446918a63b05d5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 07:34:31</sys_updated_on>
+        <template><![CDATA[
+<div class="sf-login-page">
+  <div class="sf-login-card">
+
+    <img src="/sys_attachment.do?sys_id=254254a4c50d53107f44282cdb215012"
+         class="sf-logo"
+         alt="SmartFlow Logo">
+
+    <h2>SMARTFLOW</h2>
+    <p class="sf-subtitle">
+      Smart Traffic Incident Management System
+    </p>
+
+    <form ng-submit="c.login()" novalidate>
+
+      <label for="username">User ID</label>
+      <input id="username"
+             name="username"
+             type="text"
+             ng-model="c.username"
+             placeholder="Enter Registered User ID"
+             autocomplete="off"
+             required>
+
+      <label for="password">Department Password</label>
+      <input id="password"
+             name="password"
+             type="password"
+             ng-model="c.password"
+             placeholder="Enter Department Password"
+             required>
+
+      <div ng-if="c.message"
+           class="sf-error"
+           role="alert">
+        {{c.message}}
+      </div>
+
+      <button type="submit" ng-disabled="c.loading">
+        {{c.loading ? 'PLEASE WAIT...' : 'LOGIN'}}
+      </button>
+
+    </form>
+
+    <div class="sf-register-link">
+      Don't have an account?
+      <a href="?id=sc_cat_item&sys_id=6ffc3255e18953107f446918a63b0504">
+        Register Now
+      </a>
+    </div>
+
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_widget_a06e9f55e18d53107f446918a63b05d5</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[
+api.controller = function($window) {
+
+    var c = this;
+
+    c.username = '';
+    c.password = '';
+    c.message = '';
+    c.loading = false;
+
+    c.login = function() {
+
+        c.message = '';
+
+        if (!c.username || !c.password) {
+            c.message = 'Please enter User ID and Department Password.';
+            return;
+        }
+
+        c.loading = true;
+
+        c.server.get({
+            action: 'demo_login',
+            user_id: c.username.trim(),
+            password: c.password
+        }).then(function(response) {
+
+            c.loading = false;
+
+            var result = response.data;
+
+            if (result.success) {
+                $window.location.href = result.redirect_url;
+            } else {
+                c.message = result.message ||
+                    'Invalid User ID or Department Password.';
+            }
+
+        }, function() {
+
+            c.loading = false;
+            c.message = 'Unable to process login. Please try again.';
+
+        });
+    };
+};
+]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;
+.sf-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #071629;
+  padding: 20px;
+}
+
+.sf-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 32px;
+  background: #101820;
+  border: 1px solid #c9a44c;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.sf-logo {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+.sf-login-card h2 {
+  text-align: center;
+  color: #d4af62;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.sf-subtitle {
+  text-align: center;
+  color: #c5c5c5;
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+
+.sf-login-card label {
+  display: block;
+  color: #d4af62;
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.sf-login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  background: #080f18;
+  color: white;
+  border: 1px solid #806b3e;
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.sf-login-card input:focus {
+  border-color: #e0bd70;
+}
+
+.sf-login-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 27px;
+  background: #c9a44c;
+  color: #071629;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sf-login-card button:hover {
+  background: #e0bd70;
+}
+
+.sf-login-card button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.sf-register-link {
+  text-align: center;
+  color: #ccc;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+.sf-register-link a {
+  color: #d4af62;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.sf-register-link a:hover {
+  text-decoration: underline;
+}
+
+.sf-error {
+  color: #ff7777;
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+}
+&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data/&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list/&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;smartflow_login&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {  }]]&gt;&lt;/link&gt;&lt;name&gt;SmartFlow login&lt;/name&gt;&lt;option_schema&gt;[{"name":"show_panel","section":"Presentation","default_value":"true","label":"Show Panel","type":"boolean"},{"name":"use_advanced","section":"Presentation","default_value":"false","label":"Use Advanced View","type":"boolean"}]&lt;/option_schema&gt;&lt;public&gt;true&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[
+(function() {
+
+    data.success = false;
+    data.message = '';
+    data.redirect_url = '';
+
+    if (!input || input.action !== 'demo_login') {
+        return;
+    }
+
+    var employeeUserId = (input.user_id || '').trim();
+    var enteredPassword = input.password || '';
+
+    if (!employeeUserId || !enteredPassword) {
+        data.message = 'Please enter User ID and Department Password.';
+        return;
+    }
+
+    // Allowed SmartFlow groups
+    var departmentGroups = [
+        'SmartFlow Traffic Police',
+        'SmartFlow Road Maintenance',
+        'SmartFlow Traffic Control',
+        'SmartFlow Signal Maintenance',
+        'SmartFlow Road Assistance'
+    ];
+
+    // Find registered user
+    var user = new GlideRecord('sys_user');
+    user.addQuery('user_name', employeeUserId);
+    user.addQuery('active', true);
+    user.setLimit(2);
+    user.query();
+
+    if (!user.next()) {
+        data.message = 'User ID not found. Please register first.';
+        return;
+    }
+
+    var userId = user.getUniqueValue();
+
+    // Find SmartFlow group membership
+    var membership = new GlideRecord('sys_user_grmember');
+    membership.addQuery('user', userId);
+    membership.query();
+
+    var matchedGroupId = '';
+    var matchedGroupName = '';
+
+    while (membership.next()) {
+
+        var group = membership.group.getRefRecord();
+
+        if (!group || !group.isValidRecord()) {
+            continue;
+        }
+
+        var groupName = group.getValue('name');
+
+        if (groupName == 'SmartFlow Supervisor') {
+            matchedGroupId = group.getUniqueValue();
+            matchedGroupName = groupName;
+            break;
+        }
+
+        for (var i = 0; i &lt; departmentGroups.length; i++) {
+            if (groupName == departmentGroups[i]) {
+                matchedGroupId = group.getUniqueValue();
+                matchedGroupName = groupName;
+                break;
+            }
+        }
+
+        if (matchedGroupId) {
+            break;
+        }
+    }
+
+    if (!matchedGroupId) {
+        data.message = 'You are not assigned to a SmartFlow department.';
+        return;
+    }
+
+    // Verify department shared password
+    var access = new GlideRecord(
+        'x_snc_smartflow_smartflow_department_access'
+    );
+
+    access.addQuery('department', matchedGroupId);
+    access.addQuery('active', true);
+    access.setLimit(1);
+    access.query();
+
+    if (!access.next()) {
+        data.message = 'Department access is not configured.';
+        return;
+    }
+
+    var savedPassword = access.getValue('password') || '';
+
+    if (savedPassword !== enteredPassword) {
+        data.message = 'Incorrect department password.';
+        return;
+    }
+
+    // Demo navigation details only
+    var session = gs.getSession();
+
+    session.putClientData('smartflow_demo_user', userId);
+    session.putClientData('smartflow_demo_group', matchedGroupId);
+    session.putClientData('smartflow_demo_role', matchedGroupName);
+
+    data.success = true;
+
+    // Dashboard redirects
+    if (matchedGroupName == 'SmartFlow Supervisor') {
+        data.redirect_url =
+            '?id=96401661e0c513107f449492a03a4a0e';
+    } else {
+        data.redirect_url =
+            '?id=beaf466de08513107f449492a03a4a97';
+    }
+
+})();
+]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-08 15:50:15&lt;/sys_created_on&gt;&lt;sys_id&gt;a06e9f55e18d53107f446918a63b05d5&lt;/sys_id&gt;&lt;sys_mod_count&gt;8&lt;/sys_mod_count&gt;&lt;sys_name&gt;SmartFlow login&lt;/sys_name&gt;&lt;sys_package display_value="SmartFlow" source="x_snc_smartflow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_a06e9f55e18d53107f446918a63b05d5&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-09 07:34:31&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[
+&lt;div class="sf-login-page"&gt;
+  &lt;div class="sf-login-card"&gt;
+
+    &lt;img src="/sys_attachment.do?sys_id=254254a4c50d53107f44282cdb215012"
+         class="sf-logo"
+         alt="SmartFlow Logo"&gt;
+
+    &lt;h2&gt;SMARTFLOW&lt;/h2&gt;
+    &lt;p class="sf-subtitle"&gt;
+      Smart Traffic Incident Management System
+    &lt;/p&gt;
+
+    &lt;form ng-submit="c.login()" novalidate&gt;
+
+      &lt;label for="username"&gt;User ID&lt;/label&gt;
+      &lt;input id="username"
+             name="username"
+             type="text"
+             ng-model="c.username"
+             placeholder="Enter Registered User ID"
+             autocomplete="off"
+             required&gt;
+
+      &lt;label for="password"&gt;Department Password&lt;/label&gt;
+      &lt;input id="password"
+             name="password"
+             type="password"
+             ng-model="c.password"
+             placeholder="Enter Department Password"
+             required&gt;
+
+      &lt;div ng-if="c.message"
+           class="sf-error"
+           role="alert"&gt;
+        {{c.message}}
+      &lt;/div&gt;
+
+      &lt;button type="submit" ng-disabled="c.loading"&gt;
+        {{c.loading ? 'PLEASE WAIT...' : 'LOGIN'}}
+      &lt;/button&gt;
+
+    &lt;/form&gt;
+
+    &lt;div class="sf-register-link"&gt;
+      Don't have an account?
+      &lt;a href="?id=sc_cat_item&amp;sys_id=6ffc3255e18953107f446918a63b0504"&gt;
+        Register Now
+      &lt;/a&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;
+]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1260274349</payload_hash>
+        <record_name>SmartFlow login</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 07:34:31</sys_created_on>
+        <sys_id>688632ade0c913107f449492a03a4a7c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a259b9b1300000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 07:34:31</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>a88632ad20c913101aa3f2df4b81bf7b</update_guid>
+        <update_guid_history>a88632ad20c913101aa3f2df4b81bf7b:-1260274349,445eee2d92891310aef3792f96decece:1425039425,cc3b22e5e4891310fa3ef21286221340:-2020644780,cea6639591cd53101d29ab74d7b82d87:-2088921453,9285a315b5cd53108d0fd22f58f04339:313718450,e2826b9dd08d531040d75658418b4157:1275471348,515f5319678d5310e5133f0ddc01b7da:-1846796658,c7ced3d5d78d53108b8abb1391447440:-588600080,686e9f552b8d531043e39fdbb53396d7:-1940309406</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="SmartFlow login">edf7f89ea14913107f44cc4b1bdd169d</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:17:03</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>27b07cec62fb4eeabe6986344a836e44</sys_id>
+        <sys_metadata>a06e9f55e18d53107f446918a63b05d5</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SmartFlow login</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_widget_a06e9f55e18d53107f446918a63b05d5</sys_update_name>
+        <sys_update_version display_value="sp_widget_a06e9f55e18d53107f446918a63b05d5">688632ade0c913107f449492a03a4a7c</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:17:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

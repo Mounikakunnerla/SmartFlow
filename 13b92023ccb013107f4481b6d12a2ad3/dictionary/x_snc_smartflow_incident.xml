@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="b75aa32c594913107f445e9fe38bfdf1" label="Incident" max_length="40" name="x_snc_smartflow_incident" type="collection">
+        <element choice="1" label="Priority" max_length="40" name="priority" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="High" sequence="2" value="high"/>
+                <element inactive_on_update="false" label="Low" sequence="0" value="low"/>
+                <element inactive_on_update="false" label="Critical" sequence="3" value="critical"/>
+                <element inactive_on_update="false" label="Medium" sequence="1" value="medium"/>
+            </choice>
+        </element>
+        <element label="Description" max_length="40" name="description" type="string"/>
+        <element label="Email Address" max_length="40" name="email_address" type="string"/>
+        <element label="Contact Number" max_length="40" name="contact_number" type="string"/>
+        <element default="True" label="Active" max_length="255" name="active" type="boolean"/>
+        <element choice="1" label="Incident Type" max_length="40" name="incident_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Accident" sequence="0" value="accident"/>
+                <element inactive_on_update="false" label="Signal failure" sequence="3" value="signal_failure"/>
+                <element inactive_on_update="false" label="Other" sequence="5" value="other"/>
+                <element inactive_on_update="false" label="Road Blockage" sequence="1" value="road_blockage"/>
+                <element inactive_on_update="false" label="Vehicle Breakdown" sequence="4" value="vehicle_breakdown"/>
+                <element inactive_on_update="false" label="Public Safety issue" sequence="2" value="public_safety_issue"/>
+            </choice>
+        </element>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" mandatory="true" max_length="40" name="number" type="string"/>
+        <element label="Incident Date &amp; Time" max_length="40" name="incident_date_time" type="glide_date_time"/>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Pending" sequence="0" value="pending"/>
+                <element inactive_on_update="false" label="Resolved" sequence="2" value="resolved"/>
+                <element inactive_on_update="false" label="Reached" sequence="1" value="reached"/>
+            </choice>
+        </element>
+        <element label="Escalation Sent" max_length="40" name="escalation_sent" type="boolean"/>
+        <element label="SLA Due Time" max_length="40" name="sla_due_time" type="glide_date_time"/>
+        <element label="Location" max_length="40" name="location" type="string"/>
+        <element label="Assignment Group" max_length="32" name="assignment_group" reference="sys_user_group" type="reference"/>
+        <element label="Upload Evidence" max_length="40" name="upload_evidence" type="string"/>
+        <element label="Reporter Name" max_length="40" name="reporter_name" type="string"/>
+        <element choice="1" label="Severity" max_length="40" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Low" sequence="3" value="low"/>
+                <element inactive_on_update="false" label="Critical" sequence="0" value="critical"/>
+                <element inactive_on_update="false" label="High" sequence="1" value="high"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="assignment_group"/>
+        </index>
+    </element>
+</database>

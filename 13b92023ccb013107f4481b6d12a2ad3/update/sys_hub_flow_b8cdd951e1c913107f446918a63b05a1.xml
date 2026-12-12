@@ -1,0 +1,1354 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=172677000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>To assign the departments using the Now Assist Skill.</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>smartflow__auto_department_assignment</internal_name>
+        <label_cache>[{"name":"Created_1.current.description","label":"Trigger - Record Created➛Incident Record➛Description","reference":"","reference_display":"Description","type":"string","base_type":"string","parent_table_name":"x_snc_smartflow_incident","column_name":"description","choices":[{"order":0.0}],"usedInstances":{"a6b052e5-623c-448a-bd2b-7dfc0921a2d5":["description"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["description"]}},{"name":"b2edefb2-d7f6-4b79-8c1e-707045a84d3f.output.recommended_department","label":"1 - Execute Skill➛output➛recommended department","reference_display":"recommended department","type":"string","base_type":"string","usedInstances":{"86e673ac-75ba-416f-93ef-8d866a5fcd1c":["condition"],"c27a5472-1df1-4331-b331-f85082f0fb8d":["condition"],"ba0a8bde-ef65-47f2-95d4-fbce1479659a":["condition"],"88a1e96d-76c2-4847-978c-aca20f006b57":["condition"],"3685b975-6a7e-4ebd-ab7c-11273a8bbaaa":["condition"]},"attributes":{"":""}},{"name":"Created_1.table_name","label":"Trigger - Record Created➛Incident Table","reference":"x_snc_smartflow_incident","reference_display":"Incident","type":"table_name","base_type":"table_name","choices":[{"order":0.0}],"usedInstances":{"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["severity"]},"attributes":{"test_input_hidden":"true"}},{"name":"Created_1.current","label":"Trigger - Record Created➛Incident Record","reference":"x_snc_smartflow_incident","reference_display":"Incident","type":"reference","base_type":"reference","choices":[{"order":0.0}],"usedInstances":{"0b244492-4a20-4bd7-8bc0-97961b31f47f":["record"],"7e88999d-6d1b-4665-aae3-160b85eec7c0":["record"],"4f9db05a-0dc6-4cb7-af2a-f7e4190382c5":["record"],"40c6ef05-7dfb-4367-b026-9b19878e8625":["record"],"cc28c57c-8652-407d-8305-38e68a6d5558":["record"],"cedd79dc-2af7-41db-8515-79655bcab687":["record"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["number"]},"attributes":{"":""}},{"name":"Created_1.current.number","label":"Trigger - Record Created➛Incident Record➛Number","reference":"","reference_display":"Number","type":"string","base_type":"string","parent_table_name":"x_snc_smartflow_incident","column_name":"number","choices":[{"order":0.0}],"usedInstances":{"a6b052e5-623c-448a-bd2b-7dfc0921a2d5":["number"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["number"]}},{"name":"b2edefb2-d7f6-4b79-8c1e-707045a84d3f.output.manual_review","label":"1 - Execute Skill➛output➛manual review","reference_display":"manual review","type":"boolean","base_type":"boolean","usedInstances":{"7a61bd97-9992-48ba-8ff6-0790297e70f7":["condition"]},"attributes":{"":""}},{"name":"Created_1.current.location","label":"Trigger - Record Created➛Incident Record➛Location","reference":"","reference_display":"Location","type":"string","base_type":"string","parent_table_name":"x_snc_smartflow_incident","column_name":"location","choices":[{"order":0.0}],"usedInstances":{"a6b052e5-623c-448a-bd2b-7dfc0921a2d5":["location"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["location"]}},{"name":"Created_1.current.incident_type","label":"Trigger - Record Created➛Incident Record➛Incident Type","reference":"","reference_display":"Incident Type","type":"choice","base_type":"choice","parent_table_name":"x_snc_smartflow_incident","column_name":"incident_type","choices":[{"label":"-- None --","sequence":-1.0,"image":"","used":false,"reference":false,"rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"sequence":0.0,"image":"","used":false,"label":"Accident","reference":false,"rawLabel":"Accident","selected":false,"missing":false,"value":"accident","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Accident"}}},{"sequence":1.0,"image":"","used":false,"label":"Road Blockage","reference":false,"rawLabel":"Road Blockage","selected":false,"missing":false,"value":"road_blockage","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Road Blockage"}}},{"sequence":2.0,"image":"","used":false,"label":"Public Safety issue","reference":false,"rawLabel":"Public Safety issue","selected":false,"missing":false,"value":"public_safety_issue","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Public Safety issue"}}},{"sequence":3.0,"image":"","used":false,"label":"Signal failure","reference":false,"rawLabel":"Signal failure","selected":false,"missing":false,"value":"signal_failure","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Signal failure"}}},{"sequence":4.0,"image":"","used":false,"label":"Vehicle Breakdown","reference":false,"rawLabel":"Vehicle Breakdown","selected":false,"missing":false,"value":"vehicle_breakdown","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Vehicle Breakdown"}}}],"usedInstances":{"a6b052e5-623c-448a-bd2b-7dfc0921a2d5":["incident_type"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["incident_type"]}},{"name":"Created_1.current.assignment_group","label":"Trigger - Record Created➛Incident Record➛Assignment Group","reference":"sys_user_group","reference_display":"Group","type":"reference","base_type":"reference","parent_table_name":"x_snc_smartflow_incident","column_name":"assignment_group","choices":[{"order":0.0}],"usedInstances":{}},{"name":"a6b052e5-623c-448a-bd2b-7dfc0921a2d5.output.manual_review","label":"1➛output➛manual review","type":"boolean","base_type":"boolean","choices":[{"order":0.0}],"usedInstances":{"7a61bd97-9992-48ba-8ff6-0790297e70f7":["condition"]}},{"name":"b2edefb2-d7f6-4b79-8c1e-707045a84d3f.output","label":"1 - Execute Skill➛output","reference_display":"output","type":"object","base_type":"object","usedInstances":{"c4779845-e243-4e99-8c55-d1dcfe9379b5":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","dynamic":"true","uiUniqueId":"ddde43cc-85e6-45cc-894e-fb6b89308158"}},{"name":"a6b052e5-623c-448a-bd2b-7dfc0921a2d5.output.recommended_department","label":"1➛output➛recommended department","type":"string","base_type":"string","choices":[{"order":0.0}],"usedInstances":{"86e673ac-75ba-416f-93ef-8d866a5fcd1c":["condition"],"c27a5472-1df1-4331-b331-f85082f0fb8d":["condition"],"ba0a8bde-ef65-47f2-95d4-fbce1479659a":["condition"],"88a1e96d-76c2-4847-978c-aca20f006b57":["condition"],"3685b975-6a7e-4ebd-ab7c-11273a8bbaaa":["condition"]}},{"name":"Created_1.current.severity","label":"Trigger - Record Created➛Incident Record➛Severity","reference":"","reference_display":"Severity","type":"choice","base_type":"choice","parent_table_name":"x_snc_smartflow_incident","column_name":"severity","choices":[{"label":"-- None --","sequence":-1.0,"image":"","used":false,"reference":false,"rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"sequence":0.0,"image":"","used":false,"label":"Critical","reference":false,"rawLabel":"Critical","selected":false,"missing":false,"value":"critical","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Critical"}}},{"sequence":1.0,"image":"","used":false,"label":"High","reference":false,"rawLabel":"High","selected":false,"missing":false,"value":"high","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"High"}}},{"sequence":2.0,"image":"","used":false,"label":"Medium","reference":false,"rawLabel":"Medium","selected":false,"missing":false,"value":"medium","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Medium"}}},{"sequence":3.0,"image":"","used":false,"label":"Low","reference":false,"rawLabel":"Low","selected":false,"missing":false,"value":"low","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Low"}}}],"usedInstances":{"a6b052e5-623c-448a-bd2b-7dfc0921a2d5":["severity"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["severity"]}}]</label_cache>
+        <master_snapshot>c90403d1e1c953107f446918a63b0588</master_snapshot>
+        <master_snapshot_digest/>
+        <name>SmartFlow - Auto Department Assignment</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>1d0403d1e1c953107f446918a63b05ee</remote_trigger_id>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 06:28:18</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>b8cdd951e1c913107f446918a63b05a1</sys_id>
+        <sys_mod_count>81</sys_mod_count>
+        <sys_name>SmartFlow - Auto Department Assignment</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sys_hub_flow_b8cdd951e1c913107f446918a63b05a1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:18</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>7770733de44113107f443cb8b94643bf</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=b8cdd951e1c913107f446918a63b05a1"/>
+    <sys_variable_value action="delete_multiple" query="document_key=b8cdd951e1c913107f446918a63b05a1"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_snc_smartflow_incident">^EQ<item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>true</on_insert>
+        <on_update>false</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:04</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>1d0403d1e1c953107f446918a63b05ee</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:04</sys_updated_on>
+        <table>x_snc_smartflow_incident</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_on_extended":"false","run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any"}</data>
+        <identifier>b8cdd951e1c913107f446918a63b05a1</identifier>
+        <identifier_type>flow</identifier_type>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 06:26:18</sys_created_on>
+        <sys_id>9f70733de44113107f443cb8b9464370</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 12:39:14</sys_updated_on>
+        <trigger display_value="">1d0403d1e1c953107f446918a63b05ee</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=b8cdd951e1c913107f446918a63b05a1^sys_idNOT IN9f70733de44113107f443cb8b9464370"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=b8cdd951e1c913107f446918a63b05a1"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=b8cdd951e1c913107f446918a63b05a1^sys_idNOT INf0cdd951e1c913107f446918a63b05a6"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>b8cdd951e1c913107f446918a63b05a1</id>
+        <name>SmartFlow - Auto Department Assignment</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 06:28:18</sys_created_on>
+        <sys_id>f0cdd951e1c913107f446918a63b05a6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 06:28:18</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=f0cdd951e1c913107f446918a63b05a6"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=b8cdd951e1c913107f446918a63b05a1^sys_idNOT IN511e1d91e1c913107f446918a63b05ab,851e1d91e1c913107f446918a63b054f"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</model>
+        <model_id>b8cdd951e1c913107f446918a63b05a1</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_b8cdd951e1c913107f446918a63b05a1</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 06:29:41</sys_created_on>
+        <sys_id>511e1d91e1c913107f446918a63b05ab</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:01</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=511e1d91e1c913107f446918a63b05ab"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</model>
+        <model_id>b8cdd951e1c913107f446918a63b05a1</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_b8cdd951e1c913107f446918a63b05a1</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 06:29:41</sys_created_on>
+        <sys_id>851e1d91e1c913107f446918a63b054f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:00</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=851e1d91e1c913107f446918a63b054f"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=b8cdd951e1c913107f446918a63b05a1"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=b8cdd951e1c913107f446918a63b05a1"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=b8cdd951e1c913107f446918a63b05a1^sys_idNOT INf01e1d91e1c913107f446918a63b0531"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 06:29:39</sys_created_on>
+        <sys_id>f01e1d91e1c913107f446918a63b0531</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:14</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VY227bOBD9FUFPW8AFdLHjOG9tkmIDdBus4+4+BFmBkkibWJp0RUqJW+Tfd6iLLeviS2R33adAJE2eOTxzZpjHHyZDPmbmlTlBPsNmz6Rc4YgjNlkuMAwrPexxNNdzc8RDpES0NK9UFOOeSSIxn+D5giEFiwliEgZFFOLIvLJ7ZoJYjB+W8i6EneD36Tb5nmY+Dd8vnuSBJ+coUoSJZ4/ygIaYK1gSUgmbL//KV96tZ4IZZWGEuXn1+NQzFyiCvZU+90dliurDAxKgkYOtwLVdx7Es57Jv+xeubzuhi7BlwYZVIipgVQMf60jxi8I8xOGKhBpVEUbhPWfL1YoZMJ3RMkcvkn6H3S8tvY5gwB7gbG716eVUZMPBTNAA3y8UFTwbyXBmk4LFc/4lw69JxATFTBUkwkgsYT+80JA1iBwReZiJ53Fx4CfK0+jySSYCxFZfSKmI+rHCUhNOKAPqvYwbKeIoRT++vb4f33h/f5hc/3479sa3D5Px3fXk9sZ8TePyvsV6xwxhjsXLwnld3fwnipm+QB7PfUDTM2UQ0YX6ECiaFJJ77a1lfC14SFNWalIOiim5KeUi+m1atqxWNQelEwtF/3P7Z1282eBhur24QCjEqEW3Pinpthx5AzTVQEI5um0Kzkf2kXDfsv4nEeeO9FYNPyOupKeEh8LQK7EEKQ8b6xBFiNnN+jwYp9MpyJ7yRazkTlFnsb3uVHAUc/iBt7qPuo5T2lb8faYS0DxCFj7gb3FG+nuwJFJQleMnn/MDxjE3BDeCOAKOlAHXbBSHGSlILQ1yN0fTnGjYmOFAlbRBvsry1x9USsqnpWDasKQL6mDYsoyosNwuGJ6OmeL1K0kq8VRS/eA8t21CfEwca6iz3LZcn9jW0BogErqWFTilPK+DaUWpKoI5Sb4flu0ylSrb4/arFOfgrXKu7CXlZDMPChK0RHJTuT4ONPtI0BwNrWKO7kHuuJJlNnyzqc5toR25M0BhguAXYRHjPpV/D3/M28Tu3khEhKeRiHlYNSV9hEHh78aK07iij4J/t6NYrzB+yy/13bk55PpSkqa4ulqkS2x/hPvYAmd0wRT9wWjkB8ghZHgxxI5dscg1mkaIv4Q17rj9RprbbLJRz0lTGhxgkB0A1szyYIDdbRLxZatJZnNnYIeVh9DuJ5AW+vMMcw/ARx7TFljzySmDd3Qxd1wbqB2drDO+qweQy1EwsIfDYAhPIfAA0sc+svvOAI2GF+7loOIBNSjbYKoGZn7KA0kuZQqkxR++ZlPn9eI/UV1PL0VipXSd6lzc05+j7LxSXdU3ZKSOIyJDs2vcrRcaDxiqZPpiPlWxF2pWK/OA5COMbyDRLeMXwd83oDvhC43DE2If4lqQnVtTUlFUsnkJnZ9tuH85GBG32Y/IqMmP1mDaYZ59d7KnFJJWUTW1KfsmZtKY3619xRtyqyKTcsOxpSM6Fin20UlxTkeK27kLK3Kx9a36FrC/UL1Lm5CjFT3BsSdIo21TYuT/s8Sh4S8NNcPALYO+G042NIwT1pWsn65VPRg28ubnZAVN30mVlBthwIQR/RRaTlPVKrpJNh81HSsbDodoMHBbOu1R9bXdBGgH3rOvcQdLJGlS3NZCd9i+1T0bS10poTYVsWcRO2rUzZWsW9SNtWxX1N2r1Lb/FTSgONP68/QfWtjb9PIfAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=b8cdd951e1c913107f446918a63b05a1^sys_idNOT IN282ded11e14d13107f446918a63b05b2,5454699de1c913107f446918a63b0564,9a6ee5d1e14d13107f446918a63b0502,0b10b995e14d13107f446918a63b05aa,519dad51e14d13107f446918a63b0558,c1de2515e14d13107f446918a63b0577,d107b195e18d13107f446918a63b050e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>c27a5472-1df1-4331-b331-f85082f0fb8d</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 07:35:27</sys_created_on>
+        <sys_id>282ded11e14d13107f446918a63b05b2</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:29:08</sys_updated_on>
+        <ui_id>cc28c57c-8652-407d-8305-38e68a6d5558</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTU/jMBD9K5XPUZU0aaG9ISokJD4kQFwoihx7Uiw5TtZ2gG7V/75jx2m7LIuKxGGRNjfPh/Pe85t5WBPByYxkwONkmkxYmqTpKI5Hx1lSTNIiGfGUAiQkIopWgJUaWK05np+pbF1gvT7VQC3wPBmyVmtQdrPBPBemkXR1H8owwp6E5Jgns4fHiDRU440WNJmt36QOhSRpARJLb3pMbzHaVePOvGZthbhy0QcvQuc8ZAbnc8xgk4OTxBGBVwuKAwIpqTQQkYoqTm2tV2RmdYsBJM2vlVxtK56Esh3Rir4a8RP/nMWurgRkxoII22MeBOrC5Zxaeos3M9vqrV61YGA6TTiUtJX2dD/WFVw3VtSqa7G0kH13LdtKXXWKkO0Fe+/RGgQBjePpkHe0ytun+uWmB3kmlJckUJQ1o3J7otZqUbTWwVkTkOA1rmjTCLXMG10/C9+MUKrhUuJhWMr6Bf9pxFINKXO4h6gqHZ5hfO7D91QLR+ISr8HmTUTMypxKasyOCmqY/2gdko5YoJB7FbwEuXeCa2ZaNPYEf/UMAfgmCqaPRx86DHaG8l43e6ZHOIjV813qum0WbRynfL3oXb8gswW5rai2jtngpqZ8cEnRIKAoyrog0aK7yxfyo8mUpZCNp9k4SZP4qMyyMUxLSI+LkodylAH9e2D9OwP4HSB/bkMc8H79hjgTILl550HDhrBQoQYW8u6Bf18SdyE5uA/J7Z74skWRTGL//V8X/+66KMYf2Y1Nd+7au3O3Ml5zo1hu3IB5WkIx4ZX8Y1LPd5nPDcQBCPuBuPMv/z7ifibexi72ewdXXSLMwvjLRuH4Ow1BoPHtp+Bv3n/8BYC8VowhCgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=282ded11e14d13107f446918a63b05b2"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>ba0a8bde-ef65-47f2-95d4-fbce1479659a</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 06:56:56</sys_created_on>
+        <sys_id>5454699de1c913107f446918a63b0564</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:29:08</sys_updated_on>
+        <ui_id>0b244492-4a20-4bd7-8bc0-97961b31f47f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTU/jMBD9K5XPVZU0KdDeEBUSEh8SRVwoihx7Uiw5TtZ2gG7V/75jx0m7LIuKxGGRtqd6Ppz3nufNw4YITmYkBR7F0/iIJXGSjKNofJLG+VGSx2OeUICYDImiJWClBlZpjudnKhsX2GzONFALPItHrNEalN1uMc+FqSVd34cyjLAnITnmyezhcUhqqvFGC5rMNm9Sh0KSNAeJpbcdprcY7bp2Z16xpkRcmeiCl6FzHjKDizlmsMnBiaMhgVcLigMCKag0MCQlVZzaSq/JzOoGA0ia3yi57iuehLIt0ZK+GvETv5xGrq4AZMaCCP0xCwK14WJOLV3gzcw2uterEgxMqwmHgjbSnu3H2oKb2opKtS2W5rLrrmRTqutWEdJfsPcejUEQUDueDnlLq1g8VS+3HchzobwkgaKsGJX9iVqrRd5YB2dDQILXuKR1LdQqq3X1LHwzQilHK4mHUSGrF/ymESs1oszhHqGqdHSO8bkP31MtHIkrvAabt0Ni1uZMUmN2VFDD7EfjkLTEAoXMq+AlyPwkuGamRW1P8VPP0ANvgw50mBT892EhIdvtdhi8Eo0/HEzYzaG3iNnzCrJAil6mla6aetlEUcI3y84sSzJbkkVJtXWCDBZYTOXgiuJkgaL4HksyXLa3+dJ8Qqcsh3QyTSdxEkfHRZpOYFpAcpIX/Jj6ctQPB//A+nec+z1Af265HPCG3XI5FyC5eedRw3KxUKIKFrL2kX/fL3chObgPyX7FfNmOiY8i//u/af65TdOvjHzy0bix6W669u7crY3XzCiWGWcxT0soJrySf3j1Ypf5nCEOQNgZ4s6//PuIO0+8jV3u9w6u20TwwuTLrHDynUwQaHx7F/xt9h9/AZH6wv1cCgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=5454699de1c913107f446918a63b0564"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <generation_source/>
+        <order>9</order>
+        <parent_ui_id>88a1e96d-76c2-4847-978c-aca20f006b57</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 07:41:02</sys_created_on>
+        <sys_id>9a6ee5d1e14d13107f446918a63b0502</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:29:08</sys_updated_on>
+        <ui_id>40c6ef05-7dfb-4367-b026-9b19878e8625</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTU/jMBD9K5XPUZU0aaG9ISokJBYkQFwoihx7Uiw5TtZ2gG7V/75jx2kLy6IicVikzW0+897zzNyvieBkRjLgcTJNJixN0nQUx6PjLCkmaZGMeEoBEhIRRSvATA2s1hztJypb51ivTzVQCzxPhqzVGpTdbDDOhWkkXd2FNPSwRyE5xsns/iEiDdXY0YIms/Wb0KGQJC1AYup1j+ktRrtqnM1r1laIKxe98yJUzkNkcD7HCBY5OEkcEXixoDggkJJKAxGpqOLU1npFZla36EDS/ErJ1TbjUSjbEa3oixG/8M9Z7PJKQGYsiLA18yBQ5y7n1NIb7Mxsq7d61YKB6TThUNJW2tN9X5dw1VhRq67E0kL21bVsK3XZKUK2DfbeozUIAhrH0yHvaJU3j/XzdQ/yTCgvSaAoa0bl1qLWalG01sFZE5DgNa5o0wi1zBtdPwlfjFCq4VKiMSxl/Yz/NGKphpQ53ENUlQ7P0D/37juqhSPxA9tg8SYiZmVOJTVmRwU1zH+2DklHLFDIvQpegtxPgitmWjT2BH/1BAH4JgpDH48+nDDYDZSfdbM39AgHsXq+S123zaKN45SvF/3UL8hsQW4qqq1jNriuKR+cYI2xFFVdkGjRtfJ5WcamWQnZeJqNkzSJj8osG8O0hPS4KPnRxKejCji+B+a/s3/fAPHn7sMBr9ffhzMBkpt3njPcBwsVSmAh75739Ym4DcHBXQhur8SXnYlkEvvv/7H4d49FMf5o3Nh0N117PXcH4yU3iuXG7ZenJRQTXsk/FvV8F/ncQhyAsF+IW//y7yPud+Kt72K/dnDZBcIujL9sFY6/0xIEGt9+C/42+w+/Ab8VdKYfCgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=9a6ee5d1e14d13107f446918a63b0502"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <generation_source/>
+        <order>13</order>
+        <parent_ui_id>7a61bd97-9992-48ba-8ff6-0790297e70f7</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 07:48:28</sys_created_on>
+        <sys_id>0b10b995e14d13107f446918a63b05aa</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:29:08</sys_updated_on>
+        <ui_id>4f9db05a-0dc6-4cb7-af2a-f7e4190382c5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1U22rjMBD9laBnE3zrJXlbGgKFbgtN6UuzGEUapwLZ8uqSNhvy7zuW5STb7ZYU+tDC+m2uPudoZh42RHAyJjnwOBklpyxLsiyN4/Q8Txan2SJJeUYBEhKRmlaAmRqY0hztFZWudWw2FxqoBV4kQ+a0htputxjnwjSSru9DGnrYo5Ac42T88CMiDdXY0YIm482L0LGQJF2AxNTbHtNLjHbdtDZXzFWIqxC98ypUTkJkcDnBCBa1cJI4IvBsoeaAQEoqDUSkojWnVuk1GVvt0IGk+U0t17uMR1HbjmhFn434hX/O4zavBGTGggg7swgCde5yQi2dYWdmnd7ppQQD02nCoaRO2otDX5dw01ih6q7E0oXsq5V0VX3dKUJ2DQ7ewxkEAU3Ls0Xe0Spnj+rptgc5FbWXJFCUilG5s6i1WiycbeFsCEjwGle0aUS9LBqtVsIXI5RquJRoDEupnvCfRizrIWUt7iGqSodT9E+8+55q0ZL4jm2weBsRszYXkhqzp4IaFj9di6QjFigUXgUvQeEnoS1mWjT2G/5qBQH4NgpDH6dvThjsB8rPujkYeoSDWD3fpVaumbs4zvhm3k/9nIznZFZRbadX6mkwc8hlJYzScxLNuy4+BTJIM57zlOdJkiXxWZnnZykdnZc0Z6Ms9ukoAE7ukfmvrN7nBvu+q3DEm/VXYSpAcvPKI4arYKFC9haK7lH/PAx3ITi4D8Hdbfiw45Ccxv77fyI+74lYnLw1bmy0n66Dnvsz8VyYmhWmXS1PS9RMeCX/2tHLfeR9C3EEwn4h7vzLv46434mXvqvD2sF1Fwi7cPJhq3D+lZYg0PjyW/Cv2f/xG2ve8KQVCgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=0b10b995e14d13107f446918a63b05aa"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>86e673ac-75ba-416f-93ef-8d866a5fcd1c</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 07:37:25</sys_created_on>
+        <sys_id>519dad51e14d13107f446918a63b0558</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:29:08</sys_updated_on>
+        <ui_id>cedd79dc-2af7-41db-8515-79655bcab687</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UXU/bMBT9K5WfoyppUqB9m6iQkBhMgHihKHLsm2LJcTLbAbqq/33XjtN2HUNF4gGk5c33K+ec+3G/IoKTKcmAx8kkOWJpkqajOB6dZElxlBbJiKcUICERUbQCjNTAas3x/URl6wyr1akGaoHnyZC1WoOy6zX6uTCNpMu7EIYW9igkRz+Z3j9EpKEaK1rQZLracx0KSdICJIZe95j2Mdpl4968Zm2FuHLRGy9C5ix4Bucz9GCSg5PEEYEXC4oDAimpNBCRiipOba2XZGp1iwYkza+UXG4iHoWyHdGKvhjxC/+cxS6uBGTGggibZx4E6szljFp6g5WZbfVGr1owMJ0mHEraSnu6a+sCrhoratWlWFrIPruWbaUuO0XIpsBOP1qDIKBxPB3yjlZ581g/X/cgz4TykgSKsmZUbl7UWi2K1jo4KwISvMYVbRqhFnmj6yfhkxFKNVxIfAxLWT/jP41YqCFlDvcQVaXDM7TPvPmOauFIfMcymLyOiFmaU0mN2VJBDfOfrUPSEQsUcq+ClyD3k+CSmRaN/Ya/eoIAfB2FoY9Hb04YbAfKz7rZGXqEg1g934Wu22bexnHKV/N+6udkOic3FdXWMRvcalqWgg1+1BIbNifRvKvkw3iWTOKCZuNJNk7SJD4us2wMkxLSk6Lk7NiHowg4vQfGv7J+nx/w+67DAb3rr8OZAMnNK80M18FChQpYyLvm/nkgboNzcBecmxvxYUciOYr99/9UfN5TUYzfGjc22U7XTs3tuXjJjWK5cevlaQnFhFfyrz0933retxAHIOwX4tZ3/nXE/U7s2y52cweXnSPswvjDVuHkKy1BoPHlt+Bfs//wG6dKMVYdCgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=519dad51e14d13107f446918a63b0558"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <generation_source/>
+        <order>11</order>
+        <parent_ui_id>3685b975-6a7e-4ebd-ab7c-11273a8bbaaa</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 07:42:52</sys_created_on>
+        <sys_id>c1de2515e14d13107f446918a63b0577</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:29:08</sys_updated_on>
+        <ui_id>7e88999d-6d1b-4665-aae3-160b85eec7c0</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTU/jMBD9K5XPUZU0KbS9rVohIbEgAeJCUeTYk2LJcbK2A3Sr/vcdO07bZVlUJA6LtLnNZ957npn7DRGczEgGPE6myQlLkzQdxfFokiXFSVokI55SgIRERNEKMFMDqzVH+4nK1jk2m7kGaoHnyZC1WoOy2y3GuTCNpOu7kIYe9igkxziZ3T9EpKEaO1rQZLZ5FToWkqQFSEy97jG9xmjXjbN5zdoKceWid16EykWIDM4XGMEiByeJIwIvFhQHBFJSaSAiFVWc2lqvyczqFh1Iml8pud5lPAplO6IVfTHiJ/45i11eCciMBRF2Zh4E6tzlglp6g52ZbfVOr1owMJ0mHEraSjs/9HUJV40VtepKLC1kX13LtlKXnSJk1+DgPVqDIKBxPB3yjlZ581g/X/cgz4TykgSKsmZU7ixqrRZFax2cDQEJXuOKNo1Qq7zR9ZPwxQilGq4kGsNS1s/4TyNWakiZwz1EVenwDP0L776jWjgS37ENFm8jYtZmLqkxeyqoYf6jdUg6YoFC7lXwEuR+Elwx06Kx3/BXTxCAb6Mw9PHo3QmD/UD5WTcHQ49wEKvnu9J12yzbOE75ZtlP/ZLMluSmoto6ZoNbTctSsMG8VlbXckmiZdfK503i6TQuIBtPs3GSJvFpmWVjmJaQToqSnzKfjirg+B6Z/8b+fQHEH7sPR7xefx/OBEhu3njOcB8sVCiBhbx73t9PxG0IDu5CcHclPu1MJCex//4fi3/3WBTj98aNTffTddBzfzBecqNYbtx+eVpCMeGV/GNRz/eRjy3EEQj7hbj1L/824n4nXvsuDmsHl10g7ML401Zh8pWWIND48lvwt9l/+AUU9DeFHwoAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=c1de2515e14d13107f446918a63b0577"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Execute Skill">30468d977f921210f465c3b76d8665c1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>30468d977f921210f465c3b76d8665c1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 08:18:39</sys_created_on>
+        <sys_id>d107b195e18d13107f446918a63b050e</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:29:08</sys_updated_on>
+        <ui_id>a6b052e5-623c-448a-bd2b-7dfc0921a2d5</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d107b195e18d13107f446918a63b050e"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=b8cdd951e1c913107f446918a63b05a1"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=b8cdd951e1c913107f446918a63b05a1^sys_idNOT INd62f9915e1c913107f446918a63b0586,90eca511e14d13107f446918a63b05b8,945d2551e14d13107f446918a63b05a2,3f1e6d91e14d13107f446918a63b051d,e4aeadd1e14d13107f446918a63b050d,a10fa915e14d13107f446918a63b057c"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">4a2f9915e1c913107f446918a63b0585</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 06:34:24</sys_created_on>
+        <sys_id>d62f9915e1c913107f446918a63b0586</sys_id>
+        <sys_mod_count>16</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:15</sys_updated_on>
+        <ui_id>ba0a8bde-ef65-47f2-95d4-fbce1479659a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VTW/bMAz9K4XOieGPOGtzKzYUGLCuwFL0shUGLdGNMFnyJDlpFuS/j/JHGrQpOgzDTruFT6T4Hvnk7JhpfdN6d2sunZMPmi2+3k+Y1AGj3zumoUa2YNxoIb00mk3YGlQbsN0O5mWcp5hP52nGp7PZOUxLkZbTd6Li8UWaQCryqO8QWeSmrlELFIXABqynwO/339o4zsSyJuBKmc3ZkliAOrsGqT1q4EgdhXSNgu3dP2/MV1IJi8NYqJam4dGyxe7Zkd82WCgoURG/pbdSP1C5FBRdQF7lSZzzLJ1naRyn57OknGdlkooMcDanvLHw/dGUTww+NCHIjdcbKwKXNJ4wfPSdQraoQDmcsBq0AG/sli28bQmwCOJGq+0hY0U66TYWch+d/InhpjgOmRWSMI796SEshjX0MF8ZyfGm6bh1iIdSDTXcqLbWn3sJYYFYQav8uEBCWodhG4F0oDFwqpYrs/kyNrySuhM4HCrDQR0i8DSGsvXowjZQYdhqUUPT0HCKxpq17IqJSx09KAqiitZMTYPPI+CBeEQzgiis/0MH34GVQcU1XUPFtEFXOG5lM2rrmrN9N5XiRxv49PoGJUU/DEroyy6pzRoH0vvJy/dUdMDTo3rVj/rUS3gj+2/Yt4qhSi54ctq+kJ2y79mnDnlp4lHtK05O3nDygPyWlfP8v5OPnRxoluAkL7qvO10Xvgt/bOX7YNm+hes9JJBLR0xuA/Zx/AcJB1vauuTH0MbY70HDE7b/BTzD8wCLBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">1ceca511e14d13107f446918a63b05b7</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>4</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 07:34:21</sys_created_on>
+        <sys_id>90eca511e14d13107f446918a63b05b8</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:15</sys_updated_on>
+        <ui_id>c27a5472-1df1-4331-b331-f85082f0fb8d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYBnW9DDchPfghYBCjQNEAe5tIGwIlc2UYpUScqOa/jfu9QjMRIXfQDtqTfvcJc7szuU98y0vmm9uzOXzsmVZotPDxMmdcDo955pqJEtGDdaSC+NZhO2AdUGbL+HeRnnKebTeZrx6Wx2DtNSpOX0jah4fJEmkIo86jtEFrmpa9QCRSGwAesp8IfD5zaOM7GsCbhSZnt2a0CcXYPUHjVojtRQSNco2N3/6758LZWwOAyFSmkWHi1b7F8c+V2DhYISFdFbeiv1isqloOgC8ipP4pxn6TxL4zg9nyXlPCuTVGSAsznljYVvj2Z8YuyhCUFuvN5YEbik8YTho+8EskUFyuGE1aAFeGN3bOFtS4BFEDda7Z4y1iSUbmMh99HJbxhuiuOQWSEJ49ifPoXFsIUe5msjOd40HbcO8VCqoYYb1db6Yy8h7A8raJUf90dI6zAsI5AONAZO1XJttrdjwyupO4HDoTIc1FMEnsZQth5d2AYqDEstamgaGk7RWLORXTFxqaOVoiCqaMvUNLg8Ah6IRzQjiML233XwPVgZVFzTNVRMG3SF41Y2o7auOTt0Uym+toFPr29QUvTDoIS+7JLabHAgfZi8fk1FBzw/qd95Bn/dulUMVXLBk9PWheyUdc8+dMhrA49Kf+Di5CcuHpBfsnGe/3fxsYsDzRKc5EX3Xafrwjfhj238EOzat3C9hwRy6YjJXcDej/8d4WBHW5f8GNoa+yVoeMYO3wHie8cshQYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">105d2551e14d13107f446918a63b05a2</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 07:36:15</sys_created_on>
+        <sys_id>945d2551e14d13107f446918a63b05a2</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:15</sys_updated_on>
+        <ui_id>86e673ac-75ba-416f-93ef-8d866a5fcd1c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VTW8TMRD9K5HPyWo/sqHNrQJVQgKKaNQLVKtZezax8NqL7U0bovx3xvuRRjSICglO3DLPM543b543e2Za37TercyVc3Kt2fLz/ZRJHTD6vWcaamRLxo0W0kuj2ZRtQbUB2+9hUcZ5ivlskWZ8Np9fwKwUaTl7JSoeX6YJpCKP+g6RRW7qGrVAUQhswHoK/OHwpY3jTNzWBFwr8zBZWagqyScfjZIcqZ2QrlGwu/u3XflGKmFxEIQKSQePli33Px35XYOFghIVkbv1Vuo1lUtB0SXkVZ7EOc/SRZbGcXoxT8pFViapyADnC8obC1+f6HtG8tCEIDdeb6wIXNJ4yvDRd+OxZQXK4ZTVoAV4Y3ds6W1LgEUQN1rtjhkbqT3dxkLuo5PfMdwUxyGzQhqMY396DIthBz3MN4Y0umk6bh3ioVRDDTeqrfWHfoSwPaygVX7cHiGtw7CKQDrQGDhVtxvz8GlseC11N+BwqAwHdYzAkwxl69GFbaDCsNKihqYhcYrGmq3siolLHa0VBVFFO6amweER8EA8Io0gCrt/08F3YGWY4j1dQ8W0QVc4bmUzztY1Z4dOleJbG/j08w2TFL0YlNCXXVGbLQ6kD9PnL6nogKfn9PIn8JdtW8VQJZc8OW9byM7ZdvKuQ56bd5zyFw5OfuPgAXmRhfP8v4NPHRxoluAkL7rvOV0Xvgd/bOH7YNW+hes9JJBLR0xWAXs7/meEgx1tXfJT6MHYr2GGJ+zwA4f4AHl9BgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">b71e6d91e14d13107f446918a63b051d</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>8</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 07:39:46</sys_created_on>
+        <sys_id>3f1e6d91e14d13107f446918a63b051d</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:15</sys_updated_on>
+        <ui_id>88a1e96d-76c2-4847-978c-aca20f006b57</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYBnW9DDchPfghYBCrQNEAe5tIGwIlc2UYpUScqOa/jfu9TDMRoXfQDtqTfvcJc7szuU98y0vmm9uzfXzsmVZouPjxMmdcDo955pqJEtGDdaSC+NZhO2AdUGbL+HeRnnKebTeZrx6Wx2CdNSpOX0lah4fJUmkIo86jtEFrmpa9QCRSGwAesp8IfDpzaOM7GsCbhRZntxZ0BcBDLOg+ZI/YR0jYLdwz9uy9dSCYvDSKiSJuHRssX+uyO/a7BQUKIidktvpV5RuRQUXUFe5Umc8yydZ2kcp5ezpJxnZZKKDHA2p7yx8PXJhM8MPTQhyI3XGysClzSeMHzynT62qEA5nLAatABv7I4tvG0JsAjiVqvdMWMttafbWMh9cvIrhpviOGRWSMI49qfHsBiW0MN8bSTH26bj1iEeSjXUcKPaWn/oJYT1YQWt8uP6CGkdhl0E0oHGwKlars32bmx4I3UncDhUhoM6RuBpDGXr0YVtoMKw06KGpqHhFI01G9kVE5c6WikKooqWTE2DxyPggXhEM4IoLP9NBz+AlUHFe7qGimmDrnDcymbU1jVnh24qxZc28On1DUqKfhiU0JddU5sNDqQPk5dvqeiA5wf1G4/gbxu3iqFKrnhy3riQnTPuxbsOeWnfUecPPJz8xMMD8ksmzvP/Hj71cKBZgpO86L7pdF34IvyxiR+DWfsWrveQQC4dMbkP2NvxfyMc7Gjrkp9CW2M/Bw3P2OEbdOCYToEGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">60aeadd1e14d13107f446918a63b050d</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>10</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 07:42:01</sys_created_on>
+        <sys_id>e4aeadd1e14d13107f446918a63b050d</sys_id>
+        <sys_mod_count>14</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:15</sys_updated_on>
+        <ui_id>3685b975-6a7e-4ebd-ab7c-11273a8bbaaa</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYBnW9DDchPfghQBCrQNUBu5tIGwIlcxUYpUScqOa/jfu9TDMRoXfQDtqTfvcJc7szuU98y0vmm9W5lr5+SjZouPDxMmdcDo955pqJEtGDdaSC+NZhO2AdUGbL+HeRnnKebTeZrx6Wx2CdNSpOX0lah4fJUmkIo86jtEFrmpa9QCRSGwAesp8IfDpzaOM7GsCbhVZnuxslBVkl/cGO2tUdRPSNco2N3/47Z8LZWwOIyEKmkSHi1b7L878rsGCwUlKmK39FbqRyqXgqIryKs8iXOepfMsjeP0cpaU86xMUpEBzuaUNxbenEz4zNBDE4LceL2xInBJ4wnDJ9/pY4sKlMMJq0EL8Mbu2MLblgCLIO602h0z1lJ7uo2F3Ccnv2K4KY5DZoUkjGN/egyLYQk9zNdGcrxrOm4d4qFUQw03qq31+15CWB9W0Co/ro+Q1mHYRSAdaAycquXabD+MDW+l7gQOh8pwUMcIPI2hbD26sA1UGHZa1NA0NJyisWYju2LiUkePioKooiVT0+DxCHggHtGMIArLf93B92BlUPGOrqFi2qArHLeyGbV1zdmhm0rxpQ18en2DkqIfBiX0ZdfUZoMD6cPk5VsqOuD5Qf3GI/jbxq1iqJIrnpw3LmTnjHvxtkNe2nfU+QMPJz/x8ID8konz/L+HTz0caJbgJC+6bzpdF74If2zih2DWvoXrPSSQS0dMVgF7M/5vhIMdbV3yU2hr7Oeg4Rk7fAN8T/v2gQYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">2d0fa915e14d13107f446918a63b057b</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>12</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 07:43:43</sys_created_on>
+        <sys_id>a10fa915e14d13107f446918a63b057c</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:15</sys_updated_on>
+        <ui_id>7a61bd97-9992-48ba-8ff6-0790297e70f7</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Uy27bMBD8lYBnWdDDcmPfghYBCrQNUAe5tIGwIlc2UUpUScqOa/jfu9TDMWIHLYocexOH+5jZHXHPdOua1tl7fWOtXNVs8e0xYLL2GH3vWQ0VsgXjuhbSSV2zgG1AtR7b72FWRFmC2WSWpHwynV7DpBBJMXknSh7NkxgSkYV9h7CCugWVG9xI3B4O39soSoUzVClgQtpGwe7hzQvztVTC4CCrAUNqHBq22L+4crsGcwUFKuq/dEbWK0qXgk5zyMosjjKeJrM0iaLkehoXs7SIE5ECTmcUNya+P5nShcH5JgTZsbw2wnNJooDhk8NaIPUrQVkMGKkS4LTZsYXXEjCDIO5qtTtGrGXtqBrzsU9W/kJfKYp8ZIkkjGN/ezzmw5h7mK+15HjXdNw6xEGhhhyuVVvVX3oJfkFYQqvcuCBCWkv1sPGkPY2BU7lc6+3XseGtrDuBw6XSHNTxBI7GULQOrd8GKqyoUF5B09Bw8sbojeySiUsVrhQdwlLpLTX1Pg2Be+IhzQjCW8I/dPADGOlVfKYylEwbtLnlRjajtq45O3RTyX+2nk+vb1CS98OggD7thtpscCB9CM7/h7wDnn+KZQXGeUJXy5YobKTV5tzhr0S9hV3LCMp4zuPLdoX0kl2vPnXIuWlHda84N/6Dcwfkr6ybZf+de+pcT7MAK3nevcZUrnvT/tW6j96ifQvbe0ggl5aY3Hvs4/ji+4sdbV3yU2irzQ+v4Rk7/AaFhDjTOwYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=b8cdd951e1c913107f446918a63b05a1"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=b8cdd951e1c913107f446918a63b05a1"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_b8cdd951e1c913107f446918a63b05a1</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 06:29:41</sys_created_on>
+        <sys_id>551e1d91e1c913107f446918a63b05a5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 06:29:41</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_b8cdd951e1c913107f446918a63b05a1</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 06:29:42</sys_created_on>
+        <sys_id>911e1d91e1c913107f446918a63b05b2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 06:29:42</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_b8cdd951e1c913107f446918a63b05a1"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_b8cdd951e1c913107f446918a63b05a1"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>To assign the departments using the Now Assist Skill.</description>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>smartflow__auto_department_assignment</internal_name>
+        <label_cache>[{"name":"Created_1.current.description","label":"Trigger - Record Created➛Incident Record➛Description","reference":"","reference_display":"Description","type":"string","base_type":"string","parent_table_name":"x_snc_smartflow_incident","column_name":"description","choices":[{"order":0.0}],"usedInstances":{"a6b052e5-623c-448a-bd2b-7dfc0921a2d5":["description"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["description"]}},{"name":"b2edefb2-d7f6-4b79-8c1e-707045a84d3f.output.recommended_department","label":"1 - Execute Skill➛output➛recommended department","reference_display":"recommended department","type":"string","base_type":"string","usedInstances":{"86e673ac-75ba-416f-93ef-8d866a5fcd1c":["condition"],"c27a5472-1df1-4331-b331-f85082f0fb8d":["condition"],"ba0a8bde-ef65-47f2-95d4-fbce1479659a":["condition"],"88a1e96d-76c2-4847-978c-aca20f006b57":["condition"],"3685b975-6a7e-4ebd-ab7c-11273a8bbaaa":["condition"]},"attributes":{"":""}},{"name":"Created_1.table_name","label":"Trigger - Record Created➛Incident Table","reference":"x_snc_smartflow_incident","reference_display":"Incident","type":"table_name","base_type":"table_name","choices":[{"order":0.0}],"usedInstances":{"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["severity"]},"attributes":{"test_input_hidden":"true"}},{"name":"Created_1.current","label":"Trigger - Record Created➛Incident Record","reference":"x_snc_smartflow_incident","reference_display":"Incident","type":"reference","base_type":"reference","choices":[{"order":0.0}],"usedInstances":{"0b244492-4a20-4bd7-8bc0-97961b31f47f":["record"],"7e88999d-6d1b-4665-aae3-160b85eec7c0":["record"],"4f9db05a-0dc6-4cb7-af2a-f7e4190382c5":["record"],"40c6ef05-7dfb-4367-b026-9b19878e8625":["record"],"cc28c57c-8652-407d-8305-38e68a6d5558":["record"],"cedd79dc-2af7-41db-8515-79655bcab687":["record"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["number"]},"attributes":{"":""}},{"name":"Created_1.current.number","label":"Trigger - Record Created➛Incident Record➛Number","reference":"","reference_display":"Number","type":"string","base_type":"string","parent_table_name":"x_snc_smartflow_incident","column_name":"number","choices":[{"order":0.0}],"usedInstances":{"a6b052e5-623c-448a-bd2b-7dfc0921a2d5":["number"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["number"]}},{"name":"b2edefb2-d7f6-4b79-8c1e-707045a84d3f.output.manual_review","label":"1 - Execute Skill➛output➛manual review","reference_display":"manual review","type":"boolean","base_type":"boolean","usedInstances":{"7a61bd97-9992-48ba-8ff6-0790297e70f7":["condition"]},"attributes":{"":""}},{"name":"Created_1.current.location","label":"Trigger - Record Created➛Incident Record➛Location","reference":"","reference_display":"Location","type":"string","base_type":"string","parent_table_name":"x_snc_smartflow_incident","column_name":"location","choices":[{"order":0.0}],"usedInstances":{"a6b052e5-623c-448a-bd2b-7dfc0921a2d5":["location"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["location"]}},{"name":"Created_1.current.incident_type","label":"Trigger - Record Created➛Incident Record➛Incident Type","reference":"","reference_display":"Incident Type","type":"choice","base_type":"choice","parent_table_name":"x_snc_smartflow_incident","column_name":"incident_type","choices":[{"label":"-- None --","sequence":-1.0,"image":"","used":false,"reference":false,"rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"sequence":0.0,"image":"","used":false,"label":"Accident","reference":false,"rawLabel":"Accident","selected":false,"missing":false,"value":"accident","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Accident"}}},{"sequence":1.0,"image":"","used":false,"label":"Road Blockage","reference":false,"rawLabel":"Road Blockage","selected":false,"missing":false,"value":"road_blockage","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Road Blockage"}}},{"sequence":2.0,"image":"","used":false,"label":"Public Safety issue","reference":false,"rawLabel":"Public Safety issue","selected":false,"missing":false,"value":"public_safety_issue","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Public Safety issue"}}},{"sequence":3.0,"image":"","used":false,"label":"Signal failure","reference":false,"rawLabel":"Signal failure","selected":false,"missing":false,"value":"signal_failure","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Signal failure"}}},{"sequence":4.0,"image":"","used":false,"label":"Vehicle Breakdown","reference":false,"rawLabel":"Vehicle Breakdown","selected":false,"missing":false,"value":"vehicle_breakdown","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Vehicle Breakdown"}}}],"usedInstances":{"a6b052e5-623c-448a-bd2b-7dfc0921a2d5":["incident_type"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["incident_type"]}},{"name":"Created_1.current.assignment_group","label":"Trigger - Record Created➛Incident Record➛Assignment Group","reference":"sys_user_group","reference_display":"Group","type":"reference","base_type":"reference","parent_table_name":"x_snc_smartflow_incident","column_name":"assignment_group","choices":[{"order":0.0}],"usedInstances":{}},{"name":"a6b052e5-623c-448a-bd2b-7dfc0921a2d5.output.manual_review","label":"1➛output➛manual review","type":"boolean","base_type":"boolean","choices":[{"order":0.0}],"usedInstances":{"7a61bd97-9992-48ba-8ff6-0790297e70f7":["condition"]}},{"name":"b2edefb2-d7f6-4b79-8c1e-707045a84d3f.output","label":"1 - Execute Skill➛output","reference_display":"output","type":"object","base_type":"object","usedInstances":{"c4779845-e243-4e99-8c55-d1dcfe9379b5":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","dynamic":"true","uiUniqueId":"ddde43cc-85e6-45cc-894e-fb6b89308158"}},{"name":"a6b052e5-623c-448a-bd2b-7dfc0921a2d5.output.recommended_department","label":"1➛output➛recommended department","type":"string","base_type":"string","choices":[{"order":0.0}],"usedInstances":{"86e673ac-75ba-416f-93ef-8d866a5fcd1c":["condition"],"c27a5472-1df1-4331-b331-f85082f0fb8d":["condition"],"ba0a8bde-ef65-47f2-95d4-fbce1479659a":["condition"],"88a1e96d-76c2-4847-978c-aca20f006b57":["condition"],"3685b975-6a7e-4ebd-ab7c-11273a8bbaaa":["condition"]}},{"name":"Created_1.current.severity","label":"Trigger - Record Created➛Incident Record➛Severity","reference":"","reference_display":"Severity","type":"choice","base_type":"choice","parent_table_name":"x_snc_smartflow_incident","column_name":"severity","choices":[{"label":"-- None --","sequence":-1.0,"image":"","used":false,"reference":false,"rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"sequence":0.0,"image":"","used":false,"label":"Critical","reference":false,"rawLabel":"Critical","selected":false,"missing":false,"value":"critical","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Critical"}}},{"sequence":1.0,"image":"","used":false,"label":"High","reference":false,"rawLabel":"High","selected":false,"missing":false,"value":"high","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"High"}}},{"sequence":2.0,"image":"","used":false,"label":"Medium","reference":false,"rawLabel":"Medium","selected":false,"missing":false,"value":"medium","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Medium"}}},{"sequence":3.0,"image":"","used":false,"label":"Low","reference":false,"rawLabel":"Low","selected":false,"missing":false,"value":"low","parameters":{"name":"x_snc_smartflow_incident","dependent_values":[""],"dependent_values_map":{"":"Low"}}}],"usedInstances":{"a6b052e5-623c-448a-bd2b-7dfc0921a2d5":["severity"],"b2edefb2-d7f6-4b79-8c1e-707045a84d3f":["severity"]}}]</label_cache>
+        <master>true</master>
+        <name>SmartFlow - Auto Department Assignment</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="SmartFlow - Auto Department Assignment">b8cdd951e1c913107f446918a63b05a1</parent_flow>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>c90403d1e1c953107f446918a63b0588</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:18</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=c90403d1e1c953107f446918a63b0588"/>
+    <sys_variable_value action="delete_multiple" query="document_key=c90403d1e1c953107f446918a63b0588"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=c90403d1e1c953107f446918a63b0588"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=c90403d1e1c953107f446918a63b0588^sys_idNOT IN4d0403d1e1c953107f446918a63b0589"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>c90403d1e1c953107f446918a63b0588</id>
+        <name>SmartFlow - Auto Department Assignment</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>4d0403d1e1c953107f446918a63b0589</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:03</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=4d0403d1e1c953107f446918a63b0589"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=c90403d1e1c953107f446918a63b0588^sys_idNOT INc10403d1e1c953107f446918a63b059f,c50403d1e1c953107f446918a63b058b"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</model>
+        <model_id>c90403d1e1c953107f446918a63b0588</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_c90403d1e1c953107f446918a63b0588</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>c10403d1e1c953107f446918a63b059f</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:17</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=c10403d1e1c953107f446918a63b059f"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</model>
+        <model_id>c90403d1e1c953107f446918a63b0588</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_c90403d1e1c953107f446918a63b0588</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>c50403d1e1c953107f446918a63b058b</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:17</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=c50403d1e1c953107f446918a63b058b"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=c90403d1e1c953107f446918a63b0588"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=c90403d1e1c953107f446918a63b0588"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=c90403d1e1c953107f446918a63b0588^sys_idNOT IN850403d1e1c953107f446918a63b05d4"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>850403d1e1c953107f446918a63b05d4</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:17</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VY227bOBD9FUFPW8AFdLHjOG9tkmIDdBus4+4+BFmBkkibWJp0RUqJW+Tfd6iLLeviS2R33adAJE2eOTxzZpjHHyZDPmbmlTlBPsNmz6Rc4YgjNlkuMAwrPexxNNdzc8RDpES0NK9UFOOeSSIxn+D5giEFiwliEgZFFOLIvLJ7ZoJYjB+W8i6EneD36Tb5nmY+Dd8vnuSBJ+coUoSJZ4/ygIaYK1gSUgmbL//KV96tZ4IZZWGEuXn1+NQzFyiCvZU+90dliurDAxKgkYOtwLVdx7Es57Jv+xeubzuhi7BlwYZVIipgVQMf60jxi8I8xOGKhBpVEUbhPWfL1YoZMJ3RMkcvkn6H3S8tvY5gwB7gbG716eVUZMPBTNAA3y8UFTwbyXBmk4LFc/4lw69JxATFTBUkwkgsYT+80JA1iBwReZiJ53Fx4CfK0+jySSYCxFZfSKmI+rHCUhNOKAPqvYwbKeIoRT++vb4f33h/f5hc/3479sa3D5Px3fXk9sZ8TePyvsV6xwxhjsXLwnld3fwnipm+QB7PfUDTM2UQ0YX6ECiaFJJ77a1lfC14SFNWalIOiim5KeUi+m1atqxWNQelEwtF/3P7Z1282eBhur24QCjEqEW3Pinpthx5AzTVQEI5um0Kzkf2kXDfsv4nEeeO9FYNPyOupKeEh8LQK7EEKQ8b6xBFiNnN+jwYp9MpyJ7yRazkTlFnsb3uVHAUc/iBt7qPuo5T2lb8faYS0DxCFj7gb3FG+nuwJFJQleMnn/MDxjE3BDeCOAKOlAHXbBSHGSlILQ1yN0fTnGjYmOFAlbRBvsry1x9USsqnpWDasKQL6mDYsoyosNwuGJ6OmeL1K0kq8VRS/eA8t21CfEwca6iz3LZcn9jW0BogErqWFTilPK+DaUWpKoI5Sb4flu0ylSrb4/arFOfgrXKu7CXlZDMPChK0RHJTuT4ONPtI0BwNrWKO7kHuuJJlNnyzqc5toR25M0BhguAXYRHjPpV/D3/M28Tu3khEhKeRiHlYNSV9hEHh78aK07iij4J/t6NYrzB+yy/13bk55PpSkqa4ulqkS2x/hPvYAmd0wRT9wWjkB8ghZHgxxI5dscg1mkaIv4Q17rj9RprbbLJRz0lTGhxgkB0A1szyYIDdbRLxZatJZnNnYIeVh9DuJ5AW+vMMcw/ARx7TFljzySmDd3Qxd1wbqB2drDO+qweQy1EwsIfDYAhPIfAA0sc+svvOAI2GF+7loOIBNSjbYKoGZn7KA0kuZQqkxR++ZlPn9eI/UV1PL0VipXSd6lzc05+j7LxSXdU3ZKSOIyJDs2vcrRcaDxiqZPpiPlWxF2pWK/OA5COMbyDRLeMXwd83oDvhC43DE2If4lqQnVtTUlFUsnkJnZ9tuH85GBG32Y/IqMmP1mDaYZ59d7KnFJJWUTW1KfsmZtKY3619xRtyqyKTcsOxpSM6Fin20UlxTkeK27kLK3Kx9a36FrC/UL1Lm5CjFT3BsSdIo21TYuT/s8Sh4S8NNcPALYO+G042NIwT1pWsn65VPRg28ubnZAVN30mVlBthwIQR/RRaTlPVKrpJNh81HSsbDodoMHBbOu1R9bXdBGgH3rOvcQdLJGlS3NZCd9i+1T0bS10poTYVsWcRO2rUzZWsW9SNtWxX1N2r1Lb/FTSgONP68/QfWtjb9PIfAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=c90403d1e1c953107f446918a63b0588^sys_idNOT INcd0403d1e1c953107f446918a63b05b6,cd0403d1e1c953107f446918a63b05b7,850403d1e1c953107f446918a63b05b8,4d0403d1e1c953107f446918a63b05b8,050403d1e1c953107f446918a63b05b9,490403d1e1c953107f446918a63b05d2,010403d1e1c953107f446918a63b05d3"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Execute Skill">30468d977f921210f465c3b76d8665c1</action_type>
+        <action_type_parent display_value="Execute Skill">d88205df7f521210f465c3b76d866563</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>30468d977f921210f465c3b76d8665c1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>cd0403d1e1c953107f446918a63b05b6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:03</sys_updated_on>
+        <ui_id>a6b052e5-623c-448a-bd2b-7dfc0921a2d5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1dWXPcNhL+K6x52q0SVDzAy/vkSOusqhI7FTneh8g1BeKQGHPICcmRrFXpv28DvDnUDDWmlEimHywRaBDdja8bjQYB/X63CNnizQL72PGY77rCNw3T0AV2bGoFrsM8x7GZszhaxGTFgTL7EkbRkiaxCC+h9JpEG1kcUEG56+i27/mGZeiuwNjmvuCWFwhm2EDKwmwdkdtP41vQqzBiKY8Xb37/fLRYkxRYyHm6eHO3YLfAT0jlr2G83uRnI6UopGU76QjQEZqHSazeGgjP4H4gXEHYNjWVjCoWMmDzrlZIT0894c9lrXZS1WY0Ddf5W+jzGmoFiTJesqpbGHPfslzBBzoXPjSOSMAjIM1v17wZp/JJ/XgDmkxCWj3/VDY4qQqTlEmtGkcL/jXnMeOsZmJFYkbyJL1dvMnTDRSknLAPcXRbU1yFcQ4vW0jar1n4P+jOMiWd4DB0lBd19eOy1ERRLE5JTs7hzTTfpCVpwWuhzUq2/ybpFxElNy3E3TRFFf/3R02LX9KEwVtbDdZ1SUlvtunfcaJYaOhFXVLSW2363gg+MOxlS3wP+GVckE2Un7xS8Yph+7CWdgOUlgQbCaJqUJNos4rfF9hc1Mr4tC1tWXPaNZiWhjYZgIivJU4l8koYivOr5ObXCmXvwlhxVlZGCSVR/UTyPA2DTS4H4W6xCT/2bKQo2bISHvEV9LhckfU6jC+XoPDrUPUC0q2OLyN4OJY8AndZeBkfFz7kGOyHHL+D8lNV/ImkodTLz/AaaCy7+y0O/9xw5WyEbuuBS3zkG6aDcEA95Lmco0AQXWem6VIDL+7BY9xmJxHJskajYGHLPzdSzEK/pYKWajQWcmyrQby7KzmrtH5/v+2hhol2OCrX8rGpvKRhb3tJ1nJUrcEunVWrpHRYGQxRfNlzWOdVYYXw3Q6rLBnjsTxd16fxWUOGvm0djzKOJ8R8reYu5mtFPwvmMWOOSWyBXNfHCPseRsT1deQ7hPoWJ0IIfTLMl25yJ+TbNA8jPhDCs5gFUYQzgHgWtBDf+OYS8E3BY/BuzXh/DXgn1GOmZduIc0YRtj0P+QQeA2rSQHeoyzxrMryX0/xOvLdpHsa7CHbhndMW3pvYosR7U/AYvOMZ768B74HwXfDvLtJdT+JdmCgwHYJsh+jcMn0IHQ6LaT7X67QYloUxicqWlzxfViHFsnS1yxKCWb24O6dJoaN4WYS1wQaWm8D+fX/lOXaJ/EDwPLxyLg2hXMguB1dop0Wl1l+pTWcYxmSG0awdENLeJzHXEGqtHBrm9T2LoT3NjYHFhvEX21udjVjIRfJz2ZVvCNfVnQD5nu8ijC1YKzAwLk6pHmAaMOazw+aRoVlAzi7KELyd2RNuNIivsH0VMnj9UmVJlskmhx+tob27qM3tQgLhojNeUHSxuFgcXSj0qqdTviZpLvWrpRzUuVKGoAW32tszTSSpdgWmEIHatfyKa2FMQyncsbSiJONaAiahiTRZaecreI/UtvYxhSgTDO2XJAJcHbVqfk0I034m0DePSdytq1qBpedpErWrzmH0SNRtCFz1X/w2y8Isl9XHSkapOCVjSzAJ1FJeRaPspE+k9YikF1E0xQygymoPcdEM6V5l//srOICYSHQq3UqVgpqpBFQIwquaI6nlaMOkzm+ubjXoCdAFo3Md8hstzOC3PzdhCmzeXPFYAzSDmiWwe1K33prES/BfWRL3ZO6QaC2SySQGJ5DmarBoxEmqZZsVDNqtlgglfMrXUA+i5OXo1wDrykLCZdmyJwEJtXbFZHz/UvoYrWChzUvlfnqcdIon4+NXnq2TGAztI8xRfVQXVVs4bhVPxsfbM1SBBUYL8MIvkxHDeASjQ680krXN+5JnBc4Lq6UVqXo8JStyKR1DYfPvSBjB/HikfeJXIUBI+wFQ+oUlN1XzH2Aq+aJagD19AGbSbehU7G5jp1MzmbLOYiZNimfSQiVLHd9Z2W9WWfY1T2vjl45XErec3wZmq+swA/Eu02SzPgZVbuBtArxUDtrJNJJybRMr+1K+I1mtI56DRqh0pQR4kQIoBYVxtpHDEAIf/9ISydtNCOhSovUUV3C3LPxOT3Udn9RVXpAkwEn8DU4yTYHTn3mWwbB2WeKyqsdKUzad0+JySPIa3vXIgQEAW9X0eKy9jWCE4FHNvsVAnEBDGEuYv/4TXl4dgRws3KyK+eqn5GbAr5WdDTi2ds10c5BS70nChnRLq+Kefmvy6XScwwoi67KQNWVN/63CcZ1/blMmwR+cFo6ziTKhRjJYBFSKTEaaiuihWLOYLg+ONtW7m3hTvY1BHIctSpFncwdWcvI3H3MkAifwfEv3DNu7WAzmGuYgbw7y5iBvDvLmIG8O8uYgbw7y5iDvFQR5rTT5XZX0Gw5qhneWZE6xbDYUFext1Ey/e0nrDOw+wmqeGtN55ab30nZ81l5qBe1RwpeWOO6N0oj2UhawfoBs1Fd4I/LDRR7Z2EUnzEXnKzxq6dwIROAKxrZ3HxX1wFd49RZne/Nl517oFuHDG6JeYBJGLOEK095mKbBbO0Ltty5DNrwpVFQ8ZoN0zxd78wbpy9ggdVxsMJ9wxIhPEDZ9B3nMDRBxSWDo3PGpzb/1g4BtyO/GtrsL29TfwvY2qB+N5vlzrleBZt0l2HcMA6IG4SFMXBd5FsdIEAM0gZkVmId9zrVru7/aaiygV+8xHrTTP2ICq7BfdzRqx7O35V/EgA9s+X+oKkvjcCYzDqz7zvdlH1vb87BsDYEdGJ/lJpSfJ8lWT2gf9YgrJFToEEnahlDHiMYE4U+wt7/7IxdKFgNfMFYzDELysw311UZvpmnVTHukQzE04kiH+nbmm490NCL35Gs+xp8PcswHOV66ePNBjvkgx3yQ42VENn+vyP85DnI8ch07H9KYsfy3PaTxSCzPBzBmLM8HMHYtBbeD6odc+UHHLqYLU+ZjFy/32IXhEAvbjoMIh/+wTlgR5XAmAu5ibgj9KVIztul7VJhcCF/3LENngrmi/me3rugAhUWK7Z3zzI5MzIDxjei9AtJJ1X2fncfMPP4887yGmcdhRuDonoMoxwxhInwUGL6FDC5Mwhyms4A8ga1Y+s6pAg8uWCtrMWjALBt4FY5lQmPP0xukCx9vW9OIFo/Ne46QoFit7857+osJ8p7tnM6DyZw58zlnPl+6eHPm86VkPh+5cp5zmnMEM+c055zmd47lOac55zRfC5ZfR05zxDJvIMB+MDA5KKs53UfEc1bz5WY1TeEZnm44yMS2gTDxGfIcYSCPOobpeQFEz/ZTXCZj77xVSR/y9tUwEmIbzDB8buD6BmHHNzziWIFuE297KhrR4rGJmhECFILuvj4KT5GoaVTUk7tZOs9pmjlN89LFm9M0LyVNM3+gNi8a/k6Lhvmm4Tnh8z3hfU74zAmf14Ll15HwGbFc3A6kH4L/Qeme6Vz7nO55uemewGI+tnWYGSjXEdY5WFMgdOQxzzaJMCng8SnSPTvvfGDbZ8iLJEfnsuDm+hl5W8p1fY/L3d0JoDbnbGkc002aytu6Ktr7e3XTSQnJZdOoKOYijEOpxOKdrUteHn3VzdHADTPyxh1FLa1K3kzXIu6gqVUuO1s2jJyXXd7fy4tpNqtAXf2yV/6C8lDpq35GyK5SNgOin70/0XVwFOaU8lf3Hi1LrvaqodPgUG3Uty0VvX6DUqqrxabUCfgCZXc147s10iI/VB+dHr9BG9UNbFlxs1qYaXGSa3LmlTcNklxddbUiYaz9sYkLVzel4qRvHqu1ivZQlTV9fYO+ftzEMIdOpoLhyzpnJzs72dnJzk52drKTOdlH7yzuj5VHXH3B9e7Oou5jy7fcAKgH7lHDxvDO4pPeo2Zz27OJZGnorin/r79Hbfx+5Jwhet4MkbytMKSnjUQyDxMnN0Rdub3sbSJ2/3qO6/nCNXykO8JH2GAcBS4ViFi27diORwz63B92GjsNgbhbhjBfuvYdY7+XHdU9jDFBlmm6CAuDI48SE5nc8HXuuZj6hx20Gn/pWp2rOSwxun+2634xcFZ1N5ww6qVIO+X9FGn9qtIm7AnvWvuubOKvyWVS3bRNJjzkmW6AMJZ/Ec3RGRK6sCgNHIrdA6/P3JnLNMiuI7HYbaDJErpRaijGZtKDuSO4qOzmtGRDq9h4iL3SdtTjUhF17eajrNDeFxWlzbgTziPfkcXUs0hH2d2ZpKPu59k3BgwFOvaQbXCCsIVt5InAQz7DYGOUMEKewqLYzkPmWAxAVsU7E5rTCBa2zKkdhXUZKw3px9/OTvth2G2mnZ1q/5BV/2ysyJvMiqb6MvJlWVGp6V4k1tP1s5gQM5jDqaejQC0vKDMQ4Ywhz7N8N3BMR1jGhCb0+f9URukEyoUAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=cd0403d1e1c953107f446918a63b05b6"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>ba0a8bde-ef65-47f2-95d4-fbce1479659a</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>cd0403d1e1c953107f446918a63b05b7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:03</sys_updated_on>
+        <ui_id>0b244492-4a20-4bd7-8bc0-97961b31f47f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTU/jMBD9K5XPVZU0KdDeEBUSEh8SRVwoihx7Uiw5TtZ2gG7V/75jx0m7LIuKxGGRtqd6Ppz3nufNw4YITmYkBR7F0/iIJXGSjKNofJLG+VGSx2OeUICYDImiJWClBlZpjudnKhsX2GzONFALPItHrNEalN1uMc+FqSVd34cyjLAnITnmyezhcUhqqvFGC5rMNm9Sh0KSNAeJpbcdprcY7bp2Z16xpkRcmeiCl6FzHjKDizlmsMnBiaMhgVcLigMCKag0MCQlVZzaSq/JzOoGA0ia3yi57iuehLIt0ZK+GvETv5xGrq4AZMaCCP0xCwK14WJOLV3gzcw2uterEgxMqwmHgjbSnu3H2oKb2opKtS2W5rLrrmRTqutWEdJfsPcejUEQUDueDnlLq1g8VS+3HchzobwkgaKsGJX9iVqrRd5YB2dDQILXuKR1LdQqq3X1LHwzQilHK4mHUSGrF/ymESs1oszhHqGqdHSO8bkP31MtHIkrvAabt0Ni1uZMUmN2VFDD7EfjkLTEAoXMq+AlyPwkuGamRW1P8VPP0ANvgw50mBT892EhIdvtdhi8Eo0/HEzYzaG3iNnzCrJAil6mla6aetlEUcI3y84sSzJbkkVJtXWCDBZYTOXgiuJkgaL4HksyXLa3+dJ8Qqcsh3QyTSdxEkfHRZpOYFpAcpIX/Jj6ctQPB//A+nec+z1Af265HPCG3XI5FyC5eedRw3KxUKIKFrL2kX/fL3chObgPyX7FfNmOiY8i//u/af65TdOvjHzy0bix6W669u7crY3XzCiWGWcxT0soJrySf3j1Ypf5nCEOQNgZ4s6//PuIO0+8jV3u9w6u20TwwuTLrHDynUwQaHx7F/xt9h9/AZH6wv1cCgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=cd0403d1e1c953107f446918a63b05b7"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>c27a5472-1df1-4331-b331-f85082f0fb8d</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>850403d1e1c953107f446918a63b05b8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:03</sys_updated_on>
+        <ui_id>cc28c57c-8652-407d-8305-38e68a6d5558</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTU/jMBD9K5XPUZU0aaG9ISokJD4kQFwoihx7Uiw5TtZ2gG7V/75jx2m7LIuKxGGRNjfPh/Pe85t5WBPByYxkwONkmkxYmqTpKI5Hx1lSTNIiGfGUAiQkIopWgJUaWK05np+pbF1gvT7VQC3wPBmyVmtQdrPBPBemkXR1H8owwp6E5Jgns4fHiDRU440WNJmt36QOhSRpARJLb3pMbzHaVePOvGZthbhy0QcvQuc8ZAbnc8xgk4OTxBGBVwuKAwIpqTQQkYoqTm2tV2RmdYsBJM2vlVxtK56Esh3Rir4a8RP/nMWurgRkxoII22MeBOrC5Zxaeos3M9vqrV61YGA6TTiUtJX2dD/WFVw3VtSqa7G0kH13LdtKXXWKkO0Fe+/RGgQBjePpkHe0ytun+uWmB3kmlJckUJQ1o3J7otZqUbTWwVkTkOA1rmjTCLXMG10/C9+MUKrhUuJhWMr6Bf9pxFINKXO4h6gqHZ5hfO7D91QLR+ISr8HmTUTMypxKasyOCmqY/2gdko5YoJB7FbwEuXeCa2ZaNPYEf/UMAfgmCqaPRx86DHaG8l43e6ZHOIjV813qum0WbRynfL3oXb8gswW5rai2jtngpqZ8cEnRIKAoyrog0aK7yxfyo8mUpZCNp9k4SZP4qMyyMUxLSI+LkodylAH9e2D9OwP4HSB/bkMc8H79hjgTILl550HDhrBQoQYW8u6Bf18SdyE5uA/J7Z74skWRTGL//V8X/+66KMYf2Y1Nd+7au3O3Ml5zo1hu3IB5WkIx4ZX8Y1LPd5nPDcQBCPuBuPMv/z7ifibexi72ewdXXSLMwvjLRuH4Ow1BoPHtp+Bv3n/8BYC8VowhCgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=850403d1e1c953107f446918a63b05b8"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>86e673ac-75ba-416f-93ef-8d866a5fcd1c</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>4d0403d1e1c953107f446918a63b05b8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:03</sys_updated_on>
+        <ui_id>cedd79dc-2af7-41db-8515-79655bcab687</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UXU/bMBT9K5WfoyppUqB9m6iQkBhMgHihKHLsm2LJcTLbAbqq/33XjtN2HUNF4gGk5c33K+ec+3G/IoKTKcmAx8kkOWJpkqajOB6dZElxlBbJiKcUICERUbQCjNTAas3x/URl6wyr1akGaoHnyZC1WoOy6zX6uTCNpMu7EIYW9igkRz+Z3j9EpKEaK1rQZLracx0KSdICJIZe95j2Mdpl4968Zm2FuHLRGy9C5ix4Bucz9GCSg5PEEYEXC4oDAimpNBCRiipOba2XZGp1iwYkza+UXG4iHoWyHdGKvhjxC/+cxS6uBGTGggibZx4E6szljFp6g5WZbfVGr1owMJ0mHEraSnu6a+sCrhoratWlWFrIPruWbaUuO0XIpsBOP1qDIKBxPB3yjlZ581g/X/cgz4TykgSKsmZUbl7UWi2K1jo4KwISvMYVbRqhFnmj6yfhkxFKNVxIfAxLWT/jP41YqCFlDvcQVaXDM7TPvPmOauFIfMcymLyOiFmaU0mN2VJBDfOfrUPSEQsUcq+ClyD3k+CSmRaN/Ya/eoIAfB2FoY9Hb04YbAfKz7rZGXqEg1g934Wu22bexnHKV/N+6udkOic3FdXWMRvcalqWgg1+1BIbNifRvKvkw3iWTOKCZuNJNk7SJD4us2wMkxLSk6Lk7NiHowg4vQfGv7J+nx/w+67DAb3rr8OZAMnNK80M18FChQpYyLvm/nkgboNzcBecmxvxYUciOYr99/9UfN5TUYzfGjc22U7XTs3tuXjJjWK5cevlaQnFhFfyrz0933retxAHIOwX4tZ3/nXE/U7s2y52cweXnSPswvjDVuHkKy1BoPHlt+Bfs//wG6dKMVYdCgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=4d0403d1e1c953107f446918a63b05b8"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <generation_source/>
+        <order>9</order>
+        <parent_ui_id>88a1e96d-76c2-4847-978c-aca20f006b57</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>050403d1e1c953107f446918a63b05b9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:03</sys_updated_on>
+        <ui_id>40c6ef05-7dfb-4367-b026-9b19878e8625</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTU/jMBD9K5XPUZU0aaG9ISokJBYkQFwoihx7Uiw5TtZ2gG7V/75jx2kLy6IicVikzW0+897zzNyvieBkRjLgcTJNJixN0nQUx6PjLCkmaZGMeEoBEhIRRSvATA2s1hztJypb51ivTzVQCzxPhqzVGpTdbDDOhWkkXd2FNPSwRyE5xsns/iEiDdXY0YIms/Wb0KGQJC1AYup1j+ktRrtqnM1r1laIKxe98yJUzkNkcD7HCBY5OEkcEXixoDggkJJKAxGpqOLU1npFZla36EDS/ErJ1TbjUSjbEa3oixG/8M9Z7PJKQGYsiLA18yBQ5y7n1NIb7Mxsq7d61YKB6TThUNJW2tN9X5dw1VhRq67E0kL21bVsK3XZKUK2DfbeozUIAhrH0yHvaJU3j/XzdQ/yTCgvSaAoa0bl1qLWalG01sFZE5DgNa5o0wi1zBtdPwlfjFCq4VKiMSxl/Yz/NGKphpQ53ENUlQ7P0D/37juqhSPxA9tg8SYiZmVOJTVmRwU1zH+2DklHLFDIvQpegtxPgitmWjT2BH/1BAH4JgpDH48+nDDYDZSfdbM39AgHsXq+S123zaKN45SvF/3UL8hsQW4qqq1jNriuKR+cYI2xFFVdkGjRtfJ5WcamWQnZeJqNkzSJj8osG8O0hPS4KPnRxKejCji+B+a/s3/fAPHn7sMBr9ffhzMBkpt3njPcBwsVSmAh75739Ym4DcHBXQhur8SXnYlkEvvv/7H4d49FMf5o3Nh0N117PXcH4yU3iuXG7ZenJRQTXsk/FvV8F/ncQhyAsF+IW//y7yPud+Kt72K/dnDZBcIujL9sFY6/0xIEGt9+C/42+w+/Ab8VdKYfCgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=050403d1e1c953107f446918a63b05b9"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <generation_source/>
+        <order>11</order>
+        <parent_ui_id>3685b975-6a7e-4ebd-ab7c-11273a8bbaaa</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>490403d1e1c953107f446918a63b05d2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:03</sys_updated_on>
+        <ui_id>7e88999d-6d1b-4665-aae3-160b85eec7c0</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTU/jMBD9K5XPUZU0KbS9rVohIbEgAeJCUeTYk2LJcbK2A3Sr/vcdO07bZVlUJA6LtLnNZ957npn7DRGczEgGPE6myQlLkzQdxfFokiXFSVokI55SgIRERNEKMFMDqzVH+4nK1jk2m7kGaoHnyZC1WoOy2y3GuTCNpOu7kIYe9igkxziZ3T9EpKEaO1rQZLZ5FToWkqQFSEy97jG9xmjXjbN5zdoKceWid16EykWIDM4XGMEiByeJIwIvFhQHBFJSaSAiFVWc2lqvyczqFh1Iml8pud5lPAplO6IVfTHiJ/45i11eCciMBRF2Zh4E6tzlglp6g52ZbfVOr1owMJ0mHEraSjs/9HUJV40VtepKLC1kX13LtlKXnSJk1+DgPVqDIKBxPB3yjlZ581g/X/cgz4TykgSKsmZU7ixqrRZFax2cDQEJXuOKNo1Qq7zR9ZPwxQilGq4kGsNS1s/4TyNWakiZwz1EVenwDP0L776jWjgS37ENFm8jYtZmLqkxeyqoYf6jdUg6YoFC7lXwEuR+Elwx06Kx3/BXTxCAb6Mw9PHo3QmD/UD5WTcHQ49wEKvnu9J12yzbOE75ZtlP/ZLMluSmoto6ZoNbTctSsMG8VlbXckmiZdfK503i6TQuIBtPs3GSJvFpmWVjmJaQToqSnzKfjirg+B6Z/8b+fQHEH7sPR7xefx/OBEhu3njOcB8sVCiBhbx73t9PxG0IDu5CcHclPu1MJCex//4fi3/3WBTj98aNTffTddBzfzBecqNYbtx+eVpCMeGV/GNRz/eRjy3EEQj7hbj1L/824n4nXvsuDmsHl10g7ML401Zh8pWWIND48lvwt9l/+AUU9DeFHwoAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=490403d1e1c953107f446918a63b05d2"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <generation_source/>
+        <order>13</order>
+        <parent_ui_id>7a61bd97-9992-48ba-8ff6-0790297e70f7</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>010403d1e1c953107f446918a63b05d3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:03</sys_updated_on>
+        <ui_id>4f9db05a-0dc6-4cb7-af2a-f7e4190382c5</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1U22rjMBD9laBnE3zrJXlbGgKFbgtN6UuzGEUapwLZ8uqSNhvy7zuW5STb7ZYU+tDC+m2uPudoZh42RHAyJjnwOBklpyxLsiyN4/Q8Txan2SJJeUYBEhKRmlaAmRqY0hztFZWudWw2FxqoBV4kQ+a0htputxjnwjSSru9DGnrYo5Ac42T88CMiDdXY0YIm482L0LGQJF2AxNTbHtNLjHbdtDZXzFWIqxC98ypUTkJkcDnBCBa1cJI4IvBsoeaAQEoqDUSkojWnVuk1GVvt0IGk+U0t17uMR1HbjmhFn434hX/O4zavBGTGggg7swgCde5yQi2dYWdmnd7ppQQD02nCoaRO2otDX5dw01ih6q7E0oXsq5V0VX3dKUJ2DQ7ewxkEAU3Ls0Xe0Spnj+rptgc5FbWXJFCUilG5s6i1WiycbeFsCEjwGle0aUS9LBqtVsIXI5RquJRoDEupnvCfRizrIWUt7iGqSodT9E+8+55q0ZL4jm2weBsRszYXkhqzp4IaFj9di6QjFigUXgUvQeEnoS1mWjT2G/5qBQH4NgpDH6dvThjsB8rPujkYeoSDWD3fpVaumbs4zvhm3k/9nIznZFZRbadX6mkwc8hlJYzScxLNuy4+BTJIM57zlOdJkiXxWZnnZykdnZc0Z6Ms9ukoAE7ukfmvrN7nBvu+q3DEm/VXYSpAcvPKI4arYKFC9haK7lH/PAx3ITi4D8Hdbfiw45Ccxv77fyI+74lYnLw1bmy0n66Dnvsz8VyYmhWmXS1PS9RMeCX/2tHLfeR9C3EEwn4h7vzLv46434mXvqvD2sF1Fwi7cPJhq3D+lZYg0PjyW/Cv2f/xG2ve8KQVCgAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=010403d1e1c953107f446918a63b05d3"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=c90403d1e1c953107f446918a63b0588"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=c90403d1e1c953107f446918a63b0588^sys_idNOT IN410403d1e1c953107f446918a63b05b0,890403d1e1c953107f446918a63b05b1,c90403d1e1c953107f446918a63b05b2,0d0403d1e1c953107f446918a63b05b3,4d0403d1e1c953107f446918a63b05b4,8d0403d1e1c953107f446918a63b05b5"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">4a2f9915e1c913107f446918a63b0585</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>410403d1e1c953107f446918a63b05b0</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:17</sys_updated_on>
+        <ui_id>ba0a8bde-ef65-47f2-95d4-fbce1479659a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXW/aMBT9K8jPIcoHYYW3iqrSpHWVRtWXrYpubAesOXZmO1CG+O+7zgeglamrNu1pb/j4fp3je8ie6MbVjbMP+tpasVJk/vkpIEJ5DH/viYKKkzmhWjHhhFYkIBuQjcf2e5gWUZbwbDxNUjqeTK5gXLCkGL9jJY1mSQwJy8KuQ2g41VXFFeMsZ7wG4/DgDocvTRSlbFkhcCv1drTEKUCO7kAoxxVQjh2ZsLWE3eM/b0zXQjLDe1kwF9Vw3JD5/qcrwXCuGWRlFkcZTZNpmkRRcjWJi2laxAlLgU+mWFBCwSWGLs70vCCx29Uess4IterPH/rU5QBqw/woSRQQ/uxagmRegrQ8IBUoBk6bHZk70yBgOLB7JXfHiDXSxGrExz5b8Z37SlHkI0uOvCjvbo/HvH+FDi5vwAGO0lDXmD6UrrWg3HaKMF5CI93iHOsC7uuWZZvioJBDtpZNpT52YpBjgeHREWks9y/omfrZeyLlcq23n4Ypb4VqVekvpaYgjydwqF3ROD/PnnDJ/SbkFdQ1KprXRm9Em4yzVOFK4iEscTWwqfdGCNQPHqKwEPqVuWnhRzDCs7jDMpiMu2BzS42oB25tc3IIiN3ZhQRrTxxR3Pxb4yfsGPfc8k4en9IWusbGG97TOAQvXZm3wMmav9xqdclPr0S/zQRlBGU8o/FlE0B6yQSjbrdfWmHg9RY/xK/4oUd+yxBZ9t8Pf+wHP2YBVtC8/a5gOf+X9BcN8eQXv2t6FJsKi7M9eOz98DXzFzvcKEHPoa02Xz2rE3b4ARaDV8QXBwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">1ceca511e14d13107f446918a63b05b7</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>4</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>890403d1e1c953107f446918a63b05b1</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:17</sys_updated_on>
+        <ui_id>c27a5472-1df1-4331-b331-f85082f0fb8d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXW/aMBT9K8jPEOWDsMJbRVVp0rpKperLVkU3tgPWHDuzHSiL+O+7zgegFWmrVu1pb/j4fp3je0hDdO2q2tlHfW2tWCuy+PI8JkJ5DH83REHJyYJQrZhwQisyJluQtceaBmZ5mMY8nczihE6m0yuY5CzOJx9YQcN5HEHM0qDrEBhOdVlyxTjLGK/AODy4w+FrHYYJW5UI3Eq9Gz1oYKM7EMpxBYpybMiErSTsn/51X7oRkhnei4KpqIXjhiyaX64Ew7HmkBZpFKY0iWdJHIbx1TTKZ0kexSwBPp1hQQk5lxi6PFPzgsBuX3nIOiPUuj9/6lNXA6gN86PE4ZjwF9fyI4sCpOVjUoJi4LTZk4UzNQKGA7tXcn+M2CBPrEZ87IsVP7ivFIY+suDIi/Lu9njM+kfo4OIGHOAoNXW16UPpRgvKbacI4wXU0i3PsS7gvmpZtikOcjlka1mX6nMnBjkWGN4ckdpy/4CeqZ+9J1KsNnr3MEx5K1SrSn8pNQV5PIFD7fLa+XkawiX3i5CVUFWoaFYZvRVtMs5SBmuJh6DAzcCm3hkBUD94gMJC4DfmpoWfwAjP4g7LYDLugs0sNaIauLXNyWFM7N4uJVh74ojiZt9rP2HHuOeWdfL4lLbQNTbe8p7GYfzak1kLnIz5FjO9owGKEIpoTqPLBoDkkgFG3V6/tsHA6S1eiH7jhR75IzOk6X8v/LUX/Jg5WEGz9ouC5fzf0Tua4dkvfdf0KDYVFmd79NjH4TvmL/a4UYKeQzttvnlWJ+zwEzZIWxoRBwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">105d2551e14d13107f446918a63b05a2</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>c90403d1e1c953107f446918a63b05b2</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:17</sys_updated_on>
+        <ui_id>86e673ac-75ba-416f-93ef-8d866a5fcd1c</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8FYNnWdDDchPfAgcBCrRNURu5NIGwIimbKCWqJGVHFfzvXephG42BpmjQU2/mcB8zw12rJaq2VW3NWt0YIzYlWXx98ogoHYa/W1JCwcmCUFUyYYUqiUd2IGuHtS3MsyCJeDKdRzGdzmZXMM1YlE3fsZwG11EIEUv8voOvOVVFwUvGWcp4BdriwR4Oj3UQxGxVIHAn1X6y1pDngk4+Kykox3ZMmEpC8/Bvu9KtkEzzwRBMRB8s12TR/nIlGJK6hiRPwiChcTSPoyCIrmZhNo+zMGIx8NkcC0rIuMTQ5ZmTF8y1TeUgY7UoN8P5w5C6GkGlmaMSBR7hz7ZTRxY5SMM9UkDJwCrdkIXVNQKaA7svZXOM2IrSYjXiYp+N+MFdpSBwkTlHXZT3t8djOjxBD+e3YAGp1NTWegilW4W2md4RxnOopV2eY33AfdWp7FIsZHLMVrIuyk+9GeRYYHxxRGrD3fM5pY77ICRfbdX+y8jyTpSdK8OlVBTk8QQWvctq6/i0hEvuxiAtoKrQ0bTSaie6ZORS+BuJBz/HucCmbit8oI64j8aC7+bltoMfQAun4iOWwWScBZMaqkU1auuak4NHTGOWEow5aURz0++1Y9grHrSlvT0upSt0g413fJBx8F7uY9oBp6V8/SK92fDnAeThNQ0vDz/El4Z/0s/0yxUY9fzJHoS/2YMBedUiJMn/PfjrPXA0MzCCpt2XBMu5v6I3XIQnN/B906PZVBjktnbY+/H75S4anChBz6G90t+cqhN2+AnGPT/wCQcAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">b71e6d91e14d13107f446918a63b051d</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>8</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>0d0403d1e1c953107f446918a63b05b3</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:17</sys_updated_on>
+        <ui_id>88a1e96d-76c2-4847-978c-aca20f006b57</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8FYNnW9DDcmPfggQBCrQNkAS5tIGwIqmYKEWqJJXENfzv3dXDNpIAbdCgp97M4T5mhrvWltk2NG3wN/bUe3Vv2Orr3ZQpQxj+3jIDtWQrxq0RKihr2JQ9gG4J225hUcZ5KvPZIs34bD4/gVkp0nL2QVQ8XqYJpCKP+g6Rk9zWtTRCikLIBlzAQ9jtvrVxnInrGoELbR8nVxbEhMj4AIZL7CeUbzRsbv9xW75WWjg5WIKZ6ESQjq22z66UQFZLyKs8iXOepYssjeP0ZJ6Ui6xMUpGBnC+woIZSagw9O/LyFXvDpiHIB6fM/XD+NKRej6B1gqik8ZTJp9DJY6sKtJdTVoMREKzbsFVwLQJOgrg0erOPWCsTsBqj2CevfkqqFMcUWUnUxWV/uz8Wwxv0cHUOAZBKy0PrhlC+topL3zsiZAWtDmfHWB9w2XQqu5QApR6zrW5r86U3g+0LjE+OSOslvR8pJe6DkOp6bR+vRpYXynSuDJfactD7EwT0rmwD8dkyqSXNQVFD06CjRePsg+qSkUsd3Ws8RBUOBjalvYiAE/EIjYWIBua8g2/BKVLxGctgMs6CLzx3qhm1dc3Zbsr8xp9p8P6gEc0tfrTEsFc8aCt6eyilK3SKjR/kIGM3fbmRRQcc1vINq/R+41/FUCVLnrw+/pC9Nv6TfqpfLsGo6C2bkPxmEwbkj1Yhz/9vwl9vAtEswStedF8TLEd/Ru+4Cnc08n3TvdlceeR2Q9jH8RtGFxucKMWPoUfrvpOqA7b7BaPLZpINBwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">60aeadd1e14d13107f446918a63b050d</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>10</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>4d0403d1e1c953107f446918a63b05b4</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:17</sys_updated_on>
+        <ui_id>3685b975-6a7e-4ebd-ab7c-11273a8bbaaa</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXW/aMBT9K8jPEOWDsMJbRVVp0rZKA/Vlq6Ib2wFrjp3ZDjRD/Pdd5wPQirRVq/a0N3x8P845vpcciK5dVTu71rfWio0iiy9PYyKUx/D3gSgoOVkQqhUTTmhFxmQHsvbY4QCzPExjnk5mcUIn0+kNTHIW55N3rKDhPI4gZmnQdQgMp7osuWKcZYxXYBwe3PH4tQ7DhK1KBO6l3o/WBopC0NFSK2e0xH5M2EpC8/iP29KtkMzw3hLMRCccN2Rx+OVKMGQ1h7RIozClSTxL4jCMb6ZRPkvyKGYJ8OkMC0rIucTQ5YWXV+x1TeUh64xQm/78oU9dDaA2zFOJwzHhz66VRxYFSMvHpATFwGnTkIUzNQKGA3tQsjlFbIVyWI342GcrfnBfKQx9ZMFRF+Xd7emY9W/QwcUdOEAqNXW16UPpVgvKbecI4wXU0i0vsS7goWpVtikOcjlka1mX6lNnBjkVGJ4ckdpy/35eqefeCylWW73/PLC8F6p1pb+UmoI8ncChd3ntPJ8D4ZL7OchKqCp0NKuM3ok2GbmUwUbiIShwMLCp34sAqCceoLEQ+IG5a+FHMMKr+IhlMBlnwWaWGlEN2trm5DgmtrFLCdaeNaK52ffaM+wU99qyzh6f0ha6xcY73ss4jl9uZNYC57V8xSq93fgXIRTRnEbXxx+Sa+M/6qb65RIMil6zCdFvNqFH/mgV0vT/Jvz1JniaOVhBs/ZrguX8n9EbrsKTH/mu6clsKixyW3vs/fAN8xcNTpSgl9Bem29e1Rk7/gRE8osODQcAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">2d0fa915e14d13107f446918a63b057b</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="SmartFlow - Auto Department Assignment">c90403d1e1c953107f446918a63b0588</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>12</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>8d0403d1e1c953107f446918a63b05b5</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:18</sys_updated_on>
+        <ui_id>7a61bd97-9992-48ba-8ff6-0790297e70f7</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VW2/aMBj9K5WfQ5QLYS1vFVWlSdsqjaovWxV9sR2w5sSZL9AM8d/3ORdAg2mr1se94ePvcs7hGHZEOds4ax7VrTFiVZP5l+eAiNpj+HlHaqg4mROqaiasUDUJyAak89huB7MiyhKeTWZJSifT6TVMCpYUk3espNFNEkPCsrDfEFZQO5C55hvBt/v9VxdFKbMaJwWECdNIaJ/efDBdC8k0H2Q1oFGN5ZrMd79cCYZ7byArszjKaJrM0iSKkutpXMzSIk5YCnw6w4ESCi6xdHHixwWLbNt4yFgt6tVw/jC0LkdQaeapJFFA+IvlNeNIogRpeEBQFAOrdEvmXkpANAf2UMv2ULEWtcVpxNe+GPGD+0lR5CtLjroo728Px3xwuYfLO7CAVBy1Tg+ldK0E5aZ3hPESnLSLU6wveGg6lV2LhUKO3Uq6qv7Um0EOA8YvFRFnkARvvFLPfRBSLtdq+3lkeS/qzpXhUioK8nACi94Vzno+O8Ilr3BQXkHToKN5o9VGdM3IpQpXEg9hKdUWl/psh0A98RCNhfAe8bsOfgItvIqPOAabMQsmN1SLZtTWLSf7gJjWLCQYc9SI5ubfnWfYKx605b09vqUbdIuLN3yQsQ/OX1XeAcentaxAW0/xaumQ1EYYpc/fyW+qXhf6MoIyvqHx5dBDein0V32Wz6M/6nhN/uM/5H9A/uoBZNn//P9z/j3NAoygefc/gOO6X9O3ewDPPuj90oPZVBjk9uix9+O/j79oMVGCnkJbpb95VUds/xMVmtu8xwYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=c90403d1e1c953107f446918a63b0588"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=c90403d1e1c953107f446918a63b0588"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_c90403d1e1c953107f446918a63b0588</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>0d0403d1e1c953107f446918a63b059a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:03</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_c90403d1e1c953107f446918a63b0588</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:03</sys_created_on>
+        <sys_id>c90403d1e1c953107f446918a63b05a5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 13:55:03</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_c90403d1e1c953107f446918a63b0588"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_c90403d1e1c953107f446918a63b0588"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>b8cdd951e1c913107f446918a63b05a1</sys_id>
+        <latest_snapshot>c90403d1e1c953107f446918a63b0588</latest_snapshot>
+        <compiler_build>glide-australia-02-11-2026__patch3-hotfix1-06-18-2026_06-19-2026_0938.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=b8cdd951e1c913107f446918a63b05a1^sys_idNOT IN1d0403d1e1c953107f446918a63b05f0"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerRecord</binding_strategy>
+        <plan>{"@class":"com.snc.process_flow.engine.serialization.plan_data.ChunkingPlanData","chunk_data":{"table":"sys_flow_trigger_plan","id":"1d0403d1e1c953107f446918a63b05f0","name":"plan","plan_signature":null},"plan_data":"CHUNKING_PLAN"}</plan>
+        <plan_id>b8cdd951e1c913107f446918a63b05a1</plan_id>
+        <snapshot>6021f77de44113107f443cb8b94643f4</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 13:55:04</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>1d0403d1e1c953107f446918a63b05f0</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 06:26:18</sys_updated_on>
+        <trigger display_value="">1d0403d1e1c953107f446918a63b05ee</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=b8cdd951e1c913107f446918a63b05a1"/>
+</record_update>

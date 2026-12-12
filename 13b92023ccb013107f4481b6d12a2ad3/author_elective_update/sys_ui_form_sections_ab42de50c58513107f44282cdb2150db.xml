@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections action="DELETE" form_id="ab42de50c58513107f44282cdb2150db" sys_domain="global" table="x_snc_smartflow_incident" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-05 07:43:57</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>7742de50c58513107f44282cdb2150e0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_snc_smartflow_incident" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">ab42de50c58513107f44282cdb2150db</sys_ui_form>
+            <sys_ui_section caption="Incident Details" display_value="Incident Details" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">36cace90c54513107f44282cdb21506e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-05 07:43:57</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-05 07:43:57</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>7f42de50c58513107f44282cdb2150e1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_snc_smartflow_incident" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">ab42de50c58513107f44282cdb2150db</sys_ui_form>
+            <sys_ui_section caption="Severity &amp; Priority" display_value="Severity &amp; Priority" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">6f42de50c58513107f44282cdb2150d5</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-05 07:43:57</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-05 07:43:57</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>bf42de50c58513107f44282cdb2150e6</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_snc_smartflow_incident" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">ab42de50c58513107f44282cdb2150db</sys_ui_form>
+            <sys_ui_section caption="Reporter Details" display_value="Reporter Details" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">6742de50c58513107f44282cdb2150d7</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-05 07:43:57</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-05 07:43:57</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>33421290c58513107f44282cdb215005</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_snc_smartflow_incident" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">ab42de50c58513107f44282cdb2150db</sys_ui_form>
+            <sys_ui_section caption="Location Details" display_value="Location Details" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">6f42de50c58513107f44282cdb2150d8</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-05 07:43:57</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-05 07:43:57</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>bb421290c58513107f44282cdb21500a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_snc_smartflow_incident" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">ab42de50c58513107f44282cdb2150db</sys_ui_form>
+            <sys_ui_section caption="Incident Tracking" display_value="Incident Tracking" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">6742de50c58513107f44282cdb2150da</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-05 07:43:57</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_snc_smartflow_incident</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-05 07:43:56</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>ab42de50c58513107f44282cdb2150db</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_snc_smartflow_incident</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+            <sys_update_name>sys_ui_form_sections_ab42de50c58513107f44282cdb2150db</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-05 07:43:56</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sys_ui_form_sections_ab42de50c58513107f44282cdb2150db</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update><sys_ui_form_sections form_id="ab42de50c58513107f44282cdb2150db" sys_domain="global" table="x_snc_smartflow_incident" version="3"><sys_ui_form_section action="INSERT_OR_UPDATE"><position>0</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-05 07:43:57</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>7742de50c58513107f44282cdb2150e0</sys_id><sys_mod_count>0</sys_mod_count><sys_overrides/><sys_ui_form display_value="x_snc_smartflow_incident" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">ab42de50c58513107f44282cdb2150db</sys_ui_form><sys_ui_section caption="Incident Details" display_value="Incident Details" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">36cace90c54513107f44282cdb21506e</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-05 07:43:57</sys_updated_on></sys_ui_form_section><sys_ui_form_section action="INSERT_OR_UPDATE"><position>1</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-05 07:43:57</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>7f42de50c58513107f44282cdb2150e1</sys_id><sys_mod_count>0</sys_mod_count><sys_overrides/><sys_ui_form display_value="x_snc_smartflow_incident" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">ab42de50c58513107f44282cdb2150db</sys_ui_form><sys_ui_section caption="Severity &amp; Priority" display_value="Severity &amp; Priority" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">6f42de50c58513107f44282cdb2150d5</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-05 07:43:57</sys_updated_on></sys_ui_form_section><sys_ui_form_section action="INSERT_OR_UPDATE"><position>2</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-05 07:43:57</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>bf42de50c58513107f44282cdb2150e6</sys_id><sys_mod_count>0</sys_mod_count><sys_overrides/><sys_ui_form display_value="x_snc_smartflow_incident" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">ab42de50c58513107f44282cdb2150db</sys_ui_form><sys_ui_section caption="Reporter Details" display_value="Reporter Details" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">6742de50c58513107f44282cdb2150d7</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-05 07:43:57</sys_updated_on></sys_ui_form_section><sys_ui_form_section action="INSERT_OR_UPDATE"><position>3</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-05 07:43:57</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>33421290c58513107f44282cdb215005</sys_id><sys_mod_count>0</sys_mod_count><sys_overrides/><sys_ui_form display_value="x_snc_smartflow_incident" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">ab42de50c58513107f44282cdb2150db</sys_ui_form><sys_ui_section caption="Location Details" display_value="Location Details" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">6f42de50c58513107f44282cdb2150d8</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-05 07:43:57</sys_updated_on></sys_ui_form_section><sys_ui_form_section action="INSERT_OR_UPDATE"><position>4</position><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-05 07:43:57</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>bb421290c58513107f44282cdb21500a</sys_id><sys_mod_count>0</sys_mod_count><sys_overrides/><sys_ui_form display_value="x_snc_smartflow_incident" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">ab42de50c58513107f44282cdb2150db</sys_ui_form><sys_ui_section caption="Incident Tracking" display_value="Incident Tracking" name="x_snc_smartflow_incident" sys_domain="global" view="Default view">6742de50c58513107f44282cdb2150da</sys_ui_section><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-05 07:43:57</sys_updated_on></sys_ui_form_section><sys_ui_form action="INSERT_OR_UPDATE"><name>x_snc_smartflow_incident</name><roles/><sys_class_name>sys_ui_form</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-05 07:43:56</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>ab42de50c58513107f44282cdb2150db</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_snc_smartflow_incident</sys_name><sys_overrides/><sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package><sys_policy/><sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope><sys_update_name>sys_ui_form_sections_ab42de50c58513107f44282cdb2150db</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-05 07:43:56</sys_updated_on><sys_user/><view display_value="Default view" name="NULL">Default view</view><view_name/></sys_ui_form></sys_ui_form_sections></record_update>]]></payload>
+        <payload_hash>-1029898341</payload_hash>
+        <record_name>Incident</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 07:43:57</sys_created_on>
+        <sys_id>3f421290c58513107f44282cdb21500d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a24528e4130000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 07:43:57</sys_updated_on>
+        <type>Form Sections</type>
+        <update_guid>b3421290518513103fe925443ffaf60d</update_guid>
+        <update_guid_history>b3421290518513103fe925443ffaf60d:-1029898341,77421290d3851310c05f48509abb8407:-1666170095,bf4212909885131091d45b08d3660a01:1252753130,ff42de50768513105ff640af25b716e3:-81445278,e742de5082851310aed52e9f6797e5de:-1167005425</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 08:45:14</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_form">sys_ui_form</sys_db_object>
+        <sys_id>49bbd9cb198c4b619f21de79637e5369</sys_id>
+        <sys_metadata>ab42de50c58513107f44282cdb2150db</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_smartflow_incident</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent display_value="">27850294c50513107f44282cdb215069</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sys_ui_form_sections_ab42de50c58513107f44282cdb2150db</sys_update_name>
+        <sys_update_version display_value="sys_ui_form_sections_ab42de50c58513107f44282cdb2150db">3f421290c58513107f44282cdb21500d</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 08:45:14</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

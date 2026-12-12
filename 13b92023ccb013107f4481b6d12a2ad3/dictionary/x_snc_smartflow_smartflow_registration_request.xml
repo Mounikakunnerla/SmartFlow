@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="b33bbe11e18953107f446918a63b0522" label="SmartFlow Registration Request " max_length="40" name="x_snc_smartflow_smartflow_registration_request" type="collection">
+        <element label="Full Name" max_length="40" name="full_name" type="string"/>
+        <element label="Approved By" max_length="32" name="approved_by" reference="sys_user" type="reference"/>
+        <element choice="1" default="requested" label="Approval Status" max_length="255" name="approval_statu0" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Approved" sequence="1" value="approved"/>
+                <element inactive_on_update="false" label="Requested" sequence="0" value="requested"/>
+                <element inactive_on_update="false" label="Rejected" sequence="2" value="rejected"/>
+            </choice>
+        </element>
+        <element label="Registration Date" max_length="40" name="registration_date" type="glide_date_time"/>
+        <element choice="1" label="Department" max_length="40" name="department" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Signal Maintenance" sequence="4"/>
+                <element inactive_on_update="false" label="Signal Maintenance" sequence="3" value="signal_maintenance"/>
+                <element inactive_on_update="false" label="Traffic Control" sequence="1" value="traffic_control"/>
+                <element inactive_on_update="false" label="Traffic Control" sequence="2"/>
+                <element inactive_on_update="false" label="Superior" sequence="5" value="superior"/>
+                <element inactive_on_update="false" label="Road Assistance" sequence="5"/>
+                <element inactive_on_update="false" label="Traffic Police" sequence="0" value="traffic_police"/>
+                <element inactive_on_update="false" label="Traffic Police" sequence="1"/>
+                <element inactive_on_update="false" label="Road Maintenance" sequence="3"/>
+                <element inactive_on_update="false" label="Road Assistance" sequence="4" value="road_assistance"/>
+                <element inactive_on_update="false" label="Road Maintenance" sequence="2" value="road_maintenance"/>
+            </choice>
+        </element>
+        <element label="User ID" max_length="40" name="user_id" type="string"/>
+        <element label="Phone number" max_length="10" name="phone_number" type="integer"/>
+        <element label="Email" max_length="40" name="email" type="string"/>
+        <index name="index">
+            <element name="approved_by"/>
+        </index>
+    </element>
+</database>

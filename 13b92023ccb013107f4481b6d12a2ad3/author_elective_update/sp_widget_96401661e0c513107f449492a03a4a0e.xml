@@ -1,0 +1,1731 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function($scope, $window) {
+
+    var c = this;
+
+    c.reassigning = false;
+
+    // Refresh dashboard
+    c.refresh = function() {
+        c.server.get({
+            action: 'load'
+        }).then(function(response) {
+            c.data = response.data;
+        });
+    };
+
+    // Reassign incident to another department
+    c.reassign = function(item) {
+
+        if (!item || !item.sys_id || !item.newGroup) {
+            return;
+        }
+
+        if (!confirm('Are you sure you want to reassign this incident?')) {
+            return;
+        }
+
+        c.reassigning = true;
+
+        c.server.get({
+            action: 'reassign',
+            incidentId: item.sys_id,
+            groupId: item.newGroup
+        }).then(function(response) {
+
+            c.data = response.data;
+            c.reassigning = false;
+
+        }, function() {
+
+            c.reassigning = false;
+
+        });
+    };
+
+    // Logout
+    c.logout = function() {
+
+        $window.location.href =
+            '/logout.do?sysparm_goto_url=' +
+            encodeURIComponent('/smartflow?id=smartflow_registration');
+
+    };
+
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+/* MAIN */
+.sf-superior-dashboard {
+  min-height:100vh;
+  background:#0b1220;
+  color:#e8eef7;
+  font-family:Arial,sans-serif;
+}
+
+/* HEADER */
+.sf-superior-dashboard .sf-header {
+  background:#101b2d;
+  border-bottom:1px solid #26364b;
+  padding:9px 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.sf-superior-dashboard .sf-brand img {
+  width:160px;
+  height:70px;
+  object-fit:contain;
+}
+
+.sf-superior-dashboard .sf-header-right {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.sf-superior-dashboard .sf-live {
+  color:#35d6b0;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.sf-superior-dashboard .sf-live i {
+  display:inline-block;
+  width:7px;
+  height:7px;
+  background:#35d6b0;
+  border-radius:50%;
+  margin-right:6px;
+}
+
+.sf-superior-dashboard .sf-user-info {
+  display:grid;
+  gap:4px;
+}
+
+.sf-superior-dashboard .sf-user-info strong {
+  font-size:12px;
+}
+
+.sf-superior-dashboard .sf-user-info small {
+  color:#8fa1b8;
+  font-size:10px;
+}
+
+.sf-superior-dashboard .sf-logout,
+.sf-superior-dashboard .sf-refresh {
+  color:#f1c76a;
+  border:1px solid #9b7b3e;
+  padding:9px 14px;
+  border-radius:7px;
+  background:transparent;
+  cursor:pointer;
+}
+
+.sf-superior-dashboard .sf-logout:hover,
+.sf-superior-dashboard .sf-refresh:hover {
+  background:#9b7b3e;
+  color:#fff;
+}
+
+/* MAIN CONTENT */
+.sf-superior-dashboard .sf-main {
+  max-width:1500px;
+  margin:auto;
+  padding:28px 4%;
+}
+
+.sf-superior-dashboard .sf-title-row,
+.sf-superior-dashboard .sf-section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.sf-superior-dashboard .sf-title-row h1 {
+  font-size:25px;
+  margin:0 0 7px;
+  color:#f2f5fa;
+}
+
+.sf-superior-dashboard .sf-title-row p,
+.sf-superior-dashboard .sf-section-heading p {
+  color:#8fa1b8;
+  font-size:12px;
+  margin:0;
+}
+
+/* KPI CARDS */
+.sf-superior-dashboard .sf-stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin:25px 0;
+}
+
+.sf-superior-dashboard .sf-stat {
+  background:#142238;
+  border:1px solid #263950;
+  border-radius:11px;
+  padding:20px;
+}
+
+.sf-superior-dashboard .sf-stat span {
+  display:block;
+  color:#9aabc0;
+  font-size:12px;
+}
+
+.sf-superior-dashboard .sf-stat strong {
+  display:block;
+  font-size:30px;
+  margin-top:10px;
+  color:#f2c66d;
+}
+
+.sf-superior-dashboard .sf-stat.pending strong {
+  color:#ff7777;
+}
+
+.sf-superior-dashboard .sf-stat.active strong {
+  color:#f4c75e;
+}
+
+.sf-superior-dashboard .sf-stat.completed strong {
+  color:#39d6a5;
+}
+
+/* SECTIONS */
+.sf-superior-dashboard .sf-superior-section {
+  background:#111e31;
+  border:1px solid #263950;
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:22px;
+}
+
+.sf-superior-dashboard .sf-section-heading h2 {
+  color:#f2f5fa;
+  font-size:18px;
+  margin:0 0 7px;
+}
+
+.sf-superior-dashboard .sf-count {
+  color:#f1c76a;
+  font-size:12px;
+}
+
+/* DEPARTMENT CARDS */
+.sf-superior-dashboard .sf-department-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+
+.sf-superior-dashboard .sf-department-card {
+  background:#17273c;
+  border:1px solid #2a4059;
+  border-radius:10px;
+  padding:18px;
+  border-left:3px solid #0ca99b;
+}
+
+.sf-superior-dashboard .sf-department-card h3 {
+  color:#cbd8e8;
+  font-size:13px;
+  margin:0 0 12px;
+}
+
+.sf-superior-dashboard .sf-department-card &gt; strong {
+  color:#f1c76a;
+  font-size:27px;
+}
+
+.sf-superior-dashboard .sf-department-details {
+  display:grid;
+  gap:7px;
+  margin-top:13px;
+  color:#91a3b9;
+  font-size:11px;
+}
+
+/* INCIDENT TABLE */
+.sf-superior-dashboard .sf-table-wrapper {
+  width:100%;
+  overflow-x:auto;
+  margin-top:18px;
+}
+
+.sf-superior-dashboard .sf-superior-table {
+  width:100%;
+  min-width:1100px;
+  border-collapse:collapse;
+}
+
+.sf-superior-dashboard .sf-superior-table th {
+  background:#1b2b40;
+  color:#f1c76a;
+  padding:14px 12px;
+  text-align:left;
+  font-size:11px;
+  white-space:nowrap;
+  border-bottom:1px solid #35475e;
+}
+
+.sf-superior-dashboard .sf-superior-table td {
+  padding:14px 12px;
+  color:#b8c7d9;
+  font-size:11px;
+  border-bottom:1px solid #263950;
+  vertical-align:middle;
+}
+
+.sf-superior-dashboard .sf-superior-table tbody tr:hover {
+  background:#17273c;
+}
+
+.sf-superior-dashboard .sf-number {
+  color:#f1c76a !important;
+  font-weight:bold;
+}
+
+/* STATUS */
+.sf-superior-dashboard .sf-status {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  white-space:nowrap;
+  background:#344257;
+}
+
+.sf-superior-dashboard .status-active {
+  background:#574723;
+  color:#ffda82;
+}
+
+.sf-superior-dashboard .status-pending {
+  background:#633333;
+  color:#ff9999;
+}
+
+.sf-superior-dashboard .status-completed {
+  background:#164b3d;
+  color:#6ce3b5;
+}
+
+.sf-superior-dashboard .status-other {
+  background:#344257;
+  color:#dce6f2;
+}
+
+/* REASSIGN */
+.sf-superior-dashboard .sf-reassign {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:210px;
+}
+
+.sf-superior-dashboard .sf-reassign select {
+  width:125px;
+  background:#0c192a;
+  color:#dce6f2;
+  border:1px solid #354b63;
+  border-radius:6px;
+  padding:7px;
+  font-size:10px;
+}
+
+.sf-superior-dashboard .sf-reassign button {
+  background:#087f83;
+  color:#fff;
+  border:0;
+  border-radius:6px;
+  padding:8px 10px;
+  font-size:10px;
+  cursor:pointer;
+}
+
+.sf-superior-dashboard .sf-reassign button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.sf-superior-dashboard .sf-empty {
+  text-align:center;
+  padding:30px !important;
+  color:#91a3b9 !important;
+}
+
+/* MESSAGE */
+.sf-superior-dashboard .sf-message {
+  background:#17273c;
+  color:#f1c76a;
+  border:1px solid #9b7b3e;
+  border-radius:8px;
+  padding:12px 16px;
+  margin-top:18px;
+  font-size:12px;
+}
+
+/* FOOTER */
+.sf-superior-dashboard .sf-footer {
+  text-align:center;
+  padding:20px;
+  color:#657b95;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px) {
+  .sf-superior-dashboard .sf-stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .sf-superior-dashboard .sf-department-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .sf-superior-dashboard .sf-main {
+    padding:18px 12px;
+  }
+
+  .sf-superior-dashboard .sf-department-grid,
+  .sf-superior-dashboard .sf-stats {
+    grid-template-columns:1fr;
+  }
+
+  .sf-superior-dashboard .sf-header {
+    padding:15px;
+  }
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data>{"options": &#13;
+	{&#13;
+		"html": "&lt;i&gt;Hi&lt;/i&gt;",&#13;
+		"title": "HTML"&#13;
+	}&#13;
+}</demo_data>
+        <description/>
+        <docs/>
+        <field_list>title</field_list>
+        <has_preview>false</has_preview>
+        <id>smartflow__supervisor</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>SmartFlow  Supervisor</name>
+        <option_schema>[{"name":"html","default_value":" &lt;b&gt;hello&lt;/b&gt;","section":"Data","label":"HTML","type":"translated_html"}]</option_schema>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+
+    data.userName = gs.getUserDisplayName();
+    data.total = 0;
+    data.pending = 0;
+    data.active = 0;
+    data.completed = 0;
+
+    data.incidents = [];
+    data.departments = [];
+    data.groups = [];
+    data.message = '';
+
+    // Allowed SmartFlow departments
+    var allowedGroups = [
+        'SmartFlow Traffic Police',
+        'SmartFlow Road Maintenance',
+        'SmartFlow Traffic Control',
+        'SmartFlow Signal Maintenance',
+        'SmartFlow Road Assistance'
+    ];
+
+    // Check SmartFlow Supervisor group membership
+    var isSupervisor = false;
+
+    var member = new GlideRecord('sys_user_grmember');
+    member.addQuery('user', gs.getUserID());
+    member.query();
+
+    while (member.next()) {
+
+        var memberGroup = member.group.getRefRecord();
+
+        if (memberGroup.isValidRecord() &&
+            memberGroup.getValue('name') == 'SmartFlow Supervisor') {
+
+            isSupervisor = true;
+            break;
+        }
+    }
+
+    data.isSupervisor = isSupervisor;
+
+    // Restrict dashboard access
+    if (!isSupervisor) {
+        data.message = 'Access denied. Only SmartFlow Supervisor users can access this dashboard.';
+        return;
+    }
+
+    // Get department group records
+    var groupIds = [];
+    var departmentMap = {};
+
+    var groupGR = new GlideRecord('sys_user_group');
+    groupGR.addQuery('name', 'IN', allowedGroups.join(','));
+    groupGR.query();
+
+    while (groupGR.next()) {
+
+        var groupId = groupGR.getUniqueValue();
+        var groupName = groupGR.getValue('name');
+
+        groupIds.push(groupId);
+
+        data.groups.push({
+            sys_id: groupId,
+            name: groupName
+        });
+
+        departmentMap[groupId] = {
+            name: groupName,
+            total: 0,
+            pending: 0,
+            active: 0,
+            completed: 0
+        };
+    }
+
+    // Reassign incident
+    if (input && input.action == 'reassign') {
+
+        var targetGroup = new GlideRecord('sys_user_group');
+        targetGroup.addQuery('sys_id', input.groupId);
+        targetGroup.addQuery('name', 'IN', allowedGroups.join(','));
+        targetGroup.query();
+
+        if (!targetGroup.next()) {
+
+            data.message = 'Invalid department selected.';
+
+        } else {
+
+            var incidentUpdate = new GlideRecordSecure('incident');
+            incidentUpdate.addQuery('sys_id', input.incidentId);
+            incidentUpdate.query();
+
+            if (incidentUpdate.next()) {
+
+                incidentUpdate.setValue(
+                    'assignment_group',
+                    targetGroup.getUniqueValue()
+                );
+
+                var updatedId = incidentUpdate.update();
+
+                if (updatedId) {
+                    data.message = 'Incident successfully reassigned to ' +
+                        targetGroup.getValue('name') + '.';
+                } else {
+                    data.message = 'Unable to update incident. Check update permissions.';
+                }
+
+            } else {
+
+                data.message = 'Incident not found or you do not have permission to update it.';
+
+            }
+        }
+    }
+
+    // Load all department incidents
+    if (groupIds.length > 0) {
+
+        var inc = new GlideRecordSecure('incident');
+
+        inc.addQuery('assignment_group', 'IN', groupIds.join(','));
+        inc.orderByDesc('sys_created_on');
+        inc.setLimit(500);
+        inc.query();
+
+        while (inc.next()) {
+
+            var state = inc.getValue('state');
+            var assignedGroup = inc.getValue('assignment_group');
+
+            var statusClass = 'status-other';
+            var isPending = false;
+            var isActive = false;
+            var isCompleted = false;
+
+            data.total++;
+
+            // Pending
+            if (state == '1' || state == '3') {
+
+                data.pending++;
+                isPending = true;
+                statusClass = 'status-pending';
+
+            }
+
+            // Active
+            else if (state == '2') {
+
+                data.active++;
+                isActive = true;
+                statusClass = 'status-active';
+
+            }
+
+            // Completed
+            else if (state == '6' || state == '7') {
+
+                data.completed++;
+                isCompleted = true;
+                statusClass = 'status-completed';
+
+            }
+
+            // Department-wise statistics
+            if (departmentMap[assignedGroup]) {
+
+                var dept = departmentMap[assignedGroup];
+
+                dept.total++;
+
+                if (isPending) {
+                    dept.pending++;
+                }
+
+                if (isActive) {
+                    dept.active++;
+                }
+
+                if (isCompleted) {
+                    dept.completed++;
+                }
+            }
+
+            data.incidents.push({
+
+                sys_id: inc.getUniqueValue(),
+
+                number: inc.getValue('number'),
+
+                description: inc.getValue('short_description'),
+
+                location: inc.getDisplayValue('location'),
+
+                department: inc.getDisplayValue('assignment_group'),
+
+                priority: inc.getDisplayValue('priority'),
+
+                status: inc.getDisplayValue('state'),
+
+                statusClass: statusClass,
+
+                deadline: inc.getDisplayValue('due_date')
+
+            });
+        }
+    }
+
+    // Convert department map into array
+    for (var id in departmentMap) {
+
+        if (departmentMap.hasOwnProperty(id)) {
+            data.departments.push(departmentMap[id]);
+        }
+    }
+
+    if (groupIds.length === 0) {
+        data.message = 'SmartFlow department groups were not found.';
+    }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:47:31</sys_created_on>
+        <sys_id>96401661e0c513107f449492a03a4a0e</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>SmartFlow  Supervisor</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_widget_96401661e0c513107f449492a03a4a0e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 05:39:41</sys_updated_on>
+        <template><![CDATA[
+<div class="sf-app sf-superior-dashboard">
+
+  <!-- HEADER -->
+  <header class="sf-header">
+    <div class="sf-brand">
+      <img src="/sys_attachment.do?sys_id=254254a4c50d53107f44282cdb215012"
+           alt="SmartFlow Logo">
+    </div>
+
+    <div class="sf-header-right">
+      <span class="sf-live"><i></i> LIVE MONITORING</span>
+
+      <div class="sf-user-info">
+        <strong>{{c.data.userName}}</strong>
+        <small>Superior</small>
+      </div>
+
+      <button class="sf-logout" ng-click="c.logout()">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="sf-main">
+
+    <!-- TITLE -->
+    <div class="sf-title-row">
+      <div>
+        <h1>Superior Operations Dashboard</h1>
+        <p>Monitor and manage traffic incidents across all departments</p>
+      </div>
+
+      <button class="sf-refresh" ng-click="c.refresh()">
+        ↻ Refresh
+      </button>
+    </div>
+
+    <div class="sf-message" ng-if="c.data.message">
+      {{c.data.message}}
+    </div>
+
+    <!-- KPI CARDS -->
+    <section class="sf-stats">
+
+      <div class="sf-stat">
+        <span>Total Incidents</span>
+        <strong>{{c.data.total}}</strong>
+      </div>
+
+      <div class="sf-stat pending">
+        <span>Pending</span>
+        <strong>{{c.data.pending}}</strong>
+      </div>
+
+      <div class="sf-stat active">
+        <span>Active</span>
+        <strong>{{c.data.active}}</strong>
+      </div>
+
+      <div class="sf-stat completed">
+        <span>Completed</span>
+        <strong>{{c.data.completed}}</strong>
+      </div>
+
+    </section>
+
+    <!-- DEPARTMENT OVERVIEW -->
+    <section class="sf-superior-section">
+      <div class="sf-section-heading">
+        <div>
+          <h2>Department Overview</h2>
+          <p>Incident distribution across all departments</p>
+        </div>
+      </div>
+
+      <div class="sf-department-grid">
+
+        <div class="sf-department-card"
+             ng-repeat="dept in c.data.departments">
+          <h3>{{dept.name}}</h3>
+          <strong>{{dept.total}}</strong>
+          <div class="sf-department-details">
+            <span>Pending: {{dept.pending}}</span>
+            <span>Active: {{dept.active}}</span>
+            <span>Completed: {{dept.completed}}</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ALL INCIDENTS -->
+    <section class="sf-superior-section">
+
+      <div class="sf-section-heading">
+        <div>
+          <h2>All Department Incidents</h2>
+          <p>Monitor, review and reassign reported incidents</p>
+        </div>
+
+        <span class="sf-count">
+          {{c.data.incidents.length}} Records
+        </span>
+      </div>
+
+      <div class="sf-table-wrapper">
+
+        <table class="sf-superior-table">
+          <thead>
+            <tr>
+              <th>Incident Number</th>
+              <th>Description</th>
+              <th>Location</th>
+              <th>Department</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Deadline</th>
+              <th>Reassign Department</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr ng-repeat="item in c.data.incidents track by item.sys_id">
+
+              <td class="sf-number">{{item.number}}</td>
+
+              <td>{{item.description}}</td>
+
+              <td>{{item.location}}</td>
+
+              <td>{{item.department}}</td>
+
+              <td>{{item.priority}}</td>
+
+              <td>
+                <span class="sf-status"
+                      ng-class="item.statusClass">
+                  {{item.status}}
+                </span>
+              </td>
+
+              <td>
+                {{item.deadline || 'Not Set'}}
+              </td>
+
+              <td>
+                <div class="sf-reassign">
+                  <select ng-model="item.newGroup"
+                          ng-options="group.sys_id as group.name for group in c.data.groups">
+                    <option value="">Select Team</option>
+                  </select>
+
+                  <button ng-click="c.reassign(item)"
+                          ng-disabled="!item.newGroup || c.reassigning">
+                    Assign
+                  </button>
+                </div>
+              </td>
+
+            </tr>
+
+            <tr ng-if="!c.data.incidents.length">
+              <td colspan="8" class="sf-empty">
+                No incidents available.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="sf-footer">
+      SMARTFLOW · SUPERIOR CONTROL PANEL
+    </footer>
+
+  </main>
+</div>
+]]></template>
+    </sp_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_widget_96401661e0c513107f449492a03a4a0e</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[
+api.controller = function($scope, $window) {
+
+    var c = this;
+
+    c.reassigning = false;
+
+    // Refresh dashboard
+    c.refresh = function() {
+        c.server.get({
+            action: 'load'
+        }).then(function(response) {
+            c.data = response.data;
+        });
+    };
+
+    // Reassign incident to another department
+    c.reassign = function(item) {
+
+        if (!item || !item.sys_id || !item.newGroup) {
+            return;
+        }
+
+        if (!confirm('Are you sure you want to reassign this incident?')) {
+            return;
+        }
+
+        c.reassigning = true;
+
+        c.server.get({
+            action: 'reassign',
+            incidentId: item.sys_id,
+            groupId: item.newGroup
+        }).then(function(response) {
+
+            c.data = response.data;
+            c.reassigning = false;
+
+        }, function() {
+
+            c.reassigning = false;
+
+        });
+    };
+
+    // Logout
+    c.logout = function() {
+
+        $window.location.href =
+            '/logout.do?sysparm_goto_url=' +
+            encodeURIComponent('/smartflow?id=smartflow_registration');
+
+    };
+
+};
+]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;
+/* MAIN */
+.sf-superior-dashboard {
+  min-height:100vh;
+  background:#0b1220;
+  color:#e8eef7;
+  font-family:Arial,sans-serif;
+}
+
+/* HEADER */
+.sf-superior-dashboard .sf-header {
+  background:#101b2d;
+  border-bottom:1px solid #26364b;
+  padding:9px 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.sf-superior-dashboard .sf-brand img {
+  width:160px;
+  height:70px;
+  object-fit:contain;
+}
+
+.sf-superior-dashboard .sf-header-right {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.sf-superior-dashboard .sf-live {
+  color:#35d6b0;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.sf-superior-dashboard .sf-live i {
+  display:inline-block;
+  width:7px;
+  height:7px;
+  background:#35d6b0;
+  border-radius:50%;
+  margin-right:6px;
+}
+
+.sf-superior-dashboard .sf-user-info {
+  display:grid;
+  gap:4px;
+}
+
+.sf-superior-dashboard .sf-user-info strong {
+  font-size:12px;
+}
+
+.sf-superior-dashboard .sf-user-info small {
+  color:#8fa1b8;
+  font-size:10px;
+}
+
+.sf-superior-dashboard .sf-logout,
+.sf-superior-dashboard .sf-refresh {
+  color:#f1c76a;
+  border:1px solid #9b7b3e;
+  padding:9px 14px;
+  border-radius:7px;
+  background:transparent;
+  cursor:pointer;
+}
+
+.sf-superior-dashboard .sf-logout:hover,
+.sf-superior-dashboard .sf-refresh:hover {
+  background:#9b7b3e;
+  color:#fff;
+}
+
+/* MAIN CONTENT */
+.sf-superior-dashboard .sf-main {
+  max-width:1500px;
+  margin:auto;
+  padding:28px 4%;
+}
+
+.sf-superior-dashboard .sf-title-row,
+.sf-superior-dashboard .sf-section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.sf-superior-dashboard .sf-title-row h1 {
+  font-size:25px;
+  margin:0 0 7px;
+  color:#f2f5fa;
+}
+
+.sf-superior-dashboard .sf-title-row p,
+.sf-superior-dashboard .sf-section-heading p {
+  color:#8fa1b8;
+  font-size:12px;
+  margin:0;
+}
+
+/* KPI CARDS */
+.sf-superior-dashboard .sf-stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin:25px 0;
+}
+
+.sf-superior-dashboard .sf-stat {
+  background:#142238;
+  border:1px solid #263950;
+  border-radius:11px;
+  padding:20px;
+}
+
+.sf-superior-dashboard .sf-stat span {
+  display:block;
+  color:#9aabc0;
+  font-size:12px;
+}
+
+.sf-superior-dashboard .sf-stat strong {
+  display:block;
+  font-size:30px;
+  margin-top:10px;
+  color:#f2c66d;
+}
+
+.sf-superior-dashboard .sf-stat.pending strong {
+  color:#ff7777;
+}
+
+.sf-superior-dashboard .sf-stat.active strong {
+  color:#f4c75e;
+}
+
+.sf-superior-dashboard .sf-stat.completed strong {
+  color:#39d6a5;
+}
+
+/* SECTIONS */
+.sf-superior-dashboard .sf-superior-section {
+  background:#111e31;
+  border:1px solid #263950;
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:22px;
+}
+
+.sf-superior-dashboard .sf-section-heading h2 {
+  color:#f2f5fa;
+  font-size:18px;
+  margin:0 0 7px;
+}
+
+.sf-superior-dashboard .sf-count {
+  color:#f1c76a;
+  font-size:12px;
+}
+
+/* DEPARTMENT CARDS */
+.sf-superior-dashboard .sf-department-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+
+.sf-superior-dashboard .sf-department-card {
+  background:#17273c;
+  border:1px solid #2a4059;
+  border-radius:10px;
+  padding:18px;
+  border-left:3px solid #0ca99b;
+}
+
+.sf-superior-dashboard .sf-department-card h3 {
+  color:#cbd8e8;
+  font-size:13px;
+  margin:0 0 12px;
+}
+
+.sf-superior-dashboard .sf-department-card &amp;gt; strong {
+  color:#f1c76a;
+  font-size:27px;
+}
+
+.sf-superior-dashboard .sf-department-details {
+  display:grid;
+  gap:7px;
+  margin-top:13px;
+  color:#91a3b9;
+  font-size:11px;
+}
+
+/* INCIDENT TABLE */
+.sf-superior-dashboard .sf-table-wrapper {
+  width:100%;
+  overflow-x:auto;
+  margin-top:18px;
+}
+
+.sf-superior-dashboard .sf-superior-table {
+  width:100%;
+  min-width:1100px;
+  border-collapse:collapse;
+}
+
+.sf-superior-dashboard .sf-superior-table th {
+  background:#1b2b40;
+  color:#f1c76a;
+  padding:14px 12px;
+  text-align:left;
+  font-size:11px;
+  white-space:nowrap;
+  border-bottom:1px solid #35475e;
+}
+
+.sf-superior-dashboard .sf-superior-table td {
+  padding:14px 12px;
+  color:#b8c7d9;
+  font-size:11px;
+  border-bottom:1px solid #263950;
+  vertical-align:middle;
+}
+
+.sf-superior-dashboard .sf-superior-table tbody tr:hover {
+  background:#17273c;
+}
+
+.sf-superior-dashboard .sf-number {
+  color:#f1c76a !important;
+  font-weight:bold;
+}
+
+/* STATUS */
+.sf-superior-dashboard .sf-status {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  white-space:nowrap;
+  background:#344257;
+}
+
+.sf-superior-dashboard .status-active {
+  background:#574723;
+  color:#ffda82;
+}
+
+.sf-superior-dashboard .status-pending {
+  background:#633333;
+  color:#ff9999;
+}
+
+.sf-superior-dashboard .status-completed {
+  background:#164b3d;
+  color:#6ce3b5;
+}
+
+.sf-superior-dashboard .status-other {
+  background:#344257;
+  color:#dce6f2;
+}
+
+/* REASSIGN */
+.sf-superior-dashboard .sf-reassign {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:210px;
+}
+
+.sf-superior-dashboard .sf-reassign select {
+  width:125px;
+  background:#0c192a;
+  color:#dce6f2;
+  border:1px solid #354b63;
+  border-radius:6px;
+  padding:7px;
+  font-size:10px;
+}
+
+.sf-superior-dashboard .sf-reassign button {
+  background:#087f83;
+  color:#fff;
+  border:0;
+  border-radius:6px;
+  padding:8px 10px;
+  font-size:10px;
+  cursor:pointer;
+}
+
+.sf-superior-dashboard .sf-reassign button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.sf-superior-dashboard .sf-empty {
+  text-align:center;
+  padding:30px !important;
+  color:#91a3b9 !important;
+}
+
+/* MESSAGE */
+.sf-superior-dashboard .sf-message {
+  background:#17273c;
+  color:#f1c76a;
+  border:1px solid #9b7b3e;
+  border-radius:8px;
+  padding:12px 16px;
+  margin-top:18px;
+  font-size:12px;
+}
+
+/* FOOTER */
+.sf-superior-dashboard .sf-footer {
+  text-align:center;
+  padding:20px;
+  color:#657b95;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px) {
+  .sf-superior-dashboard .sf-stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .sf-superior-dashboard .sf-department-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .sf-superior-dashboard .sf-main {
+    padding:18px 12px;
+  }
+
+  .sf-superior-dashboard .sf-department-grid,
+  .sf-superior-dashboard .sf-stats {
+    grid-template-columns:1fr;
+  }
+
+  .sf-superior-dashboard .sf-header {
+    padding:15px;
+  }
+}
+&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data&gt;{"options": &amp;#13;
+	{&amp;#13;
+		"html": "&amp;lt;i&amp;gt;Hi&amp;lt;/i&amp;gt;",&amp;#13;
+		"title": "HTML"&amp;#13;
+	}&amp;#13;
+}&lt;/demo_data&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list&gt;title&lt;/field_list&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;smartflow__supervisor&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {  }]]&gt;&lt;/link&gt;&lt;name&gt;SmartFlow  Supervisor&lt;/name&gt;&lt;option_schema&gt;[{"name":"html","default_value":" &amp;lt;b&amp;gt;hello&amp;lt;/b&amp;gt;","section":"Data","label":"HTML","type":"translated_html"}]&lt;/option_schema&gt;&lt;public&gt;true&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[
+(function() {
+
+    data.userName = gs.getUserDisplayName();
+    data.total = 0;
+    data.pending = 0;
+    data.active = 0;
+    data.completed = 0;
+
+    data.incidents = [];
+    data.departments = [];
+    data.groups = [];
+    data.message = '';
+
+    // Allowed SmartFlow departments
+    var allowedGroups = [
+        'SmartFlow Traffic Police',
+        'SmartFlow Road Maintenance',
+        'SmartFlow Traffic Control',
+        'SmartFlow Signal Maintenance',
+        'SmartFlow Road Assistance'
+    ];
+
+    // Check SmartFlow Supervisor group membership
+    var isSupervisor = false;
+
+    var member = new GlideRecord('sys_user_grmember');
+    member.addQuery('user', gs.getUserID());
+    member.query();
+
+    while (member.next()) {
+
+        var memberGroup = member.group.getRefRecord();
+
+        if (memberGroup.isValidRecord() &amp;&amp;
+            memberGroup.getValue('name') == 'SmartFlow Supervisor') {
+
+            isSupervisor = true;
+            break;
+        }
+    }
+
+    data.isSupervisor = isSupervisor;
+
+    // Restrict dashboard access
+    if (!isSupervisor) {
+        data.message = 'Access denied. Only SmartFlow Supervisor users can access this dashboard.';
+        return;
+    }
+
+    // Get department group records
+    var groupIds = [];
+    var departmentMap = {};
+
+    var groupGR = new GlideRecord('sys_user_group');
+    groupGR.addQuery('name', 'IN', allowedGroups.join(','));
+    groupGR.query();
+
+    while (groupGR.next()) {
+
+        var groupId = groupGR.getUniqueValue();
+        var groupName = groupGR.getValue('name');
+
+        groupIds.push(groupId);
+
+        data.groups.push({
+            sys_id: groupId,
+            name: groupName
+        });
+
+        departmentMap[groupId] = {
+            name: groupName,
+            total: 0,
+            pending: 0,
+            active: 0,
+            completed: 0
+        };
+    }
+
+    // Reassign incident
+    if (input &amp;&amp; input.action == 'reassign') {
+
+        var targetGroup = new GlideRecord('sys_user_group');
+        targetGroup.addQuery('sys_id', input.groupId);
+        targetGroup.addQuery('name', 'IN', allowedGroups.join(','));
+        targetGroup.query();
+
+        if (!targetGroup.next()) {
+
+            data.message = 'Invalid department selected.';
+
+        } else {
+
+            var incidentUpdate = new GlideRecordSecure('incident');
+            incidentUpdate.addQuery('sys_id', input.incidentId);
+            incidentUpdate.query();
+
+            if (incidentUpdate.next()) {
+
+                incidentUpdate.setValue(
+                    'assignment_group',
+                    targetGroup.getUniqueValue()
+                );
+
+                var updatedId = incidentUpdate.update();
+
+                if (updatedId) {
+                    data.message = 'Incident successfully reassigned to ' +
+                        targetGroup.getValue('name') + '.';
+                } else {
+                    data.message = 'Unable to update incident. Check update permissions.';
+                }
+
+            } else {
+
+                data.message = 'Incident not found or you do not have permission to update it.';
+
+            }
+        }
+    }
+
+    // Load all department incidents
+    if (groupIds.length &gt; 0) {
+
+        var inc = new GlideRecordSecure('incident');
+
+        inc.addQuery('assignment_group', 'IN', groupIds.join(','));
+        inc.orderByDesc('sys_created_on');
+        inc.setLimit(500);
+        inc.query();
+
+        while (inc.next()) {
+
+            var state = inc.getValue('state');
+            var assignedGroup = inc.getValue('assignment_group');
+
+            var statusClass = 'status-other';
+            var isPending = false;
+            var isActive = false;
+            var isCompleted = false;
+
+            data.total++;
+
+            // Pending
+            if (state == '1' || state == '3') {
+
+                data.pending++;
+                isPending = true;
+                statusClass = 'status-pending';
+
+            }
+
+            // Active
+            else if (state == '2') {
+
+                data.active++;
+                isActive = true;
+                statusClass = 'status-active';
+
+            }
+
+            // Completed
+            else if (state == '6' || state == '7') {
+
+                data.completed++;
+                isCompleted = true;
+                statusClass = 'status-completed';
+
+            }
+
+            // Department-wise statistics
+            if (departmentMap[assignedGroup]) {
+
+                var dept = departmentMap[assignedGroup];
+
+                dept.total++;
+
+                if (isPending) {
+                    dept.pending++;
+                }
+
+                if (isActive) {
+                    dept.active++;
+                }
+
+                if (isCompleted) {
+                    dept.completed++;
+                }
+            }
+
+            data.incidents.push({
+
+                sys_id: inc.getUniqueValue(),
+
+                number: inc.getValue('number'),
+
+                description: inc.getValue('short_description'),
+
+                location: inc.getDisplayValue('location'),
+
+                department: inc.getDisplayValue('assignment_group'),
+
+                priority: inc.getDisplayValue('priority'),
+
+                status: inc.getDisplayValue('state'),
+
+                statusClass: statusClass,
+
+                deadline: inc.getDisplayValue('due_date')
+
+            });
+        }
+    }
+
+    // Convert department map into array
+    for (var id in departmentMap) {
+
+        if (departmentMap.hasOwnProperty(id)) {
+            data.departments.push(departmentMap[id]);
+        }
+    }
+
+    if (groupIds.length === 0) {
+        data.message = 'SmartFlow department groups were not found.';
+    }
+
+})();
+]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-09 04:47:31&lt;/sys_created_on&gt;&lt;sys_id&gt;96401661e0c513107f449492a03a4a0e&lt;/sys_id&gt;&lt;sys_mod_count&gt;2&lt;/sys_mod_count&gt;&lt;sys_name&gt;SmartFlow  Supervisor&lt;/sys_name&gt;&lt;sys_package display_value="SmartFlow" source="x_snc_smartflow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_96401661e0c513107f449492a03a4a0e&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-09 05:39:41&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[
+&lt;div class="sf-app sf-superior-dashboard"&gt;
+
+  &lt;!-- HEADER --&gt;
+  &lt;header class="sf-header"&gt;
+    &lt;div class="sf-brand"&gt;
+      &lt;img src="/sys_attachment.do?sys_id=254254a4c50d53107f44282cdb215012"
+           alt="SmartFlow Logo"&gt;
+    &lt;/div&gt;
+
+    &lt;div class="sf-header-right"&gt;
+      &lt;span class="sf-live"&gt;&lt;i&gt;&lt;/i&gt; LIVE MONITORING&lt;/span&gt;
+
+      &lt;div class="sf-user-info"&gt;
+        &lt;strong&gt;{{c.data.userName}}&lt;/strong&gt;
+        &lt;small&gt;Superior&lt;/small&gt;
+      &lt;/div&gt;
+
+      &lt;button class="sf-logout" ng-click="c.logout()"&gt;
+        Logout
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main class="sf-main"&gt;
+
+    &lt;!-- TITLE --&gt;
+    &lt;div class="sf-title-row"&gt;
+      &lt;div&gt;
+        &lt;h1&gt;Superior Operations Dashboard&lt;/h1&gt;
+        &lt;p&gt;Monitor and manage traffic incidents across all departments&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;button class="sf-refresh" ng-click="c.refresh()"&gt;
+        ↻ Refresh
+      &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class="sf-message" ng-if="c.data.message"&gt;
+      {{c.data.message}}
+    &lt;/div&gt;
+
+    &lt;!-- KPI CARDS --&gt;
+    &lt;section class="sf-stats"&gt;
+
+      &lt;div class="sf-stat"&gt;
+        &lt;span&gt;Total Incidents&lt;/span&gt;
+        &lt;strong&gt;{{c.data.total}}&lt;/strong&gt;
+      &lt;/div&gt;
+
+      &lt;div class="sf-stat pending"&gt;
+        &lt;span&gt;Pending&lt;/span&gt;
+        &lt;strong&gt;{{c.data.pending}}&lt;/strong&gt;
+      &lt;/div&gt;
+
+      &lt;div class="sf-stat active"&gt;
+        &lt;span&gt;Active&lt;/span&gt;
+        &lt;strong&gt;{{c.data.active}}&lt;/strong&gt;
+      &lt;/div&gt;
+
+      &lt;div class="sf-stat completed"&gt;
+        &lt;span&gt;Completed&lt;/span&gt;
+        &lt;strong&gt;{{c.data.completed}}&lt;/strong&gt;
+      &lt;/div&gt;
+
+    &lt;/section&gt;
+
+    &lt;!-- DEPARTMENT OVERVIEW --&gt;
+    &lt;section class="sf-superior-section"&gt;
+      &lt;div class="sf-section-heading"&gt;
+        &lt;div&gt;
+          &lt;h2&gt;Department Overview&lt;/h2&gt;
+          &lt;p&gt;Incident distribution across all departments&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class="sf-department-grid"&gt;
+
+        &lt;div class="sf-department-card"
+             ng-repeat="dept in c.data.departments"&gt;
+          &lt;h3&gt;{{dept.name}}&lt;/h3&gt;
+          &lt;strong&gt;{{dept.total}}&lt;/strong&gt;
+          &lt;div class="sf-department-details"&gt;
+            &lt;span&gt;Pending: {{dept.pending}}&lt;/span&gt;
+            &lt;span&gt;Active: {{dept.active}}&lt;/span&gt;
+            &lt;span&gt;Completed: {{dept.completed}}&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ALL INCIDENTS --&gt;
+    &lt;section class="sf-superior-section"&gt;
+
+      &lt;div class="sf-section-heading"&gt;
+        &lt;div&gt;
+          &lt;h2&gt;All Department Incidents&lt;/h2&gt;
+          &lt;p&gt;Monitor, review and reassign reported incidents&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;span class="sf-count"&gt;
+          {{c.data.incidents.length}} Records
+        &lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class="sf-table-wrapper"&gt;
+
+        &lt;table class="sf-superior-table"&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Incident Number&lt;/th&gt;
+              &lt;th&gt;Description&lt;/th&gt;
+              &lt;th&gt;Location&lt;/th&gt;
+              &lt;th&gt;Department&lt;/th&gt;
+              &lt;th&gt;Priority&lt;/th&gt;
+              &lt;th&gt;Status&lt;/th&gt;
+              &lt;th&gt;Deadline&lt;/th&gt;
+              &lt;th&gt;Reassign Department&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+
+          &lt;tbody&gt;
+
+            &lt;tr ng-repeat="item in c.data.incidents track by item.sys_id"&gt;
+
+              &lt;td class="sf-number"&gt;{{item.number}}&lt;/td&gt;
+
+              &lt;td&gt;{{item.description}}&lt;/td&gt;
+
+              &lt;td&gt;{{item.location}}&lt;/td&gt;
+
+              &lt;td&gt;{{item.department}}&lt;/td&gt;
+
+              &lt;td&gt;{{item.priority}}&lt;/td&gt;
+
+              &lt;td&gt;
+                &lt;span class="sf-status"
+                      ng-class="item.statusClass"&gt;
+                  {{item.status}}
+                &lt;/span&gt;
+              &lt;/td&gt;
+
+              &lt;td&gt;
+                {{item.deadline || 'Not Set'}}
+              &lt;/td&gt;
+
+              &lt;td&gt;
+                &lt;div class="sf-reassign"&gt;
+                  &lt;select ng-model="item.newGroup"
+                          ng-options="group.sys_id as group.name for group in c.data.groups"&gt;
+                    &lt;option value=""&gt;Select Team&lt;/option&gt;
+                  &lt;/select&gt;
+
+                  &lt;button ng-click="c.reassign(item)"
+                          ng-disabled="!item.newGroup || c.reassigning"&gt;
+                    Assign
+                  &lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/td&gt;
+
+            &lt;/tr&gt;
+
+            &lt;tr ng-if="!c.data.incidents.length"&gt;
+              &lt;td colspan="8" class="sf-empty"&gt;
+                No incidents available.
+              &lt;/td&gt;
+            &lt;/tr&gt;
+
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- FOOTER --&gt;
+    &lt;footer class="sf-footer"&gt;
+      SMARTFLOW · SUPERIOR CONTROL PANEL
+    &lt;/footer&gt;
+
+  &lt;/main&gt;
+&lt;/div&gt;
+]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1897163619</payload_hash>
+        <record_name>SmartFlow  Supervisor</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 05:39:41</sys_created_on>
+        <sys_id>623c1269e00913107f449492a03a4a05</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a259508f0a0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 05:39:41</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>a23c12692e091310c64046953bf47b04</update_guid>
+        <update_guid_history>a23c12692e091310c64046953bf47b04:1897163619,484b92e5150913105328fb927fdcd1b8:-2088831824,5240166114c5131047f6c96ace00a010:-1130320029</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="SmartFlow  Supervisor">95f7f89ea14913107f44cc4b1bdd166f</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:17:03</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>99037db2d1634df6af7f884e070451e4</sys_id>
+        <sys_metadata>96401661e0c513107f449492a03a4a0e</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SmartFlow  Supervisor</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_widget_96401661e0c513107f449492a03a4a0e</sys_update_name>
+        <sys_update_version display_value="sp_widget_96401661e0c513107f449492a03a4a0e">623c1269e00913107f449492a03a4a05</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:17:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

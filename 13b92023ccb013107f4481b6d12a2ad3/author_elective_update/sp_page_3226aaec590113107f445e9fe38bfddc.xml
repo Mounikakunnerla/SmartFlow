@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page">
+    <sp_page action="DELETE">
+        <category>custom</category>
+        <css/>
+        <draft>false</draft>
+        <dynamic_title_structure/>
+        <human_readable_url_structure/>
+        <id>smartflow_incident</id>
+        <internal>false</internal>
+        <omit_watcher>false</omit_watcher>
+        <public>false</public>
+        <roles/>
+        <seo_script/>
+        <short_description/>
+        <sys_class_name>sp_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 03:49:11</sys_created_on>
+        <sys_id>3226aaec590113107f445e9fe38bfddc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>smartflow_incident</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_page_3226aaec590113107f445e9fe38bfddc</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 03:49:11</sys_updated_on>
+        <title>SmartFlow Incident</title>
+        <use_seo_script>false</use_seo_script>
+    </sp_page>
+    <sys_translated_text action="DELETE" query="documentkey=3226aaec590113107f445e9fe38bfddc"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_page_3226aaec590113107f445e9fe38bfddc</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page"><sp_page action="INSERT_OR_UPDATE"><category>custom</category><css/><draft>false</draft><dynamic_title_structure/><human_readable_url_structure/><id>smartflow_incident</id><internal>false</internal><omit_watcher>false</omit_watcher><public>false</public><roles/><seo_script/><short_description/><sys_class_name>sp_page</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-06 03:49:11</sys_created_on><sys_id>3226aaec590113107f445e9fe38bfddc</sys_id><sys_mod_count>0</sys_mod_count><sys_name>smartflow_incident</sys_name><sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package><sys_policy/><sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope><sys_update_name>sp_page_3226aaec590113107f445e9fe38bfddc</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-06 03:49:11</sys_updated_on><title>SmartFlow Incident</title><use_seo_script>false</use_seo_script></sp_page><sys_translated_text action="delete_multiple" query="documentkey=3226aaec590113107f445e9fe38bfddc"/></record_update>]]></payload>
+        <payload_hash>-147493706</payload_hash>
+        <record_name>smartflow_incident</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 03:49:11</sys_created_on>
+        <sys_id>ba26aaec590113107f445e9fe38bfddf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2497851090000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 03:49:11</sys_updated_on>
+        <type>Page</type>
+        <update_guid>7e26aaec2501131023ffc84c46fc53de</update_guid>
+        <update_guid_history>7e26aaec2501131023ffc84c46fc53de:-147493706</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="smartflow_incident">262d7e6c59c113107f445e9fe38bfd0e</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-06 05:29:40</sys_created_on>
+        <sys_db_object display_value="" name="sp_page">sp_page</sys_db_object>
+        <sys_id>0426de5cb93243418c545f30fedcd231</sys_id>
+        <sys_metadata>3226aaec590113107f445e9fe38bfddc</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>smartflow_incident</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_page_3226aaec590113107f445e9fe38bfddc</sys_update_name>
+        <sys_update_version display_value="sp_page_3226aaec590113107f445e9fe38bfddc">ba26aaec590113107f445e9fe38bfddf</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-06 05:29:40</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

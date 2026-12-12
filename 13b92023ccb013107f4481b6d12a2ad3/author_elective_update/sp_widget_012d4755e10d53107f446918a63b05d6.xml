@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[
+api.controller = function() {
+  var c = this;
+
+  c.decide = function(id, action) {
+    if (!confirm("Are you sure you want to " + action + " this request?")) {
+      return;
+    }
+
+    c.data.action = action;
+    c.data.request_id = id;
+
+    c.server.update().then(function(response) {
+      c.data.requests = response.data.requests;
+      c.data.message = response.data.message;
+      c.data.error = response.data.error;
+      c.data.action = "";
+      c.data.request_id = "";
+    });
+  };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.sf-approval {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.sf-approval h2 {
+  color: #102a43;
+  font-weight: 700;
+}
+
+.sf-request {
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 18px 0;
+  background: #f8fafc;
+}
+
+.sf-request h4 {
+  color: #102a43;
+  font-weight: 700;
+}
+
+.sf-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data>{"options": &#13;
+	{&#13;
+		"html": "&lt;i&gt;Hi&lt;/i&gt;",&#13;
+		"title": "HTML"&#13;
+	}&#13;
+}</demo_data>
+        <description/>
+        <docs/>
+        <field_list>title</field_list>
+        <has_preview>false</has_preview>
+        <id>smartflow_approval</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>SmartFlow Approval</name>
+        <option_schema>[{"name":"html","default_value":" &lt;b&gt;hello&lt;/b&gt;","section":"Data","label":"HTML","type":"translated_html"}]</option_schema>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[
+(function() {
+
+  data.requests = [];
+  data.message = "";
+  data.error = "";
+
+  // Temporary testing restriction: admin only
+  if (!gs.hasRole("admin")) {
+    data.error = "You are not authorized to access approvals.";
+    return;
+  }
+
+  // Process approval or rejection
+  if (input && input.action && input.request_id) {
+
+    var request = new GlideRecord(
+      "x_snc_smartflow_smartflow_registration_request"
+    );
+
+    if (request.get(input.request_id)) {
+
+      if (request.getValue("approval_status") != "pending") {
+        data.message = "This request has already been processed.";
+
+      } else if (input.action == "approve") {
+
+        request.setValue("approval_status", "approved");
+        request.setValue("approved_by", gs.getUserID());
+        request.update();
+
+        data.message = "Registration request approved successfully.";
+
+      } else if (input.action == "reject") {
+
+        request.setValue("approval_status", "rejected");
+        request.setValue("approved_by", gs.getUserID());
+        request.update();
+
+        data.message = "Registration request rejected.";
+      }
+
+    } else {
+      data.message = "Registration request not found.";
+    }
+  }
+
+  // Load pending requests
+  var gr = new GlideRecord(
+    "x_snc_smartflow_smartflow_registration_request"
+  );
+
+  gr.addQuery("approval_status", "pending");
+  gr.orderByDesc("sys_created_on");
+  gr.query();
+
+  while (gr.next()) {
+    data.requests.push({
+      sys_id: gr.getUniqueValue(),
+      full_name: gr.getValue("full_name"),
+      email: gr.getValue("email"),
+      phone_number: gr.getValue("phone_number"),
+      department: gr.getDisplayValue("department"),
+      user_id: gr.getValue("user_id")
+    });
+  }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:34:55</sys_created_on>
+        <sys_id>012d4755e10d53107f446918a63b05d6</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>SmartFlow Approval</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_widget_012d4755e10d53107f446918a63b05d6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:36:51</sys_updated_on>
+        <template><![CDATA[
+<div class="sf-approval">
+  <h2>SmartFlow Registration Approvals</h2>
+  <p>Review department registration requests.</p>
+
+  <div class="alert alert-danger" ng-if="c.data.error">
+    {{c.data.error}}
+  </div>
+
+  <div class="alert alert-info" ng-if="c.data.message">
+    {{c.data.message}}
+  </div>
+
+  <div ng-if="!c.data.error">
+    <div class="sf-request" ng-repeat="item in c.data.requests">
+      <h4>{{item.full_name}}</h4>
+      <p><b>Email:</b> {{item.email}}</p>
+      <p><b>Phone:</b> {{item.phone_number}}</p>
+      <p><b>Department:</b> {{item.department}}</p>
+      <p><b>User ID:</b> {{item.user_id}}</p>
+      <span class="label label-warning">Pending</span>
+
+      <div class="sf-actions">
+        <button class="btn btn-success"
+                ng-click="c.decide(item.sys_id, 'approve')">
+          Approve
+        </button>
+
+        <button class="btn btn-danger"
+                ng-click="c.decide(item.sys_id, 'reject')">
+          Reject
+        </button>
+      </div>
+    </div>
+
+    <p ng-if="c.data.requests.length === 0">
+      No pending registration requests.
+    </p>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_widget_012d4755e10d53107f446918a63b05d6</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[
+api.controller = function() {
+  var c = this;
+
+  c.decide = function(id, action) {
+    if (!confirm("Are you sure you want to " + action + " this request?")) {
+      return;
+    }
+
+    c.data.action = action;
+    c.data.request_id = id;
+
+    c.server.update().then(function(response) {
+      c.data.requests = response.data.requests;
+      c.data.message = response.data.message;
+      c.data.error = response.data.error;
+      c.data.action = "";
+      c.data.request_id = "";
+    });
+  };
+};
+]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;
+.sf-approval {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.sf-approval h2 {
+  color: #102a43;
+  font-weight: 700;
+}
+
+.sf-request {
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 18px 0;
+  background: #f8fafc;
+}
+
+.sf-request h4 {
+  color: #102a43;
+  font-weight: 700;
+}
+
+.sf-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data&gt;{"options": &amp;#13;
+	{&amp;#13;
+		"html": "&amp;lt;i&amp;gt;Hi&amp;lt;/i&amp;gt;",&amp;#13;
+		"title": "HTML"&amp;#13;
+	}&amp;#13;
+}&lt;/demo_data&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list&gt;title&lt;/field_list&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;smartflow_approval&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {  }]]&gt;&lt;/link&gt;&lt;name&gt;SmartFlow Approval&lt;/name&gt;&lt;option_schema&gt;[{"name":"html","default_value":" &amp;lt;b&amp;gt;hello&amp;lt;/b&amp;gt;","section":"Data","label":"HTML","type":"translated_html"}]&lt;/option_schema&gt;&lt;public&gt;true&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[
+(function() {
+
+  data.requests = [];
+  data.message = "";
+  data.error = "";
+
+  // Temporary testing restriction: admin only
+  if (!gs.hasRole("admin")) {
+    data.error = "You are not authorized to access approvals.";
+    return;
+  }
+
+  // Process approval or rejection
+  if (input &amp;&amp; input.action &amp;&amp; input.request_id) {
+
+    var request = new GlideRecord(
+      "x_snc_smartflow_smartflow_registration_request"
+    );
+
+    if (request.get(input.request_id)) {
+
+      if (request.getValue("approval_status") != "pending") {
+        data.message = "This request has already been processed.";
+
+      } else if (input.action == "approve") {
+
+        request.setValue("approval_status", "approved");
+        request.setValue("approved_by", gs.getUserID());
+        request.update();
+
+        data.message = "Registration request approved successfully.";
+
+      } else if (input.action == "reject") {
+
+        request.setValue("approval_status", "rejected");
+        request.setValue("approved_by", gs.getUserID());
+        request.update();
+
+        data.message = "Registration request rejected.";
+      }
+
+    } else {
+      data.message = "Registration request not found.";
+    }
+  }
+
+  // Load pending requests
+  var gr = new GlideRecord(
+    "x_snc_smartflow_smartflow_registration_request"
+  );
+
+  gr.addQuery("approval_status", "pending");
+  gr.orderByDesc("sys_created_on");
+  gr.query();
+
+  while (gr.next()) {
+    data.requests.push({
+      sys_id: gr.getUniqueValue(),
+      full_name: gr.getValue("full_name"),
+      email: gr.getValue("email"),
+      phone_number: gr.getValue("phone_number"),
+      department: gr.getDisplayValue("department"),
+      user_id: gr.getValue("user_id")
+    });
+  }
+
+})();
+]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-08 14:34:55&lt;/sys_created_on&gt;&lt;sys_id&gt;012d4755e10d53107f446918a63b05d6&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;SmartFlow Approval&lt;/sys_name&gt;&lt;sys_package display_value="SmartFlow" source="x_snc_smartflow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_012d4755e10d53107f446918a63b05d6&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-08 14:36:51&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[
+&lt;div class="sf-approval"&gt;
+  &lt;h2&gt;SmartFlow Registration Approvals&lt;/h2&gt;
+  &lt;p&gt;Review department registration requests.&lt;/p&gt;
+
+  &lt;div class="alert alert-danger" ng-if="c.data.error"&gt;
+    {{c.data.error}}
+  &lt;/div&gt;
+
+  &lt;div class="alert alert-info" ng-if="c.data.message"&gt;
+    {{c.data.message}}
+  &lt;/div&gt;
+
+  &lt;div ng-if="!c.data.error"&gt;
+    &lt;div class="sf-request" ng-repeat="item in c.data.requests"&gt;
+      &lt;h4&gt;{{item.full_name}}&lt;/h4&gt;
+      &lt;p&gt;&lt;b&gt;Email:&lt;/b&gt; {{item.email}}&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Phone:&lt;/b&gt; {{item.phone_number}}&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;Department:&lt;/b&gt; {{item.department}}&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;User ID:&lt;/b&gt; {{item.user_id}}&lt;/p&gt;
+      &lt;span class="label label-warning"&gt;Pending&lt;/span&gt;
+
+      &lt;div class="sf-actions"&gt;
+        &lt;button class="btn btn-success"
+                ng-click="c.decide(item.sys_id, 'approve')"&gt;
+          Approve
+        &lt;/button&gt;
+
+        &lt;button class="btn btn-danger"
+                ng-click="c.decide(item.sys_id, 'reject')"&gt;
+          Reject
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;p ng-if="c.data.requests.length === 0"&gt;
+      No pending registration requests.
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>-1767962516</payload_hash>
+        <record_name>SmartFlow Approval</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:36:51</sys_created_on>
+        <sys_id>619d0795e10d53107f446918a63b051e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a25615ff450000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:36:51</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>a99d4395f60d53109481c5af0d63dd26</update_guid>
+        <update_guid_history>a99d4395f60d53109481c5af0d63dd26:-1767962516,c12d4755930d5310a22d33da59733dd8:1722461223</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="SmartFlow Approval">81f7f49ea14913107f44cc4b1bdd16fc</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:17:03</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>3412770d24544638a0d386ad4b0ce640</sys_id>
+        <sys_metadata>012d4755e10d53107f446918a63b05d6</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SmartFlow Approval</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_widget_012d4755e10d53107f446918a63b05d6</sys_update_name>
+        <sys_update_version display_value="sp_widget_012d4755e10d53107f446918a63b05d6">619d0795e10d53107f446918a63b051e</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:17:03</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

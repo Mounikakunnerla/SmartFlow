@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="DELETE">
+        <category>custom</category>
+        <client_script><![CDATA[function smartFlowController($scope) {
+    var c = this;
+
+    c.currentYear = new Date().getFullYear();
+
+    c.scrollToSection = function(sectionId) {
+        var section = document.getElementById(sectionId);
+
+        if (section) {
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    };
+
+    c.reportIncident = function() {
+        c.scrollToSection("report");
+    };
+
+    c.trackIncident = function() {
+        c.scrollToSection("track");
+    };
+
+    c.isReady = true;
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>&#13;
+&lt;style&gt;&#13;
+.smartflow {&#13;
+  background:#101820;&#13;
+  color:#f2f4f5;&#13;
+  font-family:Arial,sans-serif;&#13;
+}&#13;
+.smartflow * {box-sizing:border-box;}&#13;
+.sf-header {&#13;
+  display:flex;align-items:center;&#13;
+  justify-content:space-between;&#13;
+  padding:20px 7%;background:#111b25;&#13;
+  border-bottom:1px solid #293642;&#13;
+  flex-wrap:wrap;gap:18px;&#13;
+}&#13;
+.sf-logo {display:flex;align-items:center;gap:12px;}&#13;
+.sf-logo h2 {margin:0;letter-spacing:2px;}&#13;
+.sf-logo small {color:#9caab5;font-size:9px;}&#13;
+.logo-icon {color:#d39b42;font-size:34px;}&#13;
+.smartflow nav {display:flex;gap:22px;flex-wrap:wrap;}&#13;
+.smartflow nav a {color:#c4cdd4;text-decoration:none;}&#13;
+.header-btn,.primary-btn {&#13;
+  background:#a97739;color:white;&#13;
+  padding:13px 20px;border-radius:5px;&#13;
+  text-decoration:none;display:inline-block;&#13;
+}&#13;
+.hero {&#13;
+  min-height:440px;padding:75px 8%;&#13;
+  display:flex;align-items:center;&#13;
+  justify-content:space-between;gap:35px;&#13;
+  background:linear-gradient(110deg,#101820,#1c2c39);&#13;
+}&#13;
+.hero-content {max-width:570px;}&#13;
+.tag,.section-heading span,.track-section span {&#13;
+  color:#d39b42;font-size:12px;letter-spacing:2px;&#13;
+}&#13;
+.hero h1 {font-size:50px;line-height:1.15;}&#13;
+.hero h1 span {color:#d39b42;}&#13;
+.hero p,.report-section p {&#13;
+  color:#b7c2ca;line-height:1.8;&#13;
+}&#13;
+.hero-buttons {display:flex;gap:14px;margin-top:25px;flex-wrap:wrap;}&#13;
+.secondary-btn {&#13;
+  border:1px solid #81909b;color:white;&#13;
+  padding:12px 20px;border-radius:5px;&#13;
+  text-decoration:none;display:inline-block;&#13;
+}&#13;
+.traffic-visual {&#13;
+  width:250px;height:270px;border-radius:15px;&#13;
+  border:1px solid #43515d;background:#172733;&#13;
+  display:flex;align-items:center;justify-content:center;&#13;
+  position:relative;&#13;
+}&#13;
+.road-line {&#13;
+  position:absolute;width:75%;height:3px;&#13;
+  background:#71808b;transform:rotate(-35deg);&#13;
+}&#13;
+.signal {&#13;
+  z-index:1;background:#26343e;padding:12px;&#13;
+  border-radius:20px;display:flex;&#13;
+  flex-direction:column;gap:12px;&#13;
+}&#13;
+.signal span {width:28px;height:28px;border-radius:50%;}&#13;
+.red {background:#a84a45;}&#13;
+.yellow {background:#c69b48;}&#13;
+.green {background:#547b63;}&#13;
+.road-text {&#13;
+  position:absolute;bottom:20px;&#13;
+  color:#aab6bf;font-size:10px;letter-spacing:2px;&#13;
+}&#13;
+.services {&#13;
+  padding:70px 7%;background:#f1f3f4;color:#18232d;&#13;
+}&#13;
+.section-heading {text-align:center;margin-bottom:40px;}&#13;
+.section-heading h2 {font-size:32px;}&#13;
+.section-heading p {color:#64717c;}&#13;
+.service-grid {&#13;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;&#13;
+}&#13;
+.service-card {&#13;
+  background:white;padding:25px 20px;&#13;
+  border:1px solid #e0e4e7;border-radius:9px;&#13;
+}&#13;
+.service-icon {font-size:30px;}&#13;
+.service-card p {color:#687580;line-height:1.6;font-size:14px;}&#13;
+.service-card a {color:#a56d2c;text-decoration:none;font-weight:bold;}&#13;
+.report-section {&#13;
+  padding:75px 9%;display:flex;&#13;
+  justify-content:space-between;align-items:center;&#13;
+  gap:40px;flex-wrap:wrap;&#13;
+}&#13;
+.report-section h2 {font-size:36px;}&#13;
+.report-box {&#13;
+  background:#1b2a36;border:1px solid #43515d;&#13;
+  border-radius:12px;padding:35px;width:280px;&#13;
+}&#13;
+.report-symbol {&#13;
+  font-size:38px;color:#d39b42;&#13;
+  border:1px solid #d39b42;width:65px;height:65px;&#13;
+  display:grid;place-items:center;border-radius:50%;&#13;
+}&#13;
+.report-box p {color:#b7c2ca;}&#13;
+.track-section {&#13;
+  text-align:center;padding:65px 20px;background:#1b2a36;&#13;
+}&#13;
+.track-section p {color:#b7c2ca;margin-bottom:25px;}&#13;
+.about-section {&#13;
+  text-align:center;padding:55px 10%;&#13;
+  background:#f1f3f4;color:#18232d;&#13;
+}&#13;
+.about-section p {color:#64717c;line-height:1.8;}&#13;
+.smartflow footer {&#13;
+  background:#0c131a;text-align:center;&#13;
+  padding:35px 15px;color:#aab5bd;&#13;
+}&#13;
+@media(max-width:800px) {&#13;
+  .service-grid {grid-template-columns:repeat(2,1fr);}&#13;
+  .hero {flex-direction:column;align-items:flex-start;}&#13;
+}&#13;
+@media(max-width:500px) {&#13;
+  .service-grid {grid-template-columns:1fr;}&#13;
+  .hero h1 {font-size:38px;}&#13;
+}&#13;
+&lt;/style&gt;</css>
+        <data_table>sp_instance</data_table>
+        <demo_data>{"options": &#13;
+	{&#13;
+		"html": "&lt;i&gt;Hi&lt;/i&gt;",&#13;
+		"title": "HTML"&#13;
+	}&#13;
+}</demo_data>
+        <description/>
+        <docs/>
+        <field_list>title</field_list>
+        <has_preview>false</has_preview>
+        <id>smartflow</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {  }]]></link>
+        <name>SmartFlow</name>
+        <option_schema>[{"name":"html","default_value":" &lt;b&gt;hello&lt;/b&gt;","section":"Data","label":"HTML","type":"translated_html"}]</option_schema>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {  /* populate the 'data' object */  /* e.g., data.table = $sp.getValue('table'); */})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 10:43:55</sys_created_on>
+        <sys_id>4c8b3a5cc54d13107f44282cdb215007</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>SmartFlow</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_widget_4c8b3a5cc54d13107f44282cdb215007</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 11:04:55</sys_updated_on>
+        <template><![CDATA[<div class="smartflow">
+
+  <header class="sf-header">
+    <div class="sf-logo">
+      <span class="logo-icon">◈</span>
+      <div>
+        <h2>SMARTFLOW</h2>
+        <small>SMART TRAFFIC MANAGEMENT</small>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="javascript:void(0)"
+       ng-click="c.reportIncident()"
+       class="header-btn">Report Incident</a>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="tag">SMART CITY • SMART MOBILITY</span>
+      <h1>Smarter Traffic.<br>
+        <span>Safer Roads.</span>
+      </h1>
+      <p>
+        A unified platform to report traffic incidents,
+        coordinate emergency response and create safer
+        roads through intelligent traffic management.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="javascript:void(0)"
+           ng-click="c.reportIncident()"
+           class="primary-btn">Report an Incident →</a>
+
+        <a href="javascript:void(0)"
+           ng-click="c.trackIncident()"
+           class="secondary-btn">Track Incident</a>
+      </div>
+    </div>
+
+    <div class="traffic-visual">
+      <div class="road-line"></div>
+      <div class="signal">
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <div class="road-text">SMART CITY NETWORK</div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-heading">
+      <span>OUR SERVICES</span>
+      <h2>How Can We Help You?</h2>
+      <p>Report, monitor and manage traffic incidents easily.</p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-icon">]]>🚨<![CDATA[</div>
+        <h3>Report Accident</h3>
+        <p>Report road accidents and request emergency assistance.</p>
+        <a href="javascript:void(0)" ng-click="c.reportIncident()">Report Now →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">]]>🚧<![CDATA[</div>
+        <h3>Road Blockage</h3>
+        <p>Inform authorities about roadblocks and obstacles.</p>
+        <a href="javascript:void(0)" ng-click="c.reportIncident()">Report Now →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">]]>🚦<![CDATA[</div>
+        <h3>Signal Failure</h3>
+        <p>Report malfunctioning traffic signals.</p>
+        <a href="javascript:void(0)" ng-click="c.reportIncident()">Report Now →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">]]>🚗<![CDATA[</div>
+        <h3>Traffic Congestion</h3>
+        <p>Share information about heavy traffic conditions.</p>
+        <a href="javascript:void(0)" ng-click="c.reportIncident()">Report Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section" id="report">
+    <div>
+      <span class="tag">QUICK & SIMPLE</span>
+      <h2>See an Incident?<br>Report It Now.</h2>
+      <p>
+        Help traffic authorities respond faster.
+        Submit your incident report through our
+        reporting system.
+      </p>
+      <a href="javascript:void(0)"
+         ng-click="c.reportIncident()"
+         class="primary-btn">Start Reporting →</a>
+    </div>
+
+    <div class="report-box">
+      <div class="report-symbol">+</div>
+      <h3>Your Report Matters</h3>
+      <p>Every report helps make our roads safer.</p>
+    </div>
+  </section>
+
+  <section class="track-section" id="track">
+    <span>INCIDENT TRACKING</span>
+    <h2>Stay Updated on Your Report</h2>
+    <p>Track the progress of your reported traffic incident.</p>
+    <a href="javascript:void(0)"
+       ng-click="c.trackIncident()"
+       class="secondary-btn">Track Your Incident →</a>
+  </section>
+
+  <section class="about-section" id="about">
+    <h2>About SmartFlow</h2>
+    <p>
+      SmartFlow connects citizens and emergency departments
+      through a centralized traffic incident management platform.
+    </p>
+  </section>
+
+  <footer id="contact">
+    <h2>◈ SMARTFLOW</h2>
+    <p>Smart Traffic. Safer Roads.</p>
+    <small>© 2026 SmartFlow. Smart Traffic Incident Management.</small>
+  </footer>
+
+</div>
+]]></template>
+    </sp_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_widget_4c8b3a5cc54d13107f44282cdb215007</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sp_widget"&gt;&lt;sp_widget action="INSERT_OR_UPDATE"&gt;&lt;category&gt;custom&lt;/category&gt;&lt;client_script&gt;&lt;![CDATA[function smartFlowController($scope) {
+    var c = this;
+
+    c.currentYear = new Date().getFullYear();
+
+    c.scrollToSection = function(sectionId) {
+        var section = document.getElementById(sectionId);
+
+        if (section) {
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    };
+
+    c.reportIncident = function() {
+        c.scrollToSection("report");
+    };
+
+    c.trackIncident = function() {
+        c.scrollToSection("track");
+    };
+
+    c.isReady = true;
+}]]&gt;&lt;/client_script&gt;&lt;controller_as&gt;c&lt;/controller_as&gt;&lt;css&gt;&amp;#13;
+&amp;lt;style&amp;gt;&amp;#13;
+.smartflow {&amp;#13;
+  background:#101820;&amp;#13;
+  color:#f2f4f5;&amp;#13;
+  font-family:Arial,sans-serif;&amp;#13;
+}&amp;#13;
+.smartflow * {box-sizing:border-box;}&amp;#13;
+.sf-header {&amp;#13;
+  display:flex;align-items:center;&amp;#13;
+  justify-content:space-between;&amp;#13;
+  padding:20px 7%;background:#111b25;&amp;#13;
+  border-bottom:1px solid #293642;&amp;#13;
+  flex-wrap:wrap;gap:18px;&amp;#13;
+}&amp;#13;
+.sf-logo {display:flex;align-items:center;gap:12px;}&amp;#13;
+.sf-logo h2 {margin:0;letter-spacing:2px;}&amp;#13;
+.sf-logo small {color:#9caab5;font-size:9px;}&amp;#13;
+.logo-icon {color:#d39b42;font-size:34px;}&amp;#13;
+.smartflow nav {display:flex;gap:22px;flex-wrap:wrap;}&amp;#13;
+.smartflow nav a {color:#c4cdd4;text-decoration:none;}&amp;#13;
+.header-btn,.primary-btn {&amp;#13;
+  background:#a97739;color:white;&amp;#13;
+  padding:13px 20px;border-radius:5px;&amp;#13;
+  text-decoration:none;display:inline-block;&amp;#13;
+}&amp;#13;
+.hero {&amp;#13;
+  min-height:440px;padding:75px 8%;&amp;#13;
+  display:flex;align-items:center;&amp;#13;
+  justify-content:space-between;gap:35px;&amp;#13;
+  background:linear-gradient(110deg,#101820,#1c2c39);&amp;#13;
+}&amp;#13;
+.hero-content {max-width:570px;}&amp;#13;
+.tag,.section-heading span,.track-section span {&amp;#13;
+  color:#d39b42;font-size:12px;letter-spacing:2px;&amp;#13;
+}&amp;#13;
+.hero h1 {font-size:50px;line-height:1.15;}&amp;#13;
+.hero h1 span {color:#d39b42;}&amp;#13;
+.hero p,.report-section p {&amp;#13;
+  color:#b7c2ca;line-height:1.8;&amp;#13;
+}&amp;#13;
+.hero-buttons {display:flex;gap:14px;margin-top:25px;flex-wrap:wrap;}&amp;#13;
+.secondary-btn {&amp;#13;
+  border:1px solid #81909b;color:white;&amp;#13;
+  padding:12px 20px;border-radius:5px;&amp;#13;
+  text-decoration:none;display:inline-block;&amp;#13;
+}&amp;#13;
+.traffic-visual {&amp;#13;
+  width:250px;height:270px;border-radius:15px;&amp;#13;
+  border:1px solid #43515d;background:#172733;&amp;#13;
+  display:flex;align-items:center;justify-content:center;&amp;#13;
+  position:relative;&amp;#13;
+}&amp;#13;
+.road-line {&amp;#13;
+  position:absolute;width:75%;height:3px;&amp;#13;
+  background:#71808b;transform:rotate(-35deg);&amp;#13;
+}&amp;#13;
+.signal {&amp;#13;
+  z-index:1;background:#26343e;padding:12px;&amp;#13;
+  border-radius:20px;display:flex;&amp;#13;
+  flex-direction:column;gap:12px;&amp;#13;
+}&amp;#13;
+.signal span {width:28px;height:28px;border-radius:50%;}&amp;#13;
+.red {background:#a84a45;}&amp;#13;
+.yellow {background:#c69b48;}&amp;#13;
+.green {background:#547b63;}&amp;#13;
+.road-text {&amp;#13;
+  position:absolute;bottom:20px;&amp;#13;
+  color:#aab6bf;font-size:10px;letter-spacing:2px;&amp;#13;
+}&amp;#13;
+.services {&amp;#13;
+  padding:70px 7%;background:#f1f3f4;color:#18232d;&amp;#13;
+}&amp;#13;
+.section-heading {text-align:center;margin-bottom:40px;}&amp;#13;
+.section-heading h2 {font-size:32px;}&amp;#13;
+.section-heading p {color:#64717c;}&amp;#13;
+.service-grid {&amp;#13;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;&amp;#13;
+}&amp;#13;
+.service-card {&amp;#13;
+  background:white;padding:25px 20px;&amp;#13;
+  border:1px solid #e0e4e7;border-radius:9px;&amp;#13;
+}&amp;#13;
+.service-icon {font-size:30px;}&amp;#13;
+.service-card p {color:#687580;line-height:1.6;font-size:14px;}&amp;#13;
+.service-card a {color:#a56d2c;text-decoration:none;font-weight:bold;}&amp;#13;
+.report-section {&amp;#13;
+  padding:75px 9%;display:flex;&amp;#13;
+  justify-content:space-between;align-items:center;&amp;#13;
+  gap:40px;flex-wrap:wrap;&amp;#13;
+}&amp;#13;
+.report-section h2 {font-size:36px;}&amp;#13;
+.report-box {&amp;#13;
+  background:#1b2a36;border:1px solid #43515d;&amp;#13;
+  border-radius:12px;padding:35px;width:280px;&amp;#13;
+}&amp;#13;
+.report-symbol {&amp;#13;
+  font-size:38px;color:#d39b42;&amp;#13;
+  border:1px solid #d39b42;width:65px;height:65px;&amp;#13;
+  display:grid;place-items:center;border-radius:50%;&amp;#13;
+}&amp;#13;
+.report-box p {color:#b7c2ca;}&amp;#13;
+.track-section {&amp;#13;
+  text-align:center;padding:65px 20px;background:#1b2a36;&amp;#13;
+}&amp;#13;
+.track-section p {color:#b7c2ca;margin-bottom:25px;}&amp;#13;
+.about-section {&amp;#13;
+  text-align:center;padding:55px 10%;&amp;#13;
+  background:#f1f3f4;color:#18232d;&amp;#13;
+}&amp;#13;
+.about-section p {color:#64717c;line-height:1.8;}&amp;#13;
+.smartflow footer {&amp;#13;
+  background:#0c131a;text-align:center;&amp;#13;
+  padding:35px 15px;color:#aab5bd;&amp;#13;
+}&amp;#13;
+@media(max-width:800px) {&amp;#13;
+  .service-grid {grid-template-columns:repeat(2,1fr);}&amp;#13;
+  .hero {flex-direction:column;align-items:flex-start;}&amp;#13;
+}&amp;#13;
+@media(max-width:500px) {&amp;#13;
+  .service-grid {grid-template-columns:1fr;}&amp;#13;
+  .hero h1 {font-size:38px;}&amp;#13;
+}&amp;#13;
+&amp;lt;/style&amp;gt;&lt;/css&gt;&lt;data_table&gt;sp_instance&lt;/data_table&gt;&lt;demo_data&gt;{"options": &amp;#13;
+	{&amp;#13;
+		"html": "&amp;lt;i&amp;gt;Hi&amp;lt;/i&amp;gt;",&amp;#13;
+		"title": "HTML"&amp;#13;
+	}&amp;#13;
+}&lt;/demo_data&gt;&lt;description/&gt;&lt;docs/&gt;&lt;field_list&gt;title&lt;/field_list&gt;&lt;has_preview&gt;false&lt;/has_preview&gt;&lt;id&gt;smartflow&lt;/id&gt;&lt;internal&gt;false&lt;/internal&gt;&lt;link&gt;&lt;![CDATA[function link(scope, element, attrs, controller) {  }]]&gt;&lt;/link&gt;&lt;name&gt;SmartFlow&lt;/name&gt;&lt;option_schema&gt;[{"name":"html","default_value":" &amp;lt;b&amp;gt;hello&amp;lt;/b&amp;gt;","section":"Data","label":"HTML","type":"translated_html"}]&lt;/option_schema&gt;&lt;public&gt;true&lt;/public&gt;&lt;roles/&gt;&lt;script&gt;&lt;![CDATA[(function() {  /* populate the 'data' object */  /* e.g., data.table = $sp.getValue('table'); */})();]]&gt;&lt;/script&gt;&lt;servicenow&gt;false&lt;/servicenow&gt;&lt;sys_class_name&gt;sp_widget&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-05 10:43:55&lt;/sys_created_on&gt;&lt;sys_id&gt;4c8b3a5cc54d13107f44282cdb215007&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;SmartFlow&lt;/sys_name&gt;&lt;sys_package display_value="SmartFlow" source="x_snc_smartflow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="SmartFlow"&gt;13b92023ccb013107f4481b6d12a2ad3&lt;/sys_scope&gt;&lt;sys_update_name&gt;sp_widget_4c8b3a5cc54d13107f44282cdb215007&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-05 11:04:55&lt;/sys_updated_on&gt;&lt;template&gt;&lt;![CDATA[&lt;div class="smartflow"&gt;
+
+  &lt;header class="sf-header"&gt;
+    &lt;div class="sf-logo"&gt;
+      &lt;span class="logo-icon"&gt;◈&lt;/span&gt;
+      &lt;div&gt;
+        &lt;h2&gt;SMARTFLOW&lt;/h2&gt;
+        &lt;small&gt;SMART TRAFFIC MANAGEMENT&lt;/small&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;nav&gt;
+      &lt;a href="#home"&gt;Home&lt;/a&gt;
+      &lt;a href="#services"&gt;Services&lt;/a&gt;
+      &lt;a href="#about"&gt;About&lt;/a&gt;
+      &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;a href="javascript:void(0)"
+       ng-click="c.reportIncident()"
+       class="header-btn"&gt;Report Incident&lt;/a&gt;
+  &lt;/header&gt;
+
+  &lt;section class="hero" id="home"&gt;
+    &lt;div class="hero-content"&gt;
+      &lt;span class="tag"&gt;SMART CITY • SMART MOBILITY&lt;/span&gt;
+      &lt;h1&gt;Smarter Traffic.&lt;br&gt;
+        &lt;span&gt;Safer Roads.&lt;/span&gt;
+      &lt;/h1&gt;
+      &lt;p&gt;
+        A unified platform to report traffic incidents,
+        coordinate emergency response and create safer
+        roads through intelligent traffic management.
+      &lt;/p&gt;
+
+      &lt;div class="hero-buttons"&gt;
+        &lt;a href="javascript:void(0)"
+           ng-click="c.reportIncident()"
+           class="primary-btn"&gt;Report an Incident →&lt;/a&gt;
+
+        &lt;a href="javascript:void(0)"
+           ng-click="c.trackIncident()"
+           class="secondary-btn"&gt;Track Incident&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="traffic-visual"&gt;
+      &lt;div class="road-line"&gt;&lt;/div&gt;
+      &lt;div class="signal"&gt;
+        &lt;span class="red"&gt;&lt;/span&gt;
+        &lt;span class="yellow"&gt;&lt;/span&gt;
+        &lt;span class="green"&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="road-text"&gt;SMART CITY NETWORK&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="services" id="services"&gt;
+    &lt;div class="section-heading"&gt;
+      &lt;span&gt;OUR SERVICES&lt;/span&gt;
+      &lt;h2&gt;How Can We Help You?&lt;/h2&gt;
+      &lt;p&gt;Report, monitor and manage traffic incidents easily.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="service-grid"&gt;
+      &lt;div class="service-card"&gt;
+        &lt;div class="service-icon"&gt;]]&gt;🚨&lt;![CDATA[&lt;/div&gt;
+        &lt;h3&gt;Report Accident&lt;/h3&gt;
+        &lt;p&gt;Report road accidents and request emergency assistance.&lt;/p&gt;
+        &lt;a href="javascript:void(0)" ng-click="c.reportIncident()"&gt;Report Now →&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;div class="service-card"&gt;
+        &lt;div class="service-icon"&gt;]]&gt;🚧&lt;![CDATA[&lt;/div&gt;
+        &lt;h3&gt;Road Blockage&lt;/h3&gt;
+        &lt;p&gt;Inform authorities about roadblocks and obstacles.&lt;/p&gt;
+        &lt;a href="javascript:void(0)" ng-click="c.reportIncident()"&gt;Report Now →&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;div class="service-card"&gt;
+        &lt;div class="service-icon"&gt;]]&gt;🚦&lt;![CDATA[&lt;/div&gt;
+        &lt;h3&gt;Signal Failure&lt;/h3&gt;
+        &lt;p&gt;Report malfunctioning traffic signals.&lt;/p&gt;
+        &lt;a href="javascript:void(0)" ng-click="c.reportIncident()"&gt;Report Now →&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;div class="service-card"&gt;
+        &lt;div class="service-icon"&gt;]]&gt;🚗&lt;![CDATA[&lt;/div&gt;
+        &lt;h3&gt;Traffic Congestion&lt;/h3&gt;
+        &lt;p&gt;Share information about heavy traffic conditions.&lt;/p&gt;
+        &lt;a href="javascript:void(0)" ng-click="c.reportIncident()"&gt;Report Now →&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="report-section" id="report"&gt;
+    &lt;div&gt;
+      &lt;span class="tag"&gt;QUICK &amp; SIMPLE&lt;/span&gt;
+      &lt;h2&gt;See an Incident?&lt;br&gt;Report It Now.&lt;/h2&gt;
+      &lt;p&gt;
+        Help traffic authorities respond faster.
+        Submit your incident report through our
+        reporting system.
+      &lt;/p&gt;
+      &lt;a href="javascript:void(0)"
+         ng-click="c.reportIncident()"
+         class="primary-btn"&gt;Start Reporting →&lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;div class="report-box"&gt;
+      &lt;div class="report-symbol"&gt;+&lt;/div&gt;
+      &lt;h3&gt;Your Report Matters&lt;/h3&gt;
+      &lt;p&gt;Every report helps make our roads safer.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="track-section" id="track"&gt;
+    &lt;span&gt;INCIDENT TRACKING&lt;/span&gt;
+    &lt;h2&gt;Stay Updated on Your Report&lt;/h2&gt;
+    &lt;p&gt;Track the progress of your reported traffic incident.&lt;/p&gt;
+    &lt;a href="javascript:void(0)"
+       ng-click="c.trackIncident()"
+       class="secondary-btn"&gt;Track Your Incident →&lt;/a&gt;
+  &lt;/section&gt;
+
+  &lt;section class="about-section" id="about"&gt;
+    &lt;h2&gt;About SmartFlow&lt;/h2&gt;
+    &lt;p&gt;
+      SmartFlow connects citizens and emergency departments
+      through a centralized traffic incident management platform.
+    &lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;footer id="contact"&gt;
+    &lt;h2&gt;◈ SMARTFLOW&lt;/h2&gt;
+    &lt;p&gt;Smart Traffic. Safer Roads.&lt;/p&gt;
+    &lt;small&gt;© 2026 SmartFlow. Smart Traffic Incident Management.&lt;/small&gt;
+  &lt;/footer&gt;
+
+&lt;/div&gt;
+]]&gt;&lt;/template&gt;&lt;/sp_widget&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>605750437</payload_hash>
+        <record_name>SmartFlow</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 11:04:56</sys_created_on>
+        <sys_id>3f408758c5cd13107f44282cdb2150a3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a245e0e36e0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 11:04:56</sys_updated_on>
+        <type>Widget</type>
+        <update_guid>334087587acd13102ae07ffbdf5145a3</update_guid>
+        <update_guid_history>334087587acd13102ae07ffbdf5145a3:605750437,848b3a5c2b4d13108cc94ec35837a80c:13586315</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="SmartFlow">f9d20f58c50153107f44282cdb21505d</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-05 11:16:00</sys_created_on>
+        <sys_db_object display_value="" name="sp_widget">sp_widget</sys_db_object>
+        <sys_id>b7cb5bde6e894400858bacb4f298f100</sys_id>
+        <sys_metadata>4c8b3a5cc54d13107f44282cdb215007</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SmartFlow</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_widget_4c8b3a5cc54d13107f44282cdb215007</sys_update_name>
+        <sys_update_version display_value="sp_widget_4c8b3a5cc54d13107f44282cdb215007">3f408758c5cd13107f44282cdb2150a3</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-05 11:16:00</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

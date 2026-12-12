@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page">
+    <sp_page action="DELETE">
+        <category>custom</category>
+        <css/>
+        <draft>false</draft>
+        <dynamic_title_structure/>
+        <human_readable_url_structure/>
+        <id>smartflow_employee</id>
+        <internal>false</internal>
+        <omit_watcher>false</omit_watcher>
+        <public>false</public>
+        <roles/>
+        <seo_script/>
+        <short_description/>
+        <sys_class_name>sp_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:44:15</sys_created_on>
+        <sys_id>9a8f4eede08513107f449492a03a4a32</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>smartflow_employee</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_update_name>sp_page_9a8f4eede08513107f449492a03a4a32</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:44:15</sys_updated_on>
+        <title>SmartFlow Employee</title>
+        <use_seo_script>false</use_seo_script>
+    </sp_page>
+    <sys_translated_text action="DELETE" query="documentkey=9a8f4eede08513107f449492a03a4a32"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</application>
+        <file_path/>
+        <instance_id>f5347c6d9770175007d2fd81c153af77</instance_id>
+        <instance_name>sya-nov-1768-0011</instance_name>
+        <name>sp_page_9a8f4eede08513107f449492a03a4a32</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page"><sp_page action="INSERT_OR_UPDATE"><category>custom</category><css/><draft>false</draft><dynamic_title_structure/><human_readable_url_structure/><id>smartflow_employee</id><internal>false</internal><omit_watcher>false</omit_watcher><public>false</public><roles/><seo_script/><short_description/><sys_class_name>sp_page</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-09 04:44:15</sys_created_on><sys_id>9a8f4eede08513107f449492a03a4a32</sys_id><sys_mod_count>0</sys_mod_count><sys_name>smartflow_employee</sys_name><sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package><sys_policy/><sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope><sys_update_name>sp_page_9a8f4eede08513107f449492a03a4a32</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-09 04:44:15</sys_updated_on><title>SmartFlow Employee</title><use_seo_script>false</use_seo_script></sp_page><sys_translated_text action="delete_multiple" query="documentkey=9a8f4eede08513107f449492a03a4a32"/></record_update>]]></payload>
+        <payload_hash>-1074011574</payload_hash>
+        <record_name>smartflow_employee</record_name>
+        <reverted_from/>
+        <source>23b92023ccb013107f4481b6d12a2ad9</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 04:44:15</sys_created_on>
+        <sys_id>268f8eede08513107f449492a03a4aea</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2591dcec40000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 04:44:15</sys_updated_on>
+        <type>Page</type>
+        <update_guid>268f8eed83851310bbc5222d1d6a96e9</update_guid>
+        <update_guid_history>268f8eed83851310bbc5222d1d6a96e9:-1074011574</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="smartflow_employee">a7d92f8aa10113107f44cc4b1bdd1672</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 00:35:53</sys_created_on>
+        <sys_db_object display_value="" name="sp_page">sp_page</sys_db_object>
+        <sys_id>7e92d0a19fdf42408a2ec7b8fe161000</sys_id>
+        <sys_metadata>9a8f4eede08513107f449492a03a4a32</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>smartflow_employee</sys_name>
+        <sys_package display_value="SmartFlow" source="x_snc_smartflow">13b92023ccb013107f4481b6d12a2ad3</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="SmartFlow">13b92023ccb013107f4481b6d12a2ad3</sys_scope>
+        <sys_scope_delete display_value="">4fb473ba3e2a48f088c922c394a00910</sys_scope_delete>
+        <sys_update_name>sp_page_9a8f4eede08513107f449492a03a4a32</sys_update_name>
+        <sys_update_version display_value="sp_page_9a8f4eede08513107f449492a03a4a32">268f8eede08513107f449492a03a4aea</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 00:35:53</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
