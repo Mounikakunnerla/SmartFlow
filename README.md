@@ -270,7 +270,7 @@ Important fields include:
 
 **2. Department Access Table**
 
-Technical name: `x_snc_smartflow_smartflow_department_access`
+Technical name: `x_snc_smartflow_department_access`
 
 Purpose: Stores department access configuration.
 
@@ -281,7 +281,7 @@ Fields:
 
 **3. Notification Table**
 
-Technical name: `x_snc_smartflow_smartflow_notifications`
+Technical name: `x_snc_smartflow_notifications`
 
 Purpose: Stores notifications related to incidents and users.
 
